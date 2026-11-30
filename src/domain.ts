@@ -22,11 +22,13 @@ export interface Mail {
   /** Institutional owner; the emitting institution for outgoing exchanges, never the recipient. */
   channel: Channel; assignee: string; institutionId: string;
   documents: DemoDocument[]; history: HistoryEntry[];
+  /** Optional link from a local outgoing response to its incoming original. */
+  replyToId?: string;
 }
 export interface MailInput {
   subject: string; sender: string; recipient?: string; service: string;
   kind: MailKind; priority: Priority; date: string; dueDate: string;
-  notes?: string; channel?: Channel; assignee?: string; institutionId?: string;
+  notes?: string; channel?: Channel; assignee?: string; institutionId?: string; replyToId?: string;
 }
 export type Result<T> = { ok: true; value: T } | { ok: false; error: string; errors?: Record<string, string> };
 export interface MailFilters {
@@ -66,12 +68,40 @@ export function validateInput(input: Partial<MailInput>, anchor: Date | string =
   if (input.channel && !channels.includes(input.channel)) errors.channel = 'Sélectionnez un canal de démonstration valide.';
   if (input.assignee && !assignees.includes(input.assignee as typeof assignees[number])) errors.assignee = 'Sélectionnez un agent pilote valide.';
   if (input.institutionId && !institutions.some(i => i.id === input.institutionId)) errors.institutionId = 'Sélectionnez une institution fictive valide.';
+  const replyToId = input.replyToId === undefined ? undefined : clean(input.replyToId);
+  if (input.replyToId !== undefined && (typeof input.replyToId !== 'string' || !replyToId || replyToId.length > 120)) errors.replyToId = 'La référence du courrier d’origine est invalide.';
+  if (replyToId && input.kind !== 'sortant') errors.replyToId = 'Une réponse liée doit être un courrier sortant.';
   if (Object.keys(errors).length) return { ok: false, error: 'Vérifiez les champs du formulaire.', errors };
-  return { ok: true, value: { subject, sender, recipient: recipient || 'Espace pilote IMPERIUM RDC', notes, service: input.service!, kind: input.kind!, priority: input.priority!, date: input.date!, dueDate: input.dueDate!, channel: input.channel || channels[0], assignee: input.assignee || assignees[0], institutionId: input.institutionId || institutions[0].id } };
+  return { ok: true, value: { subject, sender, recipient: recipient || 'Espace pilote IMPERIUM RDC', notes, service: input.service!, kind: input.kind!, priority: input.priority!, date: input.date!, dueDate: input.dueDate!, channel: input.channel || channels[0], assignee: input.assignee || assignees[0], institutionId: input.institutionId || institutions[0].id, ...(replyToId ? { replyToId } : {}) } };
+}
+/** Prepares a local response without changing the original or creating a record. */
+export function prepareReplyInput(sourceId: string, existing: readonly Mail[], anchor: Date | string = new Date()): Result<MailInput> {
+  const source = existing.find(mail => mail.id === sourceId);
+  if (!source || !validMail(source) || source.kind !== 'entrant') return { ok: false, error: 'Choisissez un courrier entrant valide comme origine de la réponse.' };
+  const now = anchor instanceof Date ? anchor : new Date(anchor);
+  if (Number.isNaN(now.getTime())) return { ok: false, error: 'Date de préparation invalide.' };
+  const date = today(now);
+  if (source.date > date) return { ok: false, error: 'La réponse ne peut pas précéder la réception du courrier d’origine.' };
+  const owner = institutions.find(institution => institution.id === source.institutionId)!;
+  const fullSubject = `Réponse : ${source.subject}`;
+  let subject = fullSubject;
+  if (subject.length > 180) {
+    subject = '';
+    for (const character of fullSubject) { if (subject.length + character.length > 179) break; subject += character; }
+    subject += '…';
+  }
+  return { ok: true, value: { kind: 'sortant', subject, sender: source.recipient.trim().length >= 3 ? source.recipient : owner.name, recipient: source.sender, service: source.service, priority: source.priority, date, dueDate: shiftDate(date, 7), assignee: source.assignee, channel: source.channel, institutionId: source.institutionId, replyToId: source.id, notes: `Réponse fictive préparée à partir du courrier ${source.ref}.` } };
 }
 export function createMail(input: Partial<MailInput>, existing: readonly Mail[], anchor: Date | string = new Date(), actor?: string): Result<Mail> {
   const validated = validateInput(input, anchor);
   if (!validated.ok) return validated;
+  if (validated.value.replyToId) {
+    const original = existing.find(mail => mail.id === validated.value.replyToId);
+    const error = !original || !validMail(original) || original.kind !== 'entrant' ? 'Le courrier entrant d’origine est introuvable ou invalide.'
+      : original.institutionId !== validated.value.institutionId ? 'La réponse doit appartenir à la même institution que le courrier d’origine.'
+      : validated.value.date < original.date ? 'La réponse ne peut pas précéder la réception du courrier d’origine.' : null;
+    if (error) return { ok: false, error, errors: { replyToId: error } };
+  }
   const now = anchor instanceof Date ? anchor : new Date(anchor);
   const year = today(now).slice(0, 4);
   // This counter is local to one browser, deliberately not an official administrative reference.
@@ -181,7 +211,8 @@ export function makeSeed(anchor: Date | string = new Date()): Mail[] {
       service: services[index % services.length], kind, priority: index % 7 === 0 ? 'Urgente' : index % 4 === 0 ? 'Haute' : 'Normale',
       status: path[step], date: received, dueDate: shiftDate(received, index % 7 === 0 ? 2 : index % 4 === 0 ? 5 : 10),
       classification: 'Démonstration', notes: 'Dossier entièrement fictif. Les institutions, agents, références et documents de cet exemple servent uniquement à tester le parcours utilisateur.',
-      channel: channels[index % channels.length], assignee: assignees[index % assignees.length], institutionId: institution.id,
+      // All fixtures belong to the current pilot workspace; correspondents remain varied.
+      channel: channels[index % channels.length], assignee: assignees[index % assignees.length], institutionId: institutions[0].id,
       documents: index % 3 !== 1 ? [{ id: `doc-${index + 1}`, name: `${index % 2 === 0 ? 'Note' : 'Rapport'} de démonstration ${String(index + 1).padStart(2, '0')}`, type: index % 2 === 0 ? 'Note' : 'Rapport', pages: index % 5 + 1, description: 'Fiche descriptive fictive, aucun fichier institutionnel joint.' }] : [],
       history: completedSteps.map((status, i) => ({ date: shiftDate(received, Math.min(i, Math.max(0, Math.floor(index / 2) - 1))) + `T${String(8 + i).padStart(2, '0')}:00:00.000Z`, status, label: i === 0 ? 'Enregistrement du courrier fictif' : `Passage au statut « ${status} » — simulation`, actor: assignees[i % assignees.length] })),
     };
@@ -195,6 +226,7 @@ function validMail(value: unknown): value is Mail {
   if (!services.includes(value.service as typeof services[number]) || !assignees.includes(value.assignee as typeof assignees[number]) || !channels.includes(value.channel as Channel) || !institutions.some(i => i.id === value.institutionId)) return false;
   if (!stages.includes(value.status as MailStatus) || !priorities.includes(value.priority as Priority) || (value.kind !== 'entrant' && value.kind !== 'sortant') || value.classification !== 'Démonstration') return false;
   if (value.kind === 'entrant' && value.status === 'Expédié') return false;
+  if (value.replyToId !== undefined && (value.kind !== 'sortant' || !validString(value.replyToId, 120))) return false;
   if (!isValidDate(value.date) || !isValidDate(value.dueDate) || value.dueDate < value.date) return false;
   if (!Array.isArray(value.documents) || value.documents.length > 25 || !value.documents.every(d => isRecord(d) && validString(d.id, 120) && validString(d.name, 180) && ['Note', 'Rapport', 'Lettre'].includes(d.type as string) && Number.isInteger(d.pages) && Number(d.pages) >= 1 && Number(d.pages) <= 1000 && validString(d.description, 1500))) return false;
   if (!Array.isArray(value.history) || value.history.length < 1 || value.history.length > 1000) return false;
@@ -211,6 +243,8 @@ function validMail(value: unknown): value is Mail {
   if (value.history.at(-1)?.status !== value.status) return false;
   return true;
 }
+/** Individual record shape only; registry reference integrity is checked by parseStoredMail. */
+export function isValidMailRecord(value: unknown): value is Mail { return validMail(value); }
 export function parseStoredMail(raw: string | null): { items: Mail[] | null; error: string | null } {
   if (raw === null) return { items: null, error: null };
   if (raw.length > 5_000_000) return { items: null, error: 'Le registre local dépasse la taille autorisée pour cette démonstration.' };
@@ -218,6 +252,12 @@ export function parseStoredMail(raw: string | null): { items: Mail[] | null; err
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed) || parsed.length > 2000 || !parsed.every(validMail)) throw new Error('invalid');
     if (new Set(parsed.map(m => m.id)).size !== parsed.length || new Set(parsed.map(m => m.ref)).size !== parsed.length) throw new Error('duplicates');
+    const byId = new Map(parsed.map(mail => [mail.id, mail]));
+    for (const mail of parsed) {
+      if (!mail.replyToId) continue;
+      const original = byId.get(mail.replyToId);
+      if (!original || original.kind !== 'entrant' || original.institutionId !== mail.institutionId || original.date > mail.date) throw new Error('invalid reply reference');
+    }
     return { items: parsed, error: null };
   } catch { return { items: null, error: 'Le registre local est endommagé ou provient d’une ancienne version. Réinitialisez la démonstration pour retrouver les données fictives.' }; }
 }

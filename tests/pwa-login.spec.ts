@@ -144,7 +144,16 @@ test('le shell de production se recharge hors ligne avec le cache HTTP désactiv
     expect(await page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
     expect(await page.evaluate(() => Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')).some(link => Boolean(link.sheet)))).toBe(true);
     await page.evaluate(() => document.fonts.ready);
-    expect(await page.evaluate(() => document.fonts.check('400 16px "DM Sans"'))).toBe(true);
+    const typography = await page.evaluate(async () => {
+      await document.fonts.load('400 16px "IBM Plex Sans"', 'République démocratique du Congo — œuvre fictive');
+      const family = getComputedStyle(document.body).fontFamily.split(',')[0].replace(/["']/g, '').trim();
+      const loaded = Array.from(document.fonts).filter(face => face.family.replace(/["']/g, '').trim() === 'IBM Plex Sans' && face.status === 'loaded');
+      return { family, loadedFaces: loaded.length, regular: document.fonts.check('400 16px "IBM Plex Sans"'), heading: document.fonts.check('700 24px "IBM Plex Sans"') };
+    });
+    expect(typography.family).toBe('IBM Plex Sans');
+    expect(typography.loadedFaces).toBeGreaterThan(0);
+    expect(typography.regular).toBe(true);
+    expect(typography.heading).toBe(true);
     expect(await page.evaluate(() => Array.from(document.images).filter(image => image.getClientRects().length > 0).every(image => image.complete && image.naturalWidth > 0))).toBe(true);
   } finally {
     await context.setOffline(false);

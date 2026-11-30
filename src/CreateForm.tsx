@@ -39,6 +39,7 @@ export function CreateForm({ defaults, existing, onClose, onSave, actor }: Creat
       assignee: defaults.assignee || assignees[0],
       institutionId: institution.id,
       notes: defaults.notes || '',
+      ...(defaults.replyToId !== undefined ? { replyToId: defaults.replyToId } : {}),
     };
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -46,6 +47,7 @@ export function CreateForm({ defaults, existing, onClose, onSave, actor }: Creat
   const [isSaving, setIsSaving] = useState(false);
   const [destinationChoice, setDestinationChoice] = useState<string>(() => institutions.find(item => item.name === defaults.recipient)?.id || '');
   const [duplicateWarning, setDuplicateWarning] = useState<DuplicateWarning | null>(null);
+  const replyOriginal = values.replyToId ? existing.find(mail => mail.id === values.replyToId) : undefined;
   const fieldId = (name: FieldName) => `${prefix}-${name}`;
   const errorId = (name: FieldName) => `${fieldId(name)}-error`;
   const errorProps = (name: FieldName) => ({
@@ -66,13 +68,14 @@ export function CreateForm({ defaults, existing, onClose, onSave, actor }: Creat
     setDuplicateWarning(null);
   };
   function focusField(name: string) {
-    const element = formRef.current?.elements.namedItem(name);
+    const element = formRef.current?.elements.namedItem(name) || document.getElementById(fieldId(name as FieldName));
     if (element instanceof HTMLElement) {
       element.focus({ preventScroll: true });
       element.scrollIntoView({ block: 'center', behavior: 'auto' });
     }
   }
   function changeKind(kind: MailKind) {
+    if (values.replyToId) return;
     if (values.kind === kind) return;
     const owner = institutions.find(item => item.id === values.institutionId) || institutions[0];
     const destination = institutions.find(item => item.id === destinationChoice);
@@ -91,6 +94,7 @@ export function CreateForm({ defaults, existing, onClose, onSave, actor }: Creat
     if (!deadlineEdited.current && isValidDate(value)) update('dueDate', shiftDate(value, 7));
   }
   function changeInstitution(value: string) {
+    if (values.replyToId) return;
     update('institutionId', value);
     const institution = institutions.find(item => item.id === value);
     // Changing the institutional owner never changes the addressee.
@@ -148,6 +152,7 @@ export function CreateForm({ defaults, existing, onClose, onSave, actor }: Creat
 
   return <Modal title="Enregistrer un courrier fictif" onClose={onClose} wide>
     <Notice>Utilisez exclusivement des informations fictives. Ce courrier est conservé dans le navigateur ; aucun message ni document réel n’est transmis.</Notice>
+    {values.replyToId && <section id={fieldId('replyToId')} className="reply-origin" aria-label="Courrier d’origine de la réponse" tabIndex={-1}><Notice>{replyOriginal ? <div><strong>Réponse liée à {replyOriginal.ref}</strong><p>{replyOriginal.subject}</p><p>Le courrier entrant et son état restent conservés. Cette préparation locale ne constitue ni un envoi ni une signature.</p></div> : <span>Le courrier d’origine n’est plus disponible. Fermez ce formulaire et vérifiez le registre avant de poursuivre.</span>}</Notice></section>}
     <form className="mail-form" ref={formRef} onSubmit={submit} noValidate aria-label="Nouveau courrier fictif" aria-busy={isSaving}>
       {hasErrors && <div className="form-errors" role="alert">
         <strong>{formError || 'Vérifiez les champs signalés.'}</strong>
@@ -155,7 +160,7 @@ export function CreateForm({ defaults, existing, onClose, onSave, actor }: Creat
       </div>}
       <div className="form-section-heading"><span>Type de correspondance</span><small>Tous les champs marqués * sont obligatoires.</small></div>
       <div className="form-kind" role="group" aria-label="Type de correspondance">
-        <button type="button" className={values.kind === 'entrant' ? 'selected' : ''} aria-pressed={values.kind === 'entrant'} onClick={() => changeKind('entrant')}><Inbox size={19} /><span>Courrier entrant</span></button>
+        <button type="button" className={values.kind === 'entrant' ? 'selected' : ''} aria-pressed={values.kind === 'entrant'} disabled={Boolean(values.replyToId)} onClick={() => changeKind('entrant')}><Inbox size={19} /><span>Courrier entrant</span></button>
         <button type="button" className={values.kind === 'sortant' ? 'selected' : ''} aria-pressed={values.kind === 'sortant'} onClick={() => changeKind('sortant')}><Send size={19} /><span>Courrier sortant</span></button>
       </div>
       {fieldError('kind')}
@@ -176,7 +181,7 @@ export function CreateForm({ defaults, existing, onClose, onSave, actor }: Creat
       </div>
       <div className="form-grid">
         <label htmlFor={fieldId('institutionId')}>Institution propriétaire du dossier *
-          <select id={fieldId('institutionId')} name="institutionId" value={values.institutionId} onChange={event => changeInstitution(event.target.value)} required {...errorProps('institutionId')} aria-describedby={[errors.institutionId ? errorId('institutionId') : '', `${prefix}-owner-help`].filter(Boolean).join(' ')}>{institutions.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select>
+          <select id={fieldId('institutionId')} name="institutionId" value={values.institutionId} onChange={event => changeInstitution(event.target.value)} disabled={Boolean(values.replyToId)} required {...errorProps('institutionId')} aria-describedby={[errors.institutionId ? errorId('institutionId') : '', `${prefix}-owner-help`].filter(Boolean).join(' ')}>{institutions.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select>
           <small id={`${prefix}-owner-help`}>{values.kind === 'sortant' ? 'Cette institution est l’émettrice de l’échange simulé ; elle est distincte du destinataire.' : 'Institution à laquelle appartient ce dossier de démonstration.'}</small>
           {fieldError('institutionId')}
         </label>

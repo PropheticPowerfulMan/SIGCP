@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {makeSeed, stages, services, priorities, institutions, channels, assignees, validateInput, createMail, findMailDuplicates, nextStatuses, transitionMail, filterMail, paginate, getStats, csvCell, exportCsv, parseStoredMail, isValidDate, isOverdue, today, shiftDate} from '../src/domain.ts';
+import {makeSeed, stages, services, priorities, institutions, channels, assignees, validateInput, createMail, prepareReplyInput, isValidMailRecord, findMailDuplicates, nextStatuses, transitionMail, filterMail, paginate, getStats, csvCell, exportCsv, parseStoredMail, isValidDate, isOverdue, today, shiftDate} from '../src/domain.ts';
 const anchor = '2026-11-26T15:00:00.000Z';
 const validInput = {subject:'Essai de courrier fictif', sender:'Institution de démonstration', recipient:'Destinataire pilote', service:services[0],kind:'entrant',priority:'Normale',date:'2026-11-25',dueDate:'2026-11-30',notes:'Données fictives uniquement'};
 const seed = () => makeSeed(anchor);
@@ -12,6 +12,10 @@ test('42 deterministic synthetic records, unique references and valid dates',()=
   assert.ok(items.every(m=>m.date<=today(anchor)));assert.ok(items.some(m=>m.kind==='entrant'));assert.ok(items.some(m=>m.kind==='sortant'));
   assert.ok(services.every(s=>items.some(m=>m.service===s)));assert.ok(priorities.every(p=>items.some(m=>m.priority===p)));
   assert.ok(items.every(m=>m.kind!=='entrant'||m.status!=='Expédié'));
+  assert.ok(items.every(m=>m.institutionId==='pilote-a'),'The synthetic register belongs to the current pilot institution.');
+  assert.ok(items.filter(m=>m.kind==='entrant').every(m=>m.recipient==='Espace pilote IMPERIUM RDC'));
+  assert.ok(items.some(m=>m.kind==='entrant'&&m.sender==='Institution partenaire B'));
+  assert.ok(items.some(m=>m.kind==='entrant'&&m.sender==='Institution partenaire C'));
 });
 test('calendar validation rejects rollover, missing padding and invalid ranges',()=>{
   for(const date of ['2026-02-29','2026-04-31','2026-13-01','2026-1-01','1999-12-31','2100-01-01','not-a-date'])assert.equal(isValidDate(date),false,date);
@@ -136,4 +140,68 @@ test('creation records the supplied demonstration actor while preserving the ass
   const legacy=createMail(input,[],anchor);assert.equal(legacy.ok,true);assert.equal(legacy.value.history[0].actor,assignees[1]);
   const blank=createMail(input,[],anchor,'  ');assert.equal(blank.ok,true);assert.equal(blank.value.history[0].actor,assignees[1]);
   const long=createMail(input,[],anchor,'A'.repeat(140));assert.equal(long.ok,true);assert.equal(long.value.history[0].actor.length,120);
+});
+
+test('reply preparation preserves the incoming record and pre-fills an independent outgoing response',()=>{
+  const items=seed(),original=items.find(mail=>mail.kind==='entrant');
+  const snapshot=structuredClone(items),prepared=prepareReplyInput(original.id,items,anchor);
+  assert.equal(prepared.ok,true);assert.deepEqual(items,snapshot);
+  assert.equal(prepared.value.kind,'sortant');assert.equal(prepared.value.replyToId,original.id);
+  assert.equal(prepared.value.subject,`Réponse : ${original.subject}`);
+  assert.equal(prepared.value.sender,original.recipient);assert.equal(prepared.value.recipient,original.sender);
+  assert.equal(prepared.value.institutionId,original.institutionId);assert.equal(prepared.value.service,original.service);
+  assert.equal(prepared.value.assignee,original.assignee);assert.equal(prepared.value.priority,original.priority);
+  assert.equal(prepared.value.date,today(anchor));assert.equal(prepared.value.dueDate,shiftDate(today(anchor),7));
+  assert.equal(items.length,42);
+});
+
+test('a response to an archived incoming record starts its own circuit without reopening the original',()=>{
+  const original=seed().find(mail=>mail.kind==='entrant'&&mail.status==='Archivé');assert.ok(original);
+  const snapshot=structuredClone(original),prepared=prepareReplyInput(original.id,[original],anchor);assert.equal(prepared.ok,true);
+  const created=createMail(prepared.value,[original],anchor,'Responsable du courrier');assert.equal(created.ok,true);
+  assert.equal(created.value.status,'Enregistré');assert.equal(created.value.replyToId,original.id);
+  assert.equal(created.value.history.length,1);assert.equal(created.value.history[0].actor,'Responsable du courrier');
+  assert.notEqual(created.value.id,original.id);assert.notEqual(created.value.ref,original.ref);assert.deepEqual(original,snapshot);
+});
+
+test('reply preparation refuses absent, outgoing, malformed, future originals and invalid anchor dates',()=>{
+  const items=seed(),incoming=items.find(mail=>mail.kind==='entrant'),outgoing=items.find(mail=>mail.kind==='sortant');
+  assert.equal(prepareReplyInput('missing-original',items,anchor).ok,false);
+  assert.equal(prepareReplyInput(outgoing.id,items,anchor).ok,false);
+  assert.equal(prepareReplyInput(incoming.id,[{...incoming,institutionId:'unknown-owner'}],anchor).ok,false);
+  assert.equal(prepareReplyInput(incoming.id,items,'invalid-date').ok,false);
+  assert.equal(prepareReplyInput(incoming.id,[{...incoming,date:'2026-11-27',dueDate:'2026-12-01'}],anchor).ok,false);
+});
+
+test('reply subjects remain bounded without splitting Unicode characters and short addressees use the owner',()=>{
+  const original={...seed().find(mail=>mail.kind==='entrant'),subject:'A'.repeat(170)+'😀'.repeat(5),recipient:'X'};
+  const prepared=prepareReplyInput(original.id,[original],anchor);assert.equal(prepared.ok,true);
+  assert.ok(prepared.value.subject.startsWith('Réponse : '));assert.ok(prepared.value.subject.endsWith('…'));
+  assert.ok(prepared.value.subject.length<=180);
+  assert.equal([...prepared.value.subject].some(character=>character.length===1&&character.charCodeAt(0)>=0xD800&&character.charCodeAt(0)<=0xDFFF),false);
+  assert.equal(prepared.value.sender,institutions.find(institution=>institution.id===original.institutionId).name);
+  assert.equal(validateInput(prepared.value,anchor).ok,true);
+});
+
+test('reply creation validates original existence, direction, owner and reception chronology',()=>{
+  const items=seed(),original=items.find(mail=>mail.kind==='entrant'),prepared=prepareReplyInput(original.id,items,anchor);assert.equal(prepared.ok,true);
+  for(const change of [{replyToId:'missing-original'},{replyToId:items.find(mail=>mail.kind==='sortant').id},{kind:'entrant'},{institutionId:'partenaire-b'},{date:shiftDate(original.date,-1)}]){
+    const result=createMail({...prepared.value,...change},items,anchor);assert.equal(result.ok,false,JSON.stringify(change));assert.ok(result.errors.replyToId);
+  }
+  for(const replyToId of ['',null,42,'x'.repeat(121)])assert.equal(createMail({...prepared.value,replyToId},items,anchor).ok,false);
+});
+
+test('linked replies round trip in any registry order while older records remain unchanged',()=>{
+  const items=seed(),original=items.find(mail=>mail.kind==='entrant'),prepared=prepareReplyInput(original.id,items,anchor);
+  const created=createMail(prepared.value,items,anchor);assert.equal(created.ok,true);
+  for(const records of [[created.value,...items],[...items,created.value]])assert.deepEqual(parseStoredMail(JSON.stringify(records)),{items:records,error:null});
+  assert.equal(isValidMailRecord(created.value),true);
+  assert.equal(parseStoredMail(JSON.stringify([created.value])).items,null,'An individual record shape does not prove a complete registry link.');
+  assert.deepEqual(parseStoredMail(JSON.stringify(items)),{items,error:null});
+});
+
+test('stored response links reject orphan, self, outgoing, owner, date and malformed relationships',()=>{
+  const items=seed(),original=items.find(mail=>mail.kind==='entrant'),prepared=prepareReplyInput(original.id,items,anchor),created=createMail(prepared.value,items,anchor);assert.equal(created.ok,true);
+  for(const change of [{replyToId:'missing-original'},{replyToId:created.value.id},{replyToId:items.find(mail=>mail.kind==='sortant').id},{institutionId:'partenaire-b'},{date:shiftDate(original.date,-1)},{replyToId:null},{replyToId:''},{replyToId:42}])assert.ok(parseStoredMail(JSON.stringify([...items,{...created.value,...change}])).error,JSON.stringify(change));
+  assert.ok(parseStoredMail(JSON.stringify([{...original,replyToId:original.id}])).error);
 });

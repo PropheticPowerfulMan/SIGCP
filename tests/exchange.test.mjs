@@ -2,7 +2,7 @@ import * as mailDomain from '../src/domain.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { makeSeed, institutions } from '../src/domain.ts';
-import { seedExchanges, prepareExchange, advanceExchange, parseExchanges } from '../src/exchange.ts';
+import { seedExchanges, prepareExchange, advanceExchange, parseExchanges, isExchangeEligible } from '../src/exchange.ts';
 const items = makeSeed('2026-11-26T15:00:00.000Z');
 const outgoing = items.find(mail => mail.kind === 'sortant' && mail.status === 'Validé');
 const target = institutions.find(item => item.connected && item.id !== outgoing.institutionId).id;
@@ -71,4 +71,51 @@ test('new outgoing A to B keeps its owner through validation and is exchange-eli
   assert.equal(mail.institutionId,'pilote-a');assert.equal(mail.recipient,'Institution partenaire B');assert.equal(result.value.sourceId,'pilote-a');assert.equal(result.value.destinationId,'partenaire-b');
   const same=prepareExchange(mail,'pilote-a',[]);assert.equal(same.ok,false);assert.match(same.error,/différente/);
   const inactive=prepareExchange(mail,'partenaire-c',[]);assert.equal(inactive.ok,false);assert.match(inactive.error,/connectée|suspendue/);
+});
+
+test('eligibility excludes inactive owners, incomplete records and unfinished correspondence',()=>{
+  assert.equal(isExchangeEligible(outgoing),true);
+  assert.equal(isExchangeEligible({...outgoing,institutionId:'partenaire-c'}),false);
+  assert.equal(isExchangeEligible({...outgoing,history:[]}),false);
+  assert.equal(isExchangeEligible({...outgoing,kind:'entrant'}),false);
+  const unfinished=items.find(mail=>mail.kind==='sortant'&&mail.status==='En traitement');
+  assert.ok(unfinished);assert.equal(isExchangeEligible(unfinished),false);
+  assert.equal(isExchangeEligible(null),false);
+  const disconnected={...outgoing,institutionId:'partenaire-c'};
+  assert.deepEqual(seedExchanges([disconnected]),[]);
+  assert.equal(prepareExchange(disconnected,'pilote-a',[]).ok,false);
+});
+
+test('a linked reply stays exchange-eligible and round-trips with its complete registry and exchange history',()=>{
+  const at='2026-11-30T12:00:00.000Z';
+  const incoming=mailDomain.createMail({subject:'Demande fictive à laquelle répondre',sender:'Institution partenaire B',recipient:'Institution pilote A',service:mailDomain.services[0],kind:'entrant',priority:'Haute',date:'2026-11-29',dueDate:'2026-12-06',institutionId:'pilote-a'},[],at,'Agent pilote A');
+  assert.equal(incoming.ok,true);
+  const original=structuredClone(incoming.value);
+  const prepared=mailDomain.prepareReplyInput(incoming.value.id,[incoming.value],at);
+  assert.equal(prepared.ok,true);
+  const created=mailDomain.createMail(prepared.value,[incoming.value],at,'Responsable du courrier');
+  assert.equal(created.ok,true);let reply=created.value;
+  for(const status of ['Affecté','En traitement','En validation','Validé']){
+    const changed=mailDomain.transitionMail(reply,status,'Autorité de validation',at);
+    assert.equal(changed.ok,true);reply=changed.value;
+  }
+  assert.equal(reply.replyToId,incoming.value.id);
+  assert.equal(mailDomain.isValidMailRecord(reply),true);
+  assert.equal(isExchangeEligible(reply),true);
+  assert.ok(mailDomain.parseStoredMail(JSON.stringify([reply])).error,'A complete registry still refuses an orphaned link.');
+  const restored=mailDomain.parseStoredMail(JSON.stringify([reply,incoming.value]));
+  assert.equal(restored.error,null);
+  assert.deepEqual(incoming.value,original,'Preparing and dispatching the reply does not change the original.');
+  const first=prepareExchange(reply,'partenaire-b',[]);
+  assert.equal(first.ok,true);assert.equal(first.value.sourceId,'pilote-a');assert.equal(first.value.destinationId,'partenaire-b');
+  assert.equal(first.value.mailId,reply.id);assert.equal(seedExchanges([reply,incoming.value]).length,1);
+  let exchange=first.value;
+  for(let index=0;index<3;index++){
+    const changed=advanceExchange(exchange);assert.equal(changed.ok,true);exchange=changed.value;
+  }
+  assert.equal(exchange.status,'Accusé confirmé');
+  const stored=parseExchanges(JSON.stringify([exchange]));
+  assert.equal(stored.error,null);assert.deepEqual(stored.items,[exchange]);
+  const duplicate=prepareExchange(reply,'partenaire-b',stored.items);
+  assert.equal(duplicate.ok,true);assert.deepEqual(duplicate.value,exchange);
 });

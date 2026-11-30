@@ -1,5 +1,5 @@
 /** Local exchange simulation only. No network, signature, delivery or authorization guarantee. */
-import { institutions, parseStoredMail } from './domain.ts';
+import { institutions, isValidMailRecord } from './domain.ts';
 import type { Mail, Result } from './domain.ts';
 
 export const exchangeStatuses = ['Préparé', 'Transmis', 'Reçu', 'Accusé confirmé', 'Échec'] as const;
@@ -42,6 +42,12 @@ function timestamp(value: unknown): value is string {
   return Number.isFinite(date.getTime()) && date.toISOString() === value;
 }
 function configuredInstitution(id: unknown) { return institutions.find(item => item.id === id); }
+/** Entry eligibility shares the same record, status and source checks as preparation. */
+export function isExchangeEligible(mail: unknown): mail is Mail {
+  return isValidMailRecord(mail) && mail.kind === 'sortant' &&
+    (mail.status === 'Validé' || mail.status === 'Expédié') &&
+    configuredInstitution(mail.institutionId)?.connected === true;
+}
 function validExchange(value: unknown): value is DemoExchange {
   if (!record(value)) return false;
   const fields = ['id', 'mailId', 'mailRef', 'subject', 'sourceId', 'destinationId', 'idempotencyKey', 'status', 'createdAt', 'updatedAt', 'simulation', 'history'];
@@ -67,7 +73,7 @@ function initialize(mail: Mail, destinationId: string, date: string, id = `excha
 }
 export function prepareExchange(mail: Mail, destinationId: string, existing: readonly DemoExchange[]): Result<DemoExchange> {
   // Treat locally restored data as untrusted even in a browser-only demonstration.
-  if (parseStoredMail(JSON.stringify([mail])).error) return { ok: false, error: 'Le courrier fictif est incomplet ou invalide.' };
+  if (!isValidMailRecord(mail)) return { ok: false, error: 'Le courrier fictif est incomplet ou invalide.' };
   if (mail.kind !== 'sortant' || !['Validé', 'Expédié'].includes(mail.status)) return { ok: false, error: 'Seul un courrier sortant validé ou expédié peut préparer un échange fictif.' };
   const source = configuredInstitution(mail.institutionId), destination = configuredInstitution(destinationId);
   if (!source?.connected) return { ok: false, error: 'L’institution émettrice fictive n’est pas connectée au pilote.' };
@@ -89,10 +95,10 @@ export function advanceExchange(exchange: DemoExchange): Result<DemoExchange> {
     history: [...exchange.history.map(entry => ({ ...entry })), { date, status: target, label: labels[target] }] } };
 }
 export function seedExchanges(items: readonly Mail[]): DemoExchange[] {
-  const eligible = items.filter(mail => mail.kind === 'sortant' && ['Validé', 'Expédié'].includes(mail.status) && configuredInstitution(mail.institutionId)?.connected);
+  const eligible = items.filter(isExchangeEligible);
   return eligible.slice(0, 4).flatMap((mail, index) => {
     const destination = institutions.find(item => item.connected && item.id !== mail.institutionId);
-    if (!destination || parseStoredMail(JSON.stringify([mail])).error) return [];
+    if (!destination) return [];
     const createdAt = mail.history.at(-1)!.date;
     let exchange = initialize(mail, destination.id, createdAt, `exchange-seed-${index + 1}`);
     const scenario: ExchangeStatus[] = index === 0 ? ['Transmis', 'Reçu', 'Accusé confirmé'] : index === 1 ? ['Transmis', 'Reçu'] : index === 2 ? ['Transmis', 'Échec'] : [];
