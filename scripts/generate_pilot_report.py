@@ -3,6 +3,9 @@
 Run with the bundled Python runtime (reportlab + pypdf). Optional real screenshots
 add one page each. The E2E result and publication state must be supplied from actual
 execution evidence, never inferred from the existence of test or workflow files.
+IBM Plex Sans is embedded from local static instances of the verified app WOFF2.
+FontTools + Brotli are build-only tools; they may be installed with pip --target
+.local/pdf-font-tools. Generated TTF files remain under .local/pdf-fonts only.
 """
 from __future__ import annotations
 
@@ -10,8 +13,10 @@ import argparse
 from hashlib import sha256
 from html import escape
 from pathlib import Path
+import json
 import shutil
 import subprocess
+import sys
 
 from reportlab.pdfgen import canvas
 from reportlab.lib.colors import HexColor, white
@@ -28,6 +33,12 @@ OUTPUT = ROOT / 'docs' / 'IMPERIUM_RDC_Dossier_Revue_Pilote.pdf'
 PREVIEW = ROOT / 'docs' / 'report-preview'
 EMBLEM = ROOT / 'public' / 'brand' / 'emblem-presidence.jpg'
 EMBLEM_SHA256 = '1d40d86235ff4169450c1beb9fd47ca4fec485f3f26fb580a1b874db6aec3261'
+FONT_PROVENANCE = ROOT / 'docs' / 'FONT_PROVENANCE.json'
+FONT_RELATIVE = 'src/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2'
+FONT_SOURCE = ROOT / FONT_RELATIVE
+FONT_LOCAL = ROOT / '.local' / 'pdf-fonts'
+FONT_TOOLS = ROOT / '.local' / 'pdf-font-tools'
+FRENCH_GLYPHS = 'ÀÂÇÉÈÊËÎÏÔÙÛÜŒàâçéèêëîïôùûüÿœ’«»–'
 W, H = 595.276, 841.89
 M, CW = 46, W - 92
 NAVY, BLUE, GOLD = map(HexColor, ['#081D35', '#173C5B', '#B69A4E'])
@@ -35,12 +46,46 @@ INK, MUTED, LINE, PALE = map(HexColor, ['#23364C', '#65768A', '#DDE5ED', '#F3F6F
 
 
 def register_fonts():
-    regular, bold = Path('C:/Windows/Fonts/arial.ttf'), Path('C:/Windows/Fonts/arialbd.ttf')
-    if regular.exists() and bold.exists():
-        pdfmetrics.registerFont(TTFont('Body', str(regular)))
-        pdfmetrics.registerFont(TTFont('BodyBold', str(bold)))
-    else:
-        raise RuntimeError('Arial TrueType fonts are required for reliable French text rendering.')
+    provenance = json.loads(FONT_PROVENANCE.read_text(encoding='utf-8'))
+    record = next(item for item in provenance['files'] if item['path'] == FONT_RELATIVE)
+    source_bytes = FONT_SOURCE.read_bytes()
+    digest = sha256(source_bytes).hexdigest()
+    if digest != record['sha256'] or len(source_bytes) != record['bytes']:
+        raise RuntimeError('La source IBM Plex Sans diffère de la provenance publiée.')
+    if not (ROOT / 'public/licenses/IBM-Plex-Sans-OFL.txt').is_file():
+        raise RuntimeError('La licence OFL originale doit accompagner la source de police.')
+    if FONT_TOOLS.is_dir():
+        sys.path.insert(0, str(FONT_TOOLS))
+    try:
+        from fontTools.ttLib import TTFont as SourceFont
+        from fontTools.varLib.instancer import instantiateVariableFont
+    except ImportError as exc:
+        raise RuntimeError('PDF build requires FontTools + Brotli; install them into .local/pdf-font-tools only.') from exc
+    FONT_LOCAL.mkdir(parents=True, exist_ok=True)
+    for weight, name in [(400, 'Body'), (700, 'BodyBold')]:
+        static_path = FONT_LOCAL / f'plex-sans-{digest[:12]}-{weight}.ttf'
+        # Recreate from the verified app source; the original WOFF2 remains unchanged.
+        with SourceFont(FONT_SOURCE) as variable:
+            instance = instantiateVariableFont(variable, {'wght': weight}, inplace=False)
+            missing = [character for character in FRENCH_GLYPHS if ord(character) not in instance.getBestCmap()]
+            if missing:
+                raise RuntimeError(f'Glyphes français absents de la police : {[hex(ord(c)) for c in missing]}')
+            # Instancing alone retains the same PostScript name at both weights.
+            # ReportLab deduplicates faces by that name, which can mix metrics.
+            # Give the private embedded derivatives distinct names; retain OFL
+            # attribution/license records and do not distribute these TTF files.
+            style = 'Regular' if weight == 400 else 'Bold'
+            names = {1: 'Imperium Report Sans', 2: style,
+                     3: f'ImperiumReportSans-{style}-{digest[:12]}',
+                     4: f'Imperium Report Sans {style}',
+                     6: f'ImperiumReportSans-{style}'}
+            for entry in list(instance['name'].names):
+                if entry.nameID in names:
+                    instance['name'].setName(names[entry.nameID], entry.nameID,
+                                             entry.platformID, entry.platEncID, entry.langID)
+            instance.flavor = None
+            instance.save(static_path)
+        pdfmetrics.registerFont(TTFont(name, str(static_path)))
     from reportlab.pdfbase.pdfmetrics import registerFontFamily
     registerFontFamily('Body', normal='Body', bold='BodyBold', italic='Body', boldItalic='BodyBold')
 
@@ -107,7 +152,7 @@ def footer(c, page, total):
     c.line(M, 43, W - M, 43)
     c.setFont('Body', 7.2)
     c.setFillColor(MUTED)
-    c.drawString(M, 28, 'PILOTE NON HOMOLOGUÉ  |  Données fictives  |  Présentation du 27 novembre 2026')
+    c.drawString(M, 28, 'PILOTE NON HOMOLOGUÉ  |  Données fictives  |  Revue du 30 novembre 2026')
     c.drawRightString(W - M, 28, f'{page:02d} / {total:02d}')
 
 
@@ -130,7 +175,7 @@ def generate(args):
             raise FileNotFoundError(f'Real screenshot is missing: {path}')
     total = 6 + len(screenshots)
     c = canvas.Canvas(str(OUTPUT), pagesize=(W, H), pageCompression=1)
-    c.setTitle('IMPERIUM RDC - Dossier de revue du pilote v0.4.0')
+    c.setTitle('IMPERIUM RDC - Dossier de revue du pilote v0.5.0')
     c.setAuthor('LOKALA LOMBOTO Jonathan - conception du projet')
     c.setSubject('Revue fonctionnelle du pilote frontend SIGCP, limites et trajectoire institutionnelle')
 
@@ -148,15 +193,15 @@ def generate(args):
     paragraph(c, 'Dossier de revue<br/>du pilote', M, 650, size=37, leading=44, color=white, bold=True)
     paragraph(c, 'Du registre documentaire<br/>à une vision nationale des échanges.', M, 535,
               size=16.5, leading=24, color=HexColor('#D7C58F'))
-    paragraph(c, 'VERSION 0.4.0  /  PRÉSENTATION DU 27 NOVEMBRE 2026', M, 426, size=8.5, leading=12, color=white, bold=True)
+    paragraph(c, 'VERSION 0.5.0  /  REVUE DU 30 NOVEMBRE 2026', M, 426, size=8.5, leading=12, color=white, bold=True)
     paragraph(c, 'Proposition technique non homologuée.<br/>Revue d’une démonstration frontend, sans serveur métier.', M, 399,
               size=9.2, leading=14, color=HexColor('#B7C9DA'))
     y = paragraph(c, 'Un pilote pour éprouver les usages avant l’infrastructure définitive.', M, 335,
                   size=14.5, leading=21, color=NAVY, bold=True)
-    y = paragraph(c, 'Ce dossier distingue les fonctions réellement disponibles dans le navigateur, les preuves de vérification et les prérequis d’une plateforme institutionnelle exploitable.',
+    y = paragraph(c, 'Fonctions disponibles, contrôles exécutés et limites du pilote.<br/>Prérequis d’une plateforme institutionnelle exploitable.',
                   M, y - 12, size=10.5, leading=16, color=MUTED)
     col = (CW - 20) / 3
-    for index, (head, body) in enumerate([('42', 'courriers synthétiques'), ('Version 0.4.0', 'revue de présentation'), ('0 donnée réelle', 'dans le périmètre autorisé')]):
+    for index, (head, body) in enumerate([('42', 'courriers synthétiques'), ('Version 0.5.0', 'revue de présentation'), ('0 donnée réelle', 'dans le périmètre autorisé')]):
         box(c, M + index * (col + 10), 235, col, 69, head, body)
     y = paragraph(c, '<b>Initiateur et concepteur : LOKALA LOMBOTO Jonathan.</b>', M, 135, size=10, leading=15)
     paragraph(c, 'Propriétaire intellectuel revendiqué : LOKALA LOMBOTO Jonathan, sous réserve des dispositions institutionnelles, contractuelles et légales applicables.',
@@ -166,13 +211,13 @@ def generate(args):
 
     # 2. Scope and traceability.
     y = title(c, 2, 'Vision et périmètre', 'Une démonstration utile, un périmètre précis',
-              'Les deux cahiers d’exigences visent à moderniser le courrier présidentiel puis à préparer le réseau national NSEN. La v0.4.0 ajoute une recherche globale, clarifie les institutions et avertit des doublons, dans un mode clair adouci.')
+              'Les deux cahiers d’exigences visent le courrier présidentiel puis le réseau national NSEN. La v0.5.0 unifie la typographie locale et relie une réponse sortante à son courrier entrant, sans changer le statut de l’original.')
     y = table(c, ['Fonctions disponibles localement', 'Limites à conserver visibles'], [
-        ['Profils cohérents, cartes courrier mobiles et chronologie.', 'Références DEMO, stockage navigateur ; aucune numérotation administrative transactionnelle.'],
+        ['IBM Plex Sans locale, cartes mobiles et chronologie.', 'Police sous OFL ; identité visuelle sans homologation institutionnelle.'],
         ['Affectation, instruction, validation, retour motivé et archivage simulés.', 'Aucun visa, signature officielle, habilitation ou contrôle serveur.'],
         ['Recherche globale Ctrl K, filtres, CSV et statistiques calculées.', 'Jeu initial de 42 dossiers ; pas de recherche ni de rapports serveur.'],
-        ['Source et destinataire distincts, annuaire et échanges fictifs.', 'Transmission, réception, accusé et relance simulés ; aucun courrier réel transmis.'],
-        ['Avertissement de doublon et fiches documentaires fictives.', 'Pas de fichier original, téléversement privé, quarantaine ou analyse antivirus.'],
+        ['Réponse sortante liée à un entrant ; navigation dans les deux sens.', 'Même propriétaire ; conservation locale du lien. Aucun statut entrant réinitialisé.'],
+        ['Source et destinataire distincts, doublons et échanges fictifs.', 'Source et destination connectées et distinctes ; aucun courrier réel transmis.'],
     ], [CW * .49, CW * .51], y)
     y = section(c, 'Traçabilité des 40 sections des exigences', y - 4)
     y = table(c, ['Ensemble', 'Sections', 'État de couverture'], [
@@ -192,7 +237,7 @@ def generate(args):
               'GitHub Pages héberge des fichiers statiques. Le pilote valide les parcours ; l’infrastructure cible devra apporter les services métier et les frontières de confiance.')
     y = section(c, 'Architecture actuelle - démonstration frontend', y)
     box(c, M, y, CW, 100, 'React + TypeScript strict + Vite',
-        'Profils fictifs cohérents, recherche globale, cartes mobiles et rail tablette. Avertissement de doublon avant confirmation. Coque PWA statique ; règles locales dans domain.ts/exchange.ts et données fictives dans le navigateur.')
+        'Profils fictifs, recherche globale, cartes mobiles et rail tablette. Réponses liées et vérification du registre au rechargement ; anciens dossiers sans lien acceptés. Police IBM Plex Sans hébergée localement. Coque PWA et données synthétiques dans le navigateur.')
     y -= 116
     y = note(c, '<b>Frontière actuelle :</b> le navigateur appartient à l’utilisateur. Les identifiants, agents, statuts et contenus locaux peuvent être modifiés. Le pilote ne prouve ni l’autorisation, ni l’isolement des institutions, ni l’intégrité d’une preuve officielle.', y)
     y = section(c, 'Architecture cible - composants à implémenter', y)
@@ -229,14 +274,14 @@ def generate(args):
     y = section(c, 'Guide de revue - quatre parcours concrets', y)
     steps = [
         ('1. Ouvrir le pilote', 'Choisir un profil fictif, ouvrir la démonstration puis utiliser Ctrl K ou le bouton de recherche globale pour retrouver un dossier.'),
-        ('2. Créer un dossier fictif', 'Distinguer propriétaire et destinataire ; remplir le courrier. En cas de doublon possible, comparer les références et confirmer explicitement le nouveau dossier.'),
-        ('3. Suivre un circuit', 'Consulter la fiche et son historique, affecter, instruire, demander une correction motivée si nécessaire, valider et archiver. Recharger la page pour contrôler la persistance locale.'),
-        ('4. Examiner les échanges', 'Sélectionner un courrier sortant éligible et un partenaire fictif. Distinguer transmission technique, réception administrative et accusé. Tester la reprise d’échec et l’absence de doublon.'),
+        ('2. Préparer une réponse', 'Créer un entrant fictif B vers A, puis Préparer une réponse. Contrôler l’origine, le propriétaire conservé, les correspondants inversés et l’objet ; enregistrer le nouveau sortant.'),
+        ('3. Vérifier le lien et le circuit', 'Ouvrir l’origine depuis la réponse et retrouver la réponse depuis l’entrant. Recharger : le lien reste présent et le statut entrant inchangé. Suivre le circuit propre au sortant.'),
+        ('4. Examiner les échanges', 'Choisir un sortant éligible, une source et un destinataire connectés et distincts. Distinguer transmission, réception et accusé simulés. En consultation seule, aucune action d’échange.'),
     ]
     for head, text in steps:
         y = paragraph(c, head, M, y, size=10.1, leading=14, color=NAVY, bold=True)
         y = paragraph(c, text, M, y - 4, size=9.1, leading=12.5, color=MUTED) - 10
-    y = paragraph(c, 'Les captures ajoutées à la fin du dossier proviennent d’exécutions réelles. Les preuves publiées de la v0.3.1 restent historiques et ne constituent pas une recette de la v0.4.0.', M, y, size=8.5, leading=12.5, color=MUTED) - 12
+    y = paragraph(c, 'Les quatre captures v05 ajoutées à la fin proviennent d’exécutions réelles. Les bilans 0.4.0 et antérieurs restent historiques. Ils ne prouvent pas la recette ni la publication de la 0.5.0.', M, y, size=8.5, leading=12.5, color=MUTED) - 12
     source = ('Source CI : <link href="' + escape(args.ci_run, quote=True) + '">GitHub Actions - exécution vérifiée</link>. ' if args.ci_run else 'Sources : tests/domain.test.mjs, tests/exchange.test.mjs et tests/e2e.spec.ts. ')
     paragraph(c, source + 'Révision / état : ' + escape(args.revision) + '. Les succès frontend ne constituent pas un audit de sécurité serveur.', M, y,
               size=8.2, leading=12, color=MUTED)
@@ -257,7 +302,7 @@ def generate(args):
     y = section(c, 'GitHub Pages - publication vérifiée' if args.pages_status.startswith('Publié') else 'GitHub Pages - prérequis de publication', y)
     y = paragraph(c, '1. Ouvrir le dépôt SIGCP, puis <b>Settings &gt; Pages</b>.<br/>2. Vérifier la source <b>GitHub Actions</b> et la visibilité du dépôt approuvée par le propriétaire.<br/>3. Exécuter le workflow de validation/déploiement et lire son résultat.<br/>4. Vérifier l’URL après réussite : <b>https://propheticpowerfulman.github.io/SIGCP/</b>.', M, y,
                   size=9.6, leading=16) - 15
-    publication_note = ('Publication de la version indiquée vérifiée par les résultats fournis : accès HTTPS et ressources attendues. La coque PWA reste statique, sans identité institutionnelle ni données réelles.' if args.pages_status.startswith('Publié') else 'Vérifier la réussite du workflow et la version servie avant la présentation. La publication historique de la v0.3.1 ne constitue pas une preuve de déploiement ou de recette de la v0.4.0.')
+    publication_note = ('Publication de la version indiquée vérifiée par les résultats fournis : accès HTTPS et ressources attendues. La coque PWA reste statique, sans identité institutionnelle ni données réelles.' if args.pages_status.startswith('Publié') else 'Vérifier la réussite du workflow et la version servie avant la présentation. La publication historique de la v0.4.0 ne prouve pas le déploiement ou la recette de la v0.5.0.')
     y = note(c, publication_note, y)
     y = section(c, 'Décisions indispensables du concepteur et de l’institution', y)
     y = paragraph(c, 'Charte institutionnelle ; organigramme, numérotation et classifications ; matrice des habilitations ; autorités de validation et signature ; hébergement souverain et IAM/PKI ; conservation et reprise ; mandat de découverte du système historique.', M, y,
@@ -269,7 +314,7 @@ def generate(args):
 
     # 6. Installation and the short presentation route.
     y = title(c, 6, 'Application et présentation', 'Retrouver le pilote sur son appareil',
-              'Pour la séance du 27 novembre 2026 : accès au premier plan sur téléphone, cartes courrier et navigation rapide ; rail compact sur tablette. Préparer chaque appareil en ligne.')
+              'Revue du 30 novembre 2026 : accès au premier plan sur téléphone, cartes courrier et navigation rapide ; rail compact sur tablette. Préparer chaque appareil en ligne.')
     y = table(c, ['Appareil', 'Accès à l’installation'], [
         ['Chrome / Edge sur ordinateur', 'Bouton Installer lorsque la proposition native existe ; sinon icône ou menu d’installation du navigateur.'],
         ['Android', 'Dans Chrome, utiliser la commande Installer ou Ajouter à l’écran d’accueil ; confirmer ce qui est proposé par l’appareil.'],
@@ -278,11 +323,11 @@ def generate(args):
     ], [CW * .34, CW * .66], y, size=9)
     y = note(c, 'L’installation native dépend du navigateur et du système. Sans proposition disponible, le bouton ouvre un guide adapté. Une ouverture du guide ne prouve pas une installation ; un favori n’est pas une garantie de fenêtre autonome.', y)
     y = section(c, 'Hors connexion : une coque statique, pas un serveur', y)
-    y = paragraph(c, 'Ouvrir d’abord la production en ligne et attendre sa préparation. Le précache se limite aux ressources autorisées : HTML, manifeste, bundles, polices et icônes. Les futures réponses API, jetons, documents, exports et requêtes autorisées ne doivent pas être mis en cache. Les dossiers fictifs restent locaux au navigateur, sans synchronisation institutionnelle.', M, y, size=9.7, leading=15, color=MUTED) - 17
+    y = paragraph(c, 'Contrôle public réussi en une tentative : rechargement hors ligne avec cache HTTP désactivé, tableau de bord de 42 courriers, styles, images et IBM Plex Sans chargés (400/700). Préparer d’abord chaque appareil en ligne. Le précache se limite à la coque ; dossiers fictifs et liens restent locaux, sans synchronisation institutionnelle.', M, y, size=9.7, leading=15, color=MUTED) - 17
     y = section(c, 'Un parcours de présentation en cinq minutes', y)
-    y = paragraph(c, '<b>Entrée et profil</b> → <b>recherche globale</b> → <b>nouveau courrier</b> → <b>traitement et validation</b> → <b>échange simulé</b> → <b>installation et essai hors connexion</b>.<br/><br/>Sur téléphone : cartes et navigation basse. Sur tablette : rétracter le rail. Faire défiler les fenêtres longues ; les barres assorties dépendent du navigateur. Terminer la saisie avant une mise à jour et revenir en ligne après l’essai.', M, y, size=9.7, leading=15) - 18
-    y = paragraph(c, 'Guides détaillés : docs/PRESENTATION_GUIDE.md et docs/PWA_INSTALLATION.md.', M, y, size=8.8, leading=13, color=MUTED) - 12
-    paragraph(c, 'Références navigateur : <link href="https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Installing">MDN - installation des applications web</link> ; <link href="https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable">MDN - conditions et prise en charge</link>. Les contrôles exécutés sur le pilote sont consignés séparément.', M, y, size=8.4, leading=12.5, color=MUTED)
+    y = paragraph(c, '<b>Entrée et profil</b> / <b>recherche</b> / <b>entrant et réponse liée</b> / <b>validation du sortant</b> / <b>échange simulé</b> / <b>installation et essai hors connexion</b>.<br/><br/>Sur téléphone : cartes et navigation basse. Sur tablette : rétracter le rail. Faire défiler les fenêtres longues ; les barres assorties dépendent du navigateur. Enregistrer avant une mise à jour et revenir en ligne après l’essai.', M, y, size=9.7, leading=15) - 18
+    y = paragraph(c, 'Typographie : IBM Plex Sans VF, Fontsource 5.3.0, OFL-1.1 ; provenance et empreinte dans docs/FONT_PROVENANCE.json. Instances 400/700 intégrées au PDF depuis la source locale vérifiée ; aucun TTF séparé livré.<br/>Guides : docs/PRESENTATION_GUIDE.md et docs/PWA_INSTALLATION.md.', M, y, size=8.5, leading=12.5, color=MUTED) - 12
+    paragraph(c, 'Preuves : docs/proofs/v05-public-proof.json et docs/proofs/v05-public-offline-proof.json.<br/>Références navigateur : <link href="https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Installing">MDN - installation des applications web</link> ; <link href="https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable">MDN - conditions et prise en charge</link>.', M, y, size=8.4, leading=12.5, color=MUTED)
     footer(c, 6, total)
     c.showPage()
 
@@ -293,7 +338,7 @@ def generate(args):
         'registre-mobile': ('Lire les courriers sur téléphone', 'Capture réelle du registre mobile : cartes de correspondance, filtre et navigation rapide. Les dossiers et institutions restent fictifs.'),
     }
     for index, path in enumerate(screenshots, start=7):
-        heading, description = capture_titles.get(path.stem.removeprefix('v04-'), ('Le pilote en situation de revue', 'Capture de l’application exécutée avec des données synthétiques. Elle ne démontre pas les protections de l’infrastructure cible.'))
+        heading, description = capture_titles.get(path.stem.removeprefix('v05-'), ('Le pilote en situation de revue', 'Capture de l’application exécutée avec des données synthétiques. Elle ne démontre pas les protections de l’infrastructure cible.'))
         y = title(c, index, 'Capture réelle', heading, description)
         reader = ImageReader(str(path))
         iw, ih = reader.getSize()
@@ -331,12 +376,12 @@ def generate(args):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--unit-result', default='47 tests Node réussis localement ; bilan CI final 0.4.0 à confirmer.')
-    parser.add_argument('--quality-result', default='Typage strict local réussi ; audit final 0.4.0 à confirmer.')
-    parser.add_argument('--build-result', default='Construction finale de la v0.4.0 à confirmer.')
+    parser.add_argument('--unit-result', default='56 tests Node réussis localement ; bilan CI final 0.5.0 à consigner.')
+    parser.add_argument('--quality-result', default='Typage strict local réussi ; audit final 0.5.0 à consigner.')
+    parser.add_argument('--build-result', default='Construction stricte locale de la v0.5.0 réussie ; preuve CI à consigner.')
     parser.add_argument('--e2e-result', default='En cours au moment de la préparation du dossier ; aucun résultat final revendiqué.')
     parser.add_argument('--visual-result', default='Revue finale des formats et de la lecture à documenter ; aucune certification revendiquée.')
-    parser.add_argument('--pages-status', default='Publication de la v0.4.0 à vérifier ; v0.3.1 historiquement publiée.')
+    parser.add_argument('--pages-status', default='Publication de la v0.5.0 à vérifier ; bilans antérieurs historiques.')
     parser.add_argument('--revision', default='Voir le commit de livraison et PROJECT_STATUS.md.')
     parser.add_argument('--ci-run', default='', help='Verified GitHub Actions run URL used as evidence.')
     parser.add_argument('--screenshot', action='append', default=[], help='Path of an existing, real application screenshot.')

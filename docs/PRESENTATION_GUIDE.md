@@ -1,8 +1,8 @@
-# Guide de présentation — IMPERIUM RDC / SIGCP v0.4.0
+# Guide de présentation — IMPERIUM RDC / SIGCP v0.5.0
 
-Présentation du **vendredi 27 novembre 2026**, heure de Lagos (UTC+1).
+Édition de revue du **lundi 30 novembre 2026**, heure de Lagos (UTC+1).
 
-Édition **0.4.0 validée et publiée**. Les contrôles de cette édition sont détaillés ci-dessous : 47 tests Node, 23 parcours Chromium et publication vérifiée. Les bilans v0.3.1 et v0.3 conservés ensuite restent historiques.
+Édition **0.5.0 validée et publiée**. La CI de publication sur `main` a réussi : 56 tests Node, 27 parcours Chromium et une capture conditionnelle ignorée, typage strict, audit npm à zéro et compilation de production. Six parcours locaux ciblés ont également réussi. La page et les ressources de cette version ont été vérifiées en ligne. Les bilans 0.4.0, 0.3.1 et 0.3 conservés plus bas restent historiques.
 
 Initiateur et concepteur : **LOKALA LOMBOTO Jonathan**.
 
@@ -19,10 +19,10 @@ L’emblème présenté est le fichier fourni et autorisé par le concepteur. So
 ## Préparation avant la séance
 
 1. Ouvrir la version publiée en ligne dans Chrome ou Edge sur l’ordinateur de présentation et vérifier son numéro de version. Éviter une fenêtre privée pour que les dossiers fictifs puissent être conservés normalement.
-2. Vérifier l’affichage de l’emblème, de la page d’entrée, du tableau de bord et du contrôle d’installation. Attendre le chargement de la coque de l’application avant toute démonstration hors connexion.
+2. Vérifier l’affichage de l’emblème, de la nouvelle typographie **IBM Plex Sans**, de la page d’entrée, du tableau de bord et du contrôle d’installation. Attendre le chargement de la coque de l’application avant toute démonstration hors connexion.
 3. Se familiariser avec les trois profils fictifs : **Agent pilote**, **Responsable du courrier**, **Autorité de validation**. Ils personnalisent le parcours d’entrée ; ils ne créent aucun droit de sécurité.
 4. Préparer un registre de démonstration connu. Une réinitialisation remplace les modifications locales : ne la faire qu’avant la séance, après avoir conservé tout exemple utile.
-5. Vérifier un courrier sortant validé ou expédié et un partenaire fictif connecté pour le parcours d’échange. Ne pas commencer cette séquence avec un courrier entrant ou une institution signalée indisponible.
+5. Repérer un courrier entrant d’**Institution partenaire B**, propriété de l’espace pilote A, puis préparer une réponse pour le parcours ci-dessous. Pour l’échange simulé, vérifier un courrier sortant validé ou expédié, une institution source connectée et une institution destinataire distincte et connectée. Un profil en consultation seule conserve l’accès à la lecture, sans faire progresser l’échange.
 6. Préparer la connexion Internet, un affichage lisible, la démonstration mobile si disponible et une copie du dossier de revue illustré. Conserver les guides et captures réelles localement en solution de secours.
 7. Si une mise à jour est proposée, terminer les formulaires, l’appliquer avant la présentation et refaire un passage rapide sur le parcours.
 
@@ -30,19 +30,23 @@ L’emblème présenté est le fichier fourni et autorisé par le concepteur. So
 
 | Temps | Action à montrer | Message à faire passer |
 | --- | --- | --- |
-| 00:00–00:25 | Page d’entrée, emblème, profil **Agent pilote**, puis **Ouvrir la démonstration** | « L’identité visuelle est institutionnelle. L’entrée actuelle est une session de démonstration, sans mot de passe réel. » |
-| 00:25–01:00 | Tableau de bord : volume, dossiers actifs et échéances ; ouvrir la recherche globale avec Ctrl K ou la commande de recherche | « Les indicateurs et la recherche portent sur les dossiers fictifs de ce navigateur. Le mode clair adouci et la navigation restent adaptés à l’écran. » |
-| 01:00–01:45 | **Nouveau courrier** : créer l’exemple ci-dessous | « Le propriétaire du dossier reste distinct du destinataire. La saisie est validée et un doublon possible demande une confirmation explicite. » |
-| 01:45–02:30 | Dans la fiche : affecter, passer en traitement, soumettre en validation ; ouvrir l’évolution | « Le circuit rend visibles les étapes franchies et l’historique. Il refuse les sauts d’étapes dans le pilote. » |
-| 02:30–02:55 | Valider puis archiver le courrier entrant | « La clôture du parcours se retrouve dans le registre et les indicateurs. Il s’agit d’une validation fictive locale, sans signature officielle. » |
-| 02:55–03:45 | **Réseau institutionnel** : courrier sortant éligible, partenaire fictif, préparation puis progression | « Une transmission technique, une réception administrative et un accusé de réception sont trois états différents. Ici, ils sont simulés. » |
+| 00:00–00:25 | Page d’entrée, emblème, typographie, profil **Agent pilote**, puis **Ouvrir la démonstration** | « L’interface partage une identité cohérente sur ordinateur, tablette et téléphone. L’entrée reste une session de démonstration, sans mot de passe réel. » |
+| 00:25–00:55 | Tableau de bord et recherche globale avec Ctrl K ou la commande de recherche | « Les indicateurs et la recherche portent sur les dossiers fictifs de ce navigateur. La police est servie localement et le thème clair reste adouci. » |
+| 00:55–01:35 | **Nouveau courrier** : créer l’exemple ci-dessous | « Le propriétaire du dossier reste distinct du destinataire. La saisie est validée et un doublon possible demande une confirmation explicite. » |
+| 01:35–02:25 | Fiche entrante : **Préparer une réponse**, vérifier le préremplissage puis enregistrer le sortant | « Le courrier sortant conserve un lien vers son origine et le même propriétaire. Préparer une réponse ne clôture pas et ne réinitialise pas le courrier reçu. » |
+| 02:25–02:55 | Ouvrir le courrier d’origine, retrouver la réponse, puis recharger la page | « Les deux fiches se retrouvent dans les deux sens. Le lien enregistré persiste dans ce navigateur. Il ne s’agit pas d’une transmission réelle. » |
+| 02:55–03:45 | Courrier sortant préparé : circuit de validation, puis **Réseau institutionnel** avec partenaire fictif éligible | « La validation reste fictive. Une transmission technique, une réception administrative et un accusé de réception sont trois étapes simulées distinctes. » |
 | 03:45–04:20 | **Installer l’application** ; accepter si le navigateur propose l’installation, sinon ouvrir le guide adapté | « Une icône dédiée permet de retrouver l’espace. Le mode d’installation dépend du navigateur et de l’appareil. » |
 | 04:20–04:45 | Sur l’appareil préparé, couper temporairement la connexion puis rouvrir l’application ; rétablir le réseau | « La coque statique déjà chargée reste disponible hors connexion. Les dossiers fictifs restent locaux ; aucun serveur institutionnel n’est synchronisé. » |
 | 04:45–05:00 | Conclusion et prochaine étape | « Après validation des usages : backend Java/Spring, base PostgreSQL, identité OIDC/MFA, habilitations serveur et GED privée. L’extension nationale se fera par phases autorisées. » |
 
 Si l’installation ou la confirmation système prend trop de temps, montrer le guide et garder le parcours métier comme priorité de la présentation.
 
-## Nouveautés de la revue 0.4.0
+## Nouveautés et repères de la revue 0.5.0
+
+- **Typographie locale.** IBM Plex Sans variable unifie les titres, les chiffres, les formulaires et les libellés. Les fichiers de police Latin et Latin Extended sont hébergés avec l’application, sous licence OFL ; aucun service de police tiers n’est appelé. La provenance, la version et les empreintes sont consignées dans `docs/FONT_PROVENANCE.json`, avec la licence dans `public/licenses/IBM-Plex-Sans-OFL.txt`.
+- **Réponse liée à un courrier entrant.** Dans sa fiche, choisir **Préparer une réponse**. Le type est fixé à sortant et l’institution propriétaire reste celle de l’entrant ; l’expéditeur devient le destinataire initial et le destinataire devient l’expéditeur du courrier reçu. L’objet est prérempli avec **Réponse :** et reste modifiable dans la limite du formulaire. Contrôler les données puis enregistrer. La fiche sortante affiche **Courrier d’origine** ; la fiche entrante affiche **Réponses préparées**. Utiliser leurs boutons pour naviguer, puis recharger la page afin de constater la conservation du lien. La préparation seule ne crée pas de courrier et ne modifie pas le statut de l’entrant.
+- **Registre et échanges cohérents.** Les 42 nouveaux exemples du registre appartiennent à l’espace pilote A ; B et C restent des correspondants fictifs. Les anciens dossiers déjà enregistrés dans le navigateur gardent leurs propriétaires. Pour un échange sortant, le propriétaire représente la source ; les deux institutions doivent être connectées et distinctes. Une réponse adressée au même espace reste locale. Ces règles locales ne créent aucune isolation ou habilitation serveur.
 
 - **Recherche globale.** Depuis les rubriques de l’espace de démonstration, utiliser la commande **Ouvrir la recherche globale**, `Ctrl K` ou `Cmd K` sur Mac. Saisir une référence ou plusieurs mots des métadonnées, puis ouvrir une fiche. `Tab` parcourt les résultats, `Entrée` ouvre le résultat choisi et `Échap` ferme la fenêtre. Fermer d’abord une autre fenêtre ou un formulaire : la recherche ne superpose pas une seconde fenêtre à la saisie en cours.
 - **Institutions explicites.** Le champ **Institution propriétaire du dossier** représente l’émetteur d’un échange sortant. **Choisir une institution destinataire** est une aide distincte qui ne change pas ce propriétaire. Le nom libre déjà saisi est conservé ; **Utiliser ce destinataire** permet son remplacement volontaire si un autre choix est proposé.
@@ -52,6 +56,8 @@ Si l’installation ou la confirmation système prend trop de temps, montrer le 
 - **Lecture plus douce.** Le thème clair utilise des surfaces moins éclatantes. Vérifier le confort de lecture sur l’écran de présentation ; aucune certification d’accessibilité n’est déduite de ce changement visuel.
 
 Pour illustrer l’avertissement de doublon pendant les questions, reprendre volontairement un exemple déjà enregistré. Montrer d’abord l’absence de nouvelle création, puis la comparaison des références. Ne confirmer que si l’on souhaite réellement conserver un second exemple fictif distinct. Une modification des champs ou des dossiers correspondants demande une nouvelle confirmation.
+
+Pour le parcours de réponse, utiliser de préférence un nouvel exemple B → espace pilote A. Dans le formulaire, montrer le bloc **Courrier d’origine de la réponse** avant l’enregistrement. La référence d’origine doit rester un entrant existant du même propriétaire ; une référence absente ou incohérente est refusée. Une réponse est un nouveau dossier sortant avec son propre historique ; aucun statut de l’entrant n’est réinitialisé. Le rechargement d’anciens dossiers sans lien reste accepté.
 
 ## Astuces pour téléphone et tablette
 
@@ -79,7 +85,8 @@ Pour la répétition mobile, refaire au minimum : accès, ouverture d’une cart
 | Priorité | Haute |
 | Réception | Date du jour de la présentation |
 | Échéance | Sept jours après la réception |
-| Observations | Exemple fictif destiné à la revue des usages du 27 novembre 2026. |
+| Institution propriétaire | Espace pilote IMPERIUM RDC |
+| Observations | Exemple fictif destiné à la revue des usages du 30 novembre 2026. |
 
 Conserver la référence `DEMO/...` affichée après enregistrement pour retrouver rapidement le dossier. La référence est locale au navigateur ; elle n’est pas une référence administrative officielle.
 
@@ -89,13 +96,26 @@ Conserver la référence `DEMO/...` affichée après enregistrement pour retrouv
 | --- | --- |
 | Page d’entrée | « Profils de démonstration ; identité institutionnelle à intégrer. » |
 | Validation | « Transition de traitement fictive ; aucune décision ni signature officielle. » |
+| Réponse préparée | « Nouveau courrier sortant lié à un entrant du même propriétaire ; aucune expédition et aucune clôture automatique de l’entrant. » |
 | Échanges | « Simulation des étapes ; aucune transmission à une institution réelle. » |
 | Documents | « Fiches documentaires synthétiques ; aucune pièce institutionnelle réelle hébergée. » |
 | Hors connexion | « Coque statique préparée en ligne ; données fictives conservées dans ce navigateur. » |
 | Sécurité | « Contrôles frontend vérifiés dans le périmètre exécuté ; authentification, autorisation et audit serveur restent à développer. » |
-| Résultats des tests | Citer uniquement les résultats de l’édition présentée, avec leur révision : 47 tests Node et 23 parcours Chromium réussis pour la 0.4.0, avec un scénario de captures conditionnel ignoré. Les bilans 0.3.1/0.3 restent historiques. |
+| Résultats des tests | Pour la publication 0.5.0 : 56 tests Node et 27 parcours Chromium réussis, une capture conditionnelle ignorée, typage strict, audit npm à zéro et compilation réussis. Citer le run et la révision ci-dessous ; les bilans antérieurs restent historiques. |
 
-## Contrôles vérifiés et publication de la v0.4.0
+## Contrôles vérifiés et publication de la v0.5.0
+
+Le [workflow push main 46368202706](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46368202706), révision publiée `7228537ffd7bb8a878bd4a7dc59f101b2018ceb5`, a réussi : **56 tests Node, 27 parcours Chromium et une capture conditionnelle ignorée**, typage strict, audit npm à zéro vulnérabilité signalée et compilation de production. Les tâches build `141678711747` et deploy `141679110918` sont réussies. Le déploiement a abouti le 30 novembre 2026 à 06:43 UTC. La source de la PR n°5, `628b96ba3ae7cf0b3f2927da3a0a2bdaffc71851`, avait également été validée par le [run de revue 46367381803](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46367381803).
+
+Six parcours locaux ciblés ont également réussi. Les tests des règles de réponse couvrent la conservation du propriétaire, le préremplissage, les références invalides, la longueur de l’objet, l’intégrité des liens au rechargement et les anciens dossiers sans lien. Les échanges vérifient séparément la structure d’une fiche et l’intégrité du registre complet.
+
+La revue locale couvre **54 états** sur ordinateur (1 440 px), téléphone (390 px) et tablette (820 px), en thèmes clair et sombre. **4 268 échantillons de texte IBM Plex Sans** ont été examinés, sans défaut relevé dans ce périmètre. Les quatre captures v05 figées illustrent l’entrée, le tableau de bord sur ordinateur et tablette, et le registre mobile. Cette recette ciblée ne constitue ni une certification WCAG ni la validation de tous les appareils physiques.
+
+La version publique a été vérifiée en **HTTP 200 sur 11 URL** : page, bundles `index-bUe3Y4zq.js` et `index-gEAy0Yuk.css`, manifeste, service worker, icônes, emblème et les deux polices WOFF2 attendues. Les réponses correspondent au `dist` local par empreinte SHA256 ; les polices sont servies avec le type `font/woff2`. Le manifeste conserve `id`, `start_url` et `scope` sur `/SIGCP/`, le mode `standalone` et trois icônes. Le cache statique est identifié par `9254ae3987de1470e885`, avec **13 ressources**, sans donnée métier ajoutée au cache. Ce contrôle de publication ne prétend pas qu’une installation native a été exécutée sur chaque appareil.
+
+Le **contrôle hors connexion de la version publique a réussi en une tentative effective**, le 30 novembre 2026 : cache HTTP désactivé, service worker actif, rechargement du tableau de bord et de ses 42 dossiers fictifs, styles, images et IBM Plex Sans disponibles, graisses 400 et 700 vérifiées. Les preuves sont conservées dans [le relevé de publication](proofs/v05-public-proof.json) et [le relevé du contrôle hors connexion](proofs/v05-public-offline-proof.json). Cet essai Chromium du pilote ne vaut pas validation de tous les appareils physiques ni synchronisation métier.
+
+## Historique vérifié et publication de la v0.4.0
 
 Le [workflow push main 45986496672](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45986496672), révision `be9463cd13cc596ac63e0e4a190b02272a14c223`, a réussi : **47 tests Node et 23 parcours Chromium réussis**, un scénario de captures conditionnel ignoré, audit npm à zéro vulnérabilité signalée, typage et compilation de production réussis. Six parcours locaux ciblés supplémentaires ont réussi.
 
@@ -105,7 +125,7 @@ La revue couvre **53 états sur 6 formats/thèmes**. Sur les 1 407 textes dont l
 
 Les quatre captures documentaires v0.4 sont réelles et figées : entrée, tableau de bord sur ordinateur et au format tablette, registre au format téléphone. Les résultats n’établissent pas l’existence de l’identité OIDC/MFA, des habilitations serveur ou de la messagerie institutionnelle, qui restent hors du pilote.
 
-## Historique vérifié de la v0.3.1 — distinct de la recette v0.4.0
+## Historique vérifié de la v0.3.1 — distinct de la recette v0.5.0
 
 Le [workflow main 45886138008](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45886138008), révision `1bee9bf2f77728652758725e404b1aaa1ca68475`, a réussi : **32 tests Node et 19 parcours Chromium réussis**, un scénario de captures conditionnel ignoré, audit npm à zéro vulnérabilité signalée, typage et compilation de production réussis.
 
@@ -113,7 +133,7 @@ Les tâches build et deploy sont toutes deux réussies. La version publique a é
 
 Les captures finales illustrent l’entrée, le tableau de bord sur ordinateur et tablette, ainsi que les cartes du registre sur téléphone. La recette inclut les parcours tactiles ; elle ne vaut pas démonstration d’une installation native sur chaque appareil réel ni validation de services institutionnels encore absents.
 
-## Historique vérifié de la v0.3 — distinct de la recette v0.4.0
+## Historique vérifié de la v0.3 — distinct de la recette v0.5.0
 
 La [CI v0.3, exécution 45881470660](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45881470660) a réussi sur la révision `f6e2175875ddfc3d921db8e0275f192a48445ffb` : **32 tests Node et 17 parcours Chromium réussis**, un scénario de capture conditionnel ignoré, typage strict et compilation réussis, audit npm à zéro vulnérabilité signalée.
 

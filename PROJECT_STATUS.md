@@ -1,59 +1,57 @@
-# État de livraison · IMPERIUM RDC 0.4.0
+# État de livraison · IMPERIUM RDC 0.5.0
 
-Date : 27 novembre 2026. Pilote à données exclusivement fictives, non homologué. Version 0.4.0 validée en CI et publiée sur GitHub Pages ; contrôles visuels, six captures, hors connexion public et PDF final confirmés. Les résultats 0.3.1 et antérieurs sont historiques.
+Date : 30 novembre 2026. Pilote frontend à données exclusivement fictives, non homologué. Version 0.5.0 publiée sur GitHub Pages ; validations CI/locales, revue visuelle et ressources publiques confirmées. Le contrôle public hors connexion et le dossier PDF de revue sont confirmés.
 
-## Évolutions de la version 0.4.0
+## Évolutions réalisées
 
-- Thème perle bleutée, surfaces et champs adoucis, avec reprise des contrastes des badges, du focus et des erreurs. Les modes clair/sombre et les adaptations tactiles sont conservés.
-- Recherche globale locale depuis chaque rubrique, accessible par Ctrl K, sur les métadonnées fictives ; jusqu’à douze résultats présentés.
-- Émetteur/propriétaire et destinataire distingués ; valeurs saisies dans les champs libres conservées.
-- Avertissement de doublons potentiels, suivi d’une confirmation explicite pour poursuivre l’enregistrement. Ce contrôle local ne constitue pas une garantie de dédoublonnage concurrent côté serveur.
-- Profils Agent pilote (AP), Responsable du courrier (RC) et Autorité de validation (AV) cohérents avec les avatars et les acteurs des événements fictifs.
-- Résumé des erreurs avec déplacement du focus vers la saisie à corriger, sans modification du hash de navigation.
+- IBM Plex Sans variable remplace DM Sans et Manrope dans l’interface. Deux fichiers WOFF2 originaux totalisent 76 676 octets ; licence OFL, source, empreintes des fichiers et intégrité SHA-512 de l’archive figurent dans `docs/FONT_PROVENANCE.json`. Aucun nouveau paquet npm.
+- Réponse sortante préparée depuis un entrant, champs préremplis et liens de navigation dans les fiches. La réponse possède son propre circuit ; l’annulation laisse l’origine inchangée.
+- Champ optionnel `replyToId`, compatible avec les anciens dossiers sans lien. Le chargement du registre contrôle l’existence et le type de l’origine, l’institution propriétaire, les cycles et la chronologie. Le validateur individuel est distinct de la validation des références du registre complet.
+- Consultation seule du réseau si le registre est invalide : aucune préparation, progression, reprise, réinitialisation ou sauvegarde des scénarios. L’historique et les dossiers existants restent consultables.
+- Seuls les sortants validés/expédiés dont la source est connectée peuvent préparer un échange. Changer de source efface une destination devenue invalide et impose un choix explicite.
+- Les 42 nouveaux dossiers synthétiques appartiennent au Pilote A ; expéditeurs et partenaires fictifs restent distincts. Les dossiers déjà persistés ne sont pas réaffectés automatiquement.
 
-Ces changements sont validés par les parcours du pilote ci-dessous. Aucun backend ni droit serveur n’est ajouté, aucune nouvelle dépendance n’est introduite et le schéma `Mail` reste inchangé. Les profils servent à la présentation et ne constituent pas une identité authentifiée ou des habilitations.
+L’emblème, la ligne tricolore, le thème perle bleutée, le sombre, les profils AP/RC/AV, la recherche Ctrl K, les doublons potentiels, les cartes mobiles/tablettes, le menu rétractable et les interactions respectant la réduction des mouvements sont conservés.
 
-## Fonctions conservées
+## Preuves de la 0.5.0
 
-Emblème fourni et ligne tricolore, session de démonstration, registres entrants/sortants, cartes tactiles et tableaux ordinateur, création validée, filtres/tri/pagination, workflow local, retours pour correction, fiches fictives, statistiques et échanges simulés. Le rail tablette, la navigation basse téléphone, les champs tactiles et les mouvements réduits sont conservés.
-
-La PWA garde l’identité `/SIGCP/` et le cache de coque statique : aucune réponse d’API, donnée saisie, pièce, export ou jeton n’est ajouté au cache. Les scénarios synthétiques initiaux font partie du bundle ; les dossiers créés restent dans le stockage local. La mise à jour est explicite et bloquée pendant l’édition.
-
-## État des preuves de la 0.4.0
-
-| Élément | État confirmé |
+| Contrôle | État |
 | --- | --- |
-| Tests Node | 47 réussis en CI |
-| Parcours Chromium | 23 réussis ; 1 test de captures conditionnel ignoré |
-| Typage/build et audit npm | Réussis ; 0 vulnérabilité signalée |
-| Révision applicative publiée / PR | `be9463cd13cc596ac63e0e4a190b02272a14c223`, PR 4 fusionnée |
-| Validation PR | [45985797807](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45985797807), source `ea5eccfa` |
-| Publication Pages | [45986496672](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45986496672), succès ; build `140463373730`, deploy `140463879230`, artefact `15191024538` |
-| Bundles | `index-DRwZDCfA.js` : 339,74 kB / 100,72 kB gzip ; `index-CF7AcEUd.css` : 112,82 kB / 23,20 kB gzip |
-| Cache de coque | `imperium-sigcp-shell-cc9b9de510c6dda81353`, 27 ressources statiques |
-| Ressources publiques | Page, manifeste, SW, JS, CSS, trois icônes et emblème : HTTP 200 avec types MIME attendus |
-| Parcours locaux | 6 réussis |
-| Revue visuelle | 1440/390/820 px en clair et sombre ; 53 états, 1 407 échantillons calculables sans échec ; minimum texte 5,038:1 |
-| Captures | 6 PNG `v04-*` figés |
-| Hors connexion public | 1 test réussi, scénario 25,0 s / exécution 1,0 min, code de sortie 0 ; réseau/cache HTTP désactivés, 42 dossiers/SW/CSS/DM Sans/images disponibles |
-| PDF 0.4.0 | 10 pages, 1 251 108 octets ; rendu et inspection des dix pages sans défaut constaté |
+| Tests Node | 56 réussis en CI et localement |
+| Typage TypeScript strict et build | Réussis en CI et localement |
+| Dépendances | DM Sans/Manrope retirées ; aucune nouvelle dépendance npm ; audit du retrait et CI : 0 vulnérabilité signalée |
+| Police | 2 WOFF2 originaux, 76 676 octets ; licence et provenance enregistrées |
+| Parcours Chromium | 27 réussis en CI ; un test de captures conditionnel ignoré |
+| Parcours locaux distincts | Six réussis, sans addition aux résultats CI |
+| Revue visuelle 0.5 | 54 états, 4 268 éléments, six configurations 1440/390/820 px clair/sombre ; aucun autre choix de police, débordement horizontal de la racine ou erreur JavaScript relevés |
+| Captures 0.5 | Six PNG v05 figés |
+| CI PR 5 | [run PR 46367381803](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46367381803), source `628b96ba3ae7cf0b3f2927da3a0a2bdaffc71851`, job `141676117454` réussi |
+| Source applicative fusionnée | PR 5, commit `7228537ffd7bb8a878bd4a7dc59f101b2018ceb5` |
+| Publication Pages 0.5 | [run main 46368202706](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46368202706), succès ; build `141678711747`, deploy `141679110918`, artefact `15353830390` |
+| Cache de coque 0.5 | `9254ae3987de1470e885`, 13 ressources statiques ; correspondance publique confirmée |
+| Ressources publiques 0.5 | Onze URL : HTTP 200, MIME attendus, SHA-256 identiques au dist ; page/manifeste/SW/JS/CSS/deux polices/trois icônes/emblème |
+| Bundles publiés | `index-bUe3Y4zq.js` (345 414 octets, 102,21 kB gzip), `index-gEAy0Yuk.css` (114 616 octets, 23,82 kB gzip) |
+| Hors connexion public 0.5 | Un test réussi, une tentative, aucun flaky/ignoré/échec inattendu ; scénario 55,024 s / exécution 139,067 s, réseau/cache HTTP désactivés, SW/CSS/IBM Plex Sans 400/700/images et 42 dossiers disponibles |
+| PDF de revue 0.5 | 10 pages, 1 146 551 octets ; génération, rendu et inspection des dix pages réussis, sans défaut constaté. Texte extrait sain et deux fontes incorporées distinctes, poids 400/700. |
 
-Le [rapport de validation](docs/VALIDATION_REPORT.md) distingue CI, contrôles locaux, mesures de contraste, publication et contrôle documentaire. Les fonds dégradés sont examinés manuellement ; aucune certification générale d’accessibilité n’est déduite des échantillons calculables.
+Le [rapport de validation](docs/VALIDATION_REPORT.md) tient séparés les tests locaux, la CI, les mesures visuelles, le déploiement et le contrôle documentaire. Un scénario prévu ou un ancien succès ne constitue pas un résultat de la 0.5.0.
 
-Publication 0.4.0 : https://propheticpowerfulman.github.io/SIGCP/. Le manifeste a id/scope/start_url `/SIGCP/`, le mode `standalone` et trois icônes (192 any, 512 any, 512 maskable).
+## Données et installation
 
-## Historique de la publication 0.3.1
+La PWA conserve l’identité `/SIGCP/` et le cache de coque statique : aucune réponse d’API, donnée saisie, pièce, export ou jeton n’est ajouté au cache. Le jeu synthétique initial fait partie du bundle ; les dossiers créés restent dans le stockage local. La mise à jour est explicite et bloquée pendant l’édition.
 
-Les références ci-dessous concernent la publication antérieure et ne valident pas la 0.4.0.
+Les anciens dossiers restent lisibles sans réaffectation automatique. Pour utiliser les nouveaux exemples, une réinitialisation explicite du pilote peut être effectuée avant la présentation, en acceptant l’effacement des données fictives locales.
 
-Le [run 45886138008](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45886138008) avait publié la révision `1bee9bf2f77728652758725e404b1aaa1ca68475` : 32 tests Node, 19 parcours Chromium, typage/build et audit npm sans vulnérabilité ; un test de captures conditionnel était ignoré. Build `140137188118`, deploy `140137540180`, artefact `15149296772`.
+Adresse de démonstration vérifiée : https://propheticpowerfulman.github.io/SIGCP/. Déploiement 0.5 réussi le 30 novembre 2026 à 06:43:19 UTC.
 
-Les bundles contrôlés étaient `index-CA1h1BLN.js` et `index-BctLyuSp.css`, avec le cache `9f7f654df48ed8f6037f` de 27 ressources. Le test public hors connexion avait réussi en 36 secondes ; dix captures et le PDF 0.3.1 de dix pages/1 419 426 octets avaient été inspectés. Ces preuves ne valident pas les nouveaux changements 0.4.0.
+## Historique vérifié
+
+La 0.4.0 a été publiée au commit `be9463cd13cc596ac63e0e4a190b02272a14c223`, [run 45986496672](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45986496672) : 47 tests Node, 23 Chromium, typage/build et audit sans vulnérabilité, un test conditionnel ignoré. Six parcours locaux, six captures, revue de 53 états et 1 407 échantillons calculables, hors connexion public et PDF de dix pages/1 251 108 octets ont été vérifiés pour cette édition. Ces résultats sont historiques.
+
+La 0.3.1 a été publiée au commit `1bee9bf2f77728652758725e404b1aaa1ca68475`, [run 45886138008](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45886138008) : 32 Node et 19 Chromium. Les détails des anciennes versions figurent dans le rapport et ne valident pas les changements 0.5.0.
 
 ## Limites de production
 
-Aucun backend Java, PostgreSQL, OIDC/MFA, RBAC/ABAC serveur, stockage documentaire privé, antivirus, signature vérifiable, messagerie réelle, journal inviolable, sauvegarde serveur ou migration historique n’est livré. Les profils AP/RC/AV et les événements locaux n’accordent aucun droit institutionnel. Aucune certification ni homologation revendiquée.
+Aucun backend Java, PostgreSQL, OIDC/MFA, RBAC/ABAC serveur, stockage documentaire privé, antivirus, signature vérifiable, messagerie réelle, audit inviolable, sauvegarde serveur ou migration historique n’est livré. Les profils et journaux locaux n’accordent aucun droit institutionnel. Aucune certification ni homologation revendiquée.
 
-L’emblème a été fourni par le concepteur ; sa présence ne vaut pas approbation institutionnelle. Les douze PDF institutionnels prescrits restent à produire avec leurs preuves ; le dossier de revue du pilote ne les remplace pas.
-
-Les 40 sections des prompts sont tracées dans [la matrice des exigences](docs/REQUIREMENTS_MATRIX.md). Aucun accès au système historique n’a été effectué.
+L’emblème fourni ne vaut pas approbation institutionnelle. Les douze PDF prescrits restent à produire avec leurs preuves ; le dossier de revue ne les remplace pas. Aucun accès au système historique n’a été effectué. Les 40 sections sont suivies dans [la matrice des exigences](docs/REQUIREMENTS_MATRIX.md).

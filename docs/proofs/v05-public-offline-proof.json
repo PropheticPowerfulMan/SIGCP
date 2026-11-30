@@ -1,0 +1,33 @@
+{
+  "url": "https://propheticpowerfulman.github.io/SIGCP/",
+  "capturedAt": "2026-11-30T08:06:05.976Z",
+  "test": "le shell de production se recharge hors ligne avec le cache HTTP désactivé",
+  "source": "tests/pwa-login.spec.ts",
+  "sourceSha256": "1b91750068b539262175be1f3338f766b7691726d7b22da5966ab04fee6d95f8",
+  "result": "passed",
+  "durationMs": 55024,
+  "testAttempts": 1,
+  "reporterStats": {
+    "startTime": "2026-11-30T08:03:18.196Z",
+    "duration": 139067.602,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "verifiedAssertions": {
+    "browserNetworkOffline": true,
+    "httpCacheDisabledViaCDP": true,
+    "serviceWorkerControlsReloadedPage": true,
+    "dashboardVisibleAfterReload": true,
+    "seededMailCount": 42,
+    "stylesheetLoaded": true,
+    "computedBodyFontFamily": "IBM Plex Sans",
+    "loadedIbmFontFaces": "greater than zero",
+    "documentFonts400At16px": true,
+    "documentFonts700At24px": true,
+    "visibleImagesLoaded": true
+  },
+  "evidenceNote": "Les valeurs vérifiées correspondent aux assertions du test figé réussi ; le nombre exact de FontFace chargées n’est pas exporté par ce test.",
+  "reportPath": ".local/v05-public-offline-report.json"
+}

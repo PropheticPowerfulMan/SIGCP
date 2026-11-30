@@ -1,16 +1,20 @@
-# Installer et utiliser IMPERIUM RDC — pilote PWA v0.4.0
+# Installer et utiliser IMPERIUM RDC — pilote PWA v0.5.0
 
-Guide actualisé le 27 novembre 2026. Édition **0.4.0 validée et publiée**. Les preuves de publication 0.3.1 et 0.3 conservées plus bas restent historiques.
+Guide actualisé le 30 novembre 2026. Édition **0.5.0 validée et publiée**. Le [workflow main 46368202706](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46368202706), révision `7228537ffd7bb8a878bd4a7dc59f101b2018ceb5`, a réussi : 56 tests Node, 27 parcours Chromium, une capture conditionnelle ignorée, typage strict, audit npm à zéro et compilation de production. Les tâches build et deploy sont réussies. Six parcours locaux ciblés ont également réussi. Les preuves 0.4.0, 0.3.1 et 0.3 conservées plus bas sont historiques.
 
 Adresse : [IMPERIUM RDC / SIGCP](https://propheticpowerfulman.github.io/SIGCP/).
 
 La PWA fournit un accès web et, lorsque le navigateur le permet, une icône et une fenêtre d’application. Le pilote ne collecte pas de mot de passe institutionnel. L’entrée par profil est une démonstration locale ; elle n’est ni une authentification OIDC/MFA, ni une habilitation serveur.
 
-La [CI main 0.4.0](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45986496672), révision `be9463cd13cc596ac63e0e4a190b02272a14c223`, a réussi : 47 tests Node, 23 parcours Chromium, un scénario de captures conditionnel ignoré, audit npm à zéro, typage et construction stricte réussis. La publication a été vérifiée en HTTP 200 pour la page, les deux bundles exacts, le manifeste, le service worker, les icônes et l’emblème. Ces contrôles confirment la version publiée ; ils ne constituent pas une installation native effectuée sur chaque appareil ou navigateur.
+La publication 0.5.0 a été contrôlée en HTTP 200 sur 11 URL : page, bundles `index-bUe3Y4zq.js` et `index-gEAy0Yuk.css`, manifeste, service worker, icônes, emblème et deux polices WOFF2. Les empreintes SHA256 correspondent aux fichiers construits localement. Les polices sont servies en `font/woff2`. Le manifeste utilise `/SIGCP/` pour `id`, `start_url` et `scope`, avec le mode `standalone` et trois icônes ; le cache statique `9254ae3987de1470e885` contient 13 ressources. Ces contrôles attestent la version web servie, sans prouver une installation native sur toutes les plateformes.
+
+Le contrôle public hors connexion du 30 novembre 2026 a réussi en **une tentative effective** dans Chromium, cache HTTP désactivé : service worker actif, rechargement du tableau de bord avec ses 42 dossiers fictifs, styles et images présents, IBM Plex Sans chargée et graisses 400/700 vérifiées. Voir [la preuve de publication](proofs/v05-public-proof.json) et [la preuve du contrôle hors connexion](proofs/v05-public-offline-proof.json). Ce résultat porte sur ce parcours exécuté ; chaque appareil destiné à la séance doit encore être préparé en ligne.
+
+Historique 0.4.0 : la [CI main 0.4.0](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45986496672), révision `be9463cd13cc596ac63e0e4a190b02272a14c223`, a réussi : 47 tests Node, 23 parcours Chromium, un scénario de captures conditionnel ignoré, audit npm à zéro, typage et construction stricte réussis. La publication a été vérifiée en HTTP 200 pour la page, les deux bundles exacts, le manifeste, le service worker, les icônes et l’emblème. Ces contrôles concernent la 0.4.0 ; ils ne constituent ni la recette de la 0.5.0, ni une installation native effectuée sur chaque appareil ou navigateur.
 
 Historique 0.3.1 : la [CI main 0.3.1](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45886138008), source `1bee9bf2f77728652758725e404b1aaa1ca68475`, a réussi : 32 tests Node, 19 parcours Chromium, un scénario de captures ignoré, audit npm à zéro et construction stricte réussie. La publication de cette révision a été vérifiée en HTTP 200 pour la page, les bundles attendus, le manifeste, le service worker, l’icône 512 et l’emblème. Ces preuves concernent le pilote web/PWA ; elles ne constituent pas une installation native exécutée sur toutes les plateformes.
 
-Historique distinct : la version publiée v0.3 a été contrôlée le 26 novembre 2026 : accès HTTPS, manifeste, service worker et icônes attendus accessibles. La [CI de publication](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45881652536) est réussie. Cette vérification historique ne constitue pas la recette de la v0.4.0 et ne garantit pas une installation native sur chaque appareil ; utilisez la procédure adaptée ci-dessous.
+Historique distinct : la version publiée v0.3 a été contrôlée le 26 novembre 2026 : accès HTTPS, manifeste, service worker et icônes attendus accessibles. La [CI de publication](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45881652536) est réussie. Cette vérification historique ne constitue pas la recette de la v0.5.0 et ne garantit pas une installation native sur chaque appareil ; utilisez la procédure adaptée ci-dessous.
 
 ## Depuis le bouton de l’application
 
@@ -44,11 +48,19 @@ Dans une fenêtre longue, faire défiler le contenu jusqu’aux actions. Les bar
 
 Ces améliorations concernent la présentation et la navigation ; elles ne modifient ni la portée du profil fictif, ni les garanties d’accès, ni le stockage local du pilote.
 
-## Repères de saisie et de recherche en 0.4.0
+## Repères de saisie et de recherche en 0.5.0
+
+La nouvelle typographie **IBM Plex Sans variable** est servie depuis les fichiers de l’application, avec ses jeux Latin et Latin Extended. Elle ne nécessite aucune requête à un service externe de polices. Sa licence OFL et sa provenance sont conservées dans le dépôt ; la police fait partie des ressources statiques de la coque préparée pour le mode hors connexion.
 
 La commande de recherche globale de l’en-tête est accessible au toucher. Sur un appareil avec clavier, `Ctrl K` ou `Cmd K` ouvre la même fenêtre depuis les rubriques ; fermer d’abord une autre fenêtre ou un formulaire en cours. La recherche concerne les métadonnées des courriers fictifs de ce navigateur, sans indexer de pièce jointe réelle.
 
 Lors de la préparation d’un courrier sortant, distinguer **Institution propriétaire du dossier** et **Choisir une institution destinataire**. Choisir un destinataire ne change pas l’émetteur. Un texte libre saisi reste conservé tant qu’un remplacement explicite n’a pas été demandé.
+
+Dans une fiche entrante, **Préparer une réponse** ouvre un formulaire sortant prérempli. Le bloc **Courrier d’origine de la réponse** rappelle le dossier reçu. Le type et le propriétaire restent fixés ; l’expéditeur et le destinataire sont inversés depuis l’entrant, et l’objet commence par **Réponse :**. Vérifier les champs avant d’enregistrer. Préparer ou annuler ce formulaire ne crée aucun courrier et ne change pas le statut de l’entrant.
+
+Après enregistrement, utiliser **Courrier d’origine** dans la réponse ou **Réponses préparées** dans l’entrant pour retrouver les deux dossiers. Le lien et les dossiers enregistrés persistent dans le stockage du même navigateur ; recharger la page permet de le vérifier. Une référence absente, un original sortant ou un propriétaire différent est refusé. Les anciens dossiers sans lien restent acceptés et leurs propriétaires ne sont pas réécrits automatiquement. Ce parcours n’effectue aucune transmission ni signature officielle.
+
+Le jeu initial neuf de 42 dossiers appartient à l’espace pilote A ; les partenaires B et C restent des correspondants fictifs. Pour l’échange simulé d’un sortant éligible, la source propriétaire et la destination doivent être connectées et distinctes. Le mode de consultation seule permet de lire les échanges, sans lancer leurs actions. Ces contrôles du pilote ne remplacent pas une autorisation serveur.
 
 Un avertissement de doublon possible ne doit pas être confondu avec un échec de stockage. Comparer les dossiers signalés, puis cocher la confirmation et utiliser **Confirmer et enregistrer** seulement si un nouveau courrier distinct doit être conservé. Le profil utilisé reste un acteur fictif local ; aucun mot de passe institutionnel ni droit serveur n’est ajouté.
 

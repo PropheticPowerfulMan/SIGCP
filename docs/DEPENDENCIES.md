@@ -1,13 +1,11 @@
-# Dépendances et licences — pilote 0.2
+# Dépendances et licences — pilote 0.5.0
 
-Inventaire extrait des manifests réellement installés et du verrou npm le 26 novembre 2026. Les avis et textes des licences distribués avec les paquets restent applicables.
+Inventaire du verrou `package-lock.json` et des dépendances directes au 30 novembre 2026. Les licences et notices distribuées avec les paquets restent applicables.
 
 ## Dépendances directes
 
-| Paquet | Version installée | Usage | Licence déclarée |
+| Paquet | Version verrouillée | Usage | Licence déclarée |
 | --- | --- | --- | --- |
-| @fontsource/dm-sans | 5.3.0 | Interface du pilote | OFL-1.1 |
-| @fontsource/manrope | 5.3.0 | Interface du pilote | OFL-1.1 |
 | lucide-react | 0.468.0 | Interface du pilote | ISC |
 | react | 19.2.0 | Interface du pilote | MIT |
 | react-dom | 19.2.0 | Interface du pilote | MIT |
@@ -17,9 +15,29 @@ Inventaire extrait des manifests réellement installés et du verrou npm le 26 n
 | typescript | 5.9.3 | Développement / contrôle | Apache-2.0 |
 | vite | 6.4.6 | Développement / contrôle | MIT |
 
+La 0.5.0 retire `@fontsource/dm-sans` et `@fontsource/manrope`. Aucun nouveau paquet npm n’est ajouté. L’audit du retrait et celui du [run PR 46367381803](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46367381803) signalent 0 vulnérabilité. L’audit du [run main 46368202706](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46368202706) de publication confirme aussi 0 vulnérabilité. Ce résultat n’atteste pas de la sécurité de l’infrastructure cible.
+
+## Police intégrée au dépôt
+
+IBM Plex Sans variable est utilisée sous **OFL-1.1**. Les deux WOFF2 originaux Latin/Latin Extended proviennent de la distribution `@fontsource-variable/ibm-plex-sans` **5.3.0**, sans installation de ce paquet comme dépendance. Ils totalisent **76 676 octets** (30 964 + 45 712).
+
+La [provenance](FONT_PROVENANCE.json) contient le dépôt source IBM, l’URL et la taille de l’archive, son intégrité SHA-512 et les SHA-256 des fichiers. Le texte de licence est conservé dans `public/licenses/IBM-Plex-Sans-OFL.txt` et déployé avec les ressources publiques. Les fichiers de police ne sont pas modifiés.
+
+## Outils locaux du dossier PDF
+
+Le générateur `scripts/generate_pilot_report.py` utilise Python **3.12.14**, ReportLab **4.4.9** et pypdf **6.21.4** dans l’environnement de génération vérifié. Le rendu nécessite Poppler (`pdftoppm`). FontTools **4.69.1** et Brotli **1.2.1**, installés seulement dans `.local/pdf-font-tools`, servent à décoder les WOFF2 et produire des instances de poids 400/700 dans `.local/pdf-fonts`. ReportLab incorpore ensuite les sous-ensembles dans le PDF. Les WOFF2 originaux restent intacts ; aucun TTF autonome n’est distribué.
+
+Les instances PDF utilisent des noms internes distincts `ImperiumReportSans-Regular` et `ImperiumReportSans-Bold` pour conserver des métriques séparées dans ReportLab. Ces dérivés temporaires conservent l’attribution et la licence ; ils ne remplacent pas les WOFF2 originaux de l’application.
+
+```sh
+python -m pip install --target .local/pdf-font-tools fonttools==4.69.1 brotli==1.2.1
+```
+
+Ces outils sont propres à la génération documentaire et ne sont ajoutés ni à `package.json`, ni au verrou npm, ni au bundle de l’application. Les licences des outils installés restent applicables. Le générateur vérifie les tailles et SHA-256 des polices d’origine ainsi que la présence du texte OFL.
+
 ## Verrou complet
 
-Les dépendances optionnelles par plateforme figurent aussi dans ce tableau. Le verrou package-lock.json fixe les versions et empreintes utilisées par npm ci.
+Les dépendances optionnelles par plateforme sont incluses. `npm ci` utilise les versions et empreintes du verrou.
 
 | Chemin dans le verrou | Version | Licence déclarée |
 | --- | --- | --- |
@@ -49,8 +67,6 @@ Les dépendances optionnelles par plateforme figurent aussi dans ce tableau. Le 
 | node_modules/@esbuild/win32-arm64 | 0.25.12 | MIT |
 | node_modules/@esbuild/win32-ia32 | 0.25.12 | MIT |
 | node_modules/@esbuild/win32-x64 | 0.25.12 | MIT |
-| node_modules/@fontsource/dm-sans | 5.3.0 | OFL-1.1 |
-| node_modules/@fontsource/manrope | 5.3.0 | OFL-1.1 |
 | node_modules/@playwright/test | 1.65.1 | Apache-2.0 |
 | node_modules/@rollup/rollup-android-arm-eabi | 4.68.8 | MIT |
 | node_modules/@rollup/rollup-android-arm64 | 4.68.8 | MIT |
@@ -101,6 +117,4 @@ Les dépendances optionnelles par plateforme figurent aussi dans ce tableau. Le 
 | node_modules/typescript | 5.9.3 | Apache-2.0 |
 | node_modules/vite | 6.4.6 | MIT |
 
-## Contrôle exécuté
-
-Après mise à jour de Vite 6.4.1 vers 6.4.6, npm audit a signalé zéro vulnérabilité connue. Ce résultat ponctuel ne remplace pas un audit du code, des règles métier ou de la future infrastructure.
+Les licences déclarées ne constituent pas un audit juridique indépendant. Aucune conclusion de sécurité d’exécution n’est déduite de ce seul inventaire.

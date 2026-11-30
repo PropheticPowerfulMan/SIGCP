@@ -1,0 +1,271 @@
+{
+  "version": "0.5.0",
+  "checkedAtUtc": "2026-11-30T06:44:44.6182327Z",
+  "sourceHead": "628b96ba3ae7cf0b3f2927da3a0a2bdaffc71851",
+  "publishedMergeSha": "7228537ffd7bb8a878bd4a7dc59f101b2018ceb5",
+  "publicUrl": "https://propheticpowerfulman.github.io/SIGCP/",
+  "github": {
+    "runId": 46368202706,
+    "runUrl": "https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46368202706",
+    "event": "push",
+    "branch": "main",
+    "status": "completed",
+    "conclusion": "success",
+    "completedAtUtc": "2026-11-30T06:43:22Z",
+    "buildJobId": 141678711747,
+    "buildConclusion": "success",
+    "deployJobId": 141679110918,
+    "deployConclusion": "success",
+    "artifactId": 15353830390,
+    "artifactBytes": 684691,
+    "deploymentSucceededAtUtc": "2026-11-30T06:43:19.7364086Z"
+  },
+  "ci": {
+    "npmAuditVulnerabilities": 0,
+    "node": {
+      "skipped": 0,
+      "tests": 56,
+      "failed": 0,
+      "passed": 56
+    },
+    "chromium": {
+      "skippedTest": "tests/e2e.spec.ts:201 captures de livraison réelles desktop et mobile",
+      "skipped": 1,
+      "tests": 28,
+      "durationSeconds": 28.0,
+      "passed": 27
+    },
+    "build": "tsc && vite build && node scripts/build-pwa.mjs",
+    "bundles": [
+      {
+        "gzipKB": 102.21,
+        "name": "index-bUe3Y4zq.js",
+        "kB": 345.41
+      },
+      {
+        "gzipKB": 23.82,
+        "name": "index-gEAy0Yuk.css",
+        "kB": 114.62
+      }
+    ],
+    "fonts": [
+      {
+        "name": "ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2",
+        "kB": 45.71
+      },
+      {
+        "name": "ibm-plex-sans-latin-ext-wght-normal-CIII54If.woff2",
+        "kB": 30.96
+      }
+    ],
+    "pwa": {
+      "businessDataCached": false,
+      "cacheVersion": "9254ae3987de1470e885",
+      "resources": 13
+    }
+  },
+  "checks": {
+    "allHttp200": true,
+    "assetsV05": true,
+    "allResponsesEqualLocalDist": true,
+    "cacheV05": true,
+    "precacheCount13": true,
+    "manifestPaths": true,
+    "manifestStandalone": true,
+    "manifestThreeIcons": true,
+    "fontsMimeWoff2": true
+  },
+  "http": [
+    {
+      "path": "/SIGCP/",
+      "status": 200,
+      "mime": "text/html; charset=utf-8",
+      "bytes": 1594,
+      "sha256": "3ea7a078f0cb7efe895dc9d39beb6d1a9bab1b4e2e241991a31278654f997c06",
+      "equalsLocalDist": true,
+      "assets": [
+        "/SIGCP/assets/index-bUe3Y4zq.js",
+        "/SIGCP/assets/index-gEAy0Yuk.css"
+      ],
+      "manifest": null,
+      "cache": null,
+      "precache": null
+    },
+    {
+      "path": "/SIGCP/manifest.webmanifest",
+      "status": 200,
+      "mime": "application/manifest+json; charset=utf-8",
+      "bytes": 902,
+      "sha256": "fc327ee55b28d38d1714732202c82495449009bb8ea87d097c5e9b81f2217a84",
+      "equalsLocalDist": true,
+      "assets": null,
+      "manifest": {
+        "id": "/SIGCP/",
+        "name": "IMPERIUM RDC — SIGCP",
+        "short_name": "IMPERIUM RDC",
+        "description": "Pilote de gestion et de suivi des correspondances présidentielles. Démonstration à données exclusivement fictives.",
+        "lang": "fr-CD",
+        "dir": "ltr",
+        "start_url": "/SIGCP/",
+        "scope": "/SIGCP/",
+        "display": "standalone",
+        "display_override": [
+          "standalone",
+          "minimal-ui"
+        ],
+        "orientation": "any",
+        "background_color": "#081D35",
+        "theme_color": "#081D35",
+        "categories": [
+          "productivity",
+          "business"
+        ],
+        "prefer_related_applications": false,
+        "icons": [
+          {
+            "src": "/SIGCP/brand/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "/SIGCP/brand/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "/SIGCP/brand/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+          }
+        ]
+      },
+      "cache": null,
+      "precache": null
+    },
+    {
+      "path": "/SIGCP/sw.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "bytes": 3347,
+      "sha256": "429c15a80386b14333cdd7f534550f3b9b65e2c34db00ab717bb482777762a6d",
+      "equalsLocalDist": true,
+      "assets": null,
+      "manifest": null,
+      "cache": "9254ae3987de1470e885",
+      "precache": [
+        "/SIGCP/assets/ibm-plex-sans-latin-ext-wght-normal-CIII54If.woff2",
+        "/SIGCP/assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2",
+        "/SIGCP/assets/index-bUe3Y4zq.js",
+        "/SIGCP/assets/index-gEAy0Yuk.css",
+        "/SIGCP/brand/apple-touch-icon-180.png",
+        "/SIGCP/brand/emblem-presidence.jpg",
+        "/SIGCP/brand/favicon-64.png",
+        "/SIGCP/brand/icon-192.png",
+        "/SIGCP/brand/icon-512.png",
+        "/SIGCP/brand/icon-maskable-512.png",
+        "/SIGCP/favicon.svg",
+        "/SIGCP/index.html",
+        "/SIGCP/manifest.webmanifest"
+      ]
+    },
+    {
+      "path": "/SIGCP/assets/index-bUe3Y4zq.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "bytes": 345414,
+      "sha256": "6abbe841285a44aa0fb5ff4bd2af7a8ce1bec00afae598214a7c02bd744e46c4",
+      "equalsLocalDist": true,
+      "assets": null,
+      "manifest": null,
+      "cache": null,
+      "precache": null
+    },
+    {
+      "path": "/SIGCP/assets/index-gEAy0Yuk.css",
+      "status": 200,
+      "mime": "text/css; charset=utf-8",
+      "bytes": 114616,
+      "sha256": "a30c6c35c57d9f9e2bdc7c2e96f04d4b8e25c7b7e261f6f93d7e9894a493bd13",
+      "equalsLocalDist": true,
+      "assets": null,
+      "manifest": null,
+      "cache": null,
+      "precache": null
+    },
+    {
+      "path": "/SIGCP/assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2",
+      "status": 200,
+      "mime": "font/woff2",
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
+      "equalsLocalDist": true,
+      "assets": null,
+      "manifest": null,
+      "cache": null,
+      "precache": null
+    },
+    {
+      "path": "/SIGCP/assets/ibm-plex-sans-latin-ext-wght-normal-CIII54If.woff2",
+      "status": 200,
+      "mime": "font/woff2",
+      "bytes": 30964,
+      "sha256": "d160e20920ae4d6556518d352d3af27a74e9b0de3d8fe17b1c1044fc75aa2f81",
+      "equalsLocalDist": true,
+      "assets": null,
+      "manifest": null,
+      "cache": null,
+      "precache": null
+    },
+    {
+      "path": "/SIGCP/brand/icon-192.png",
+      "status": 200,
+      "mime": "image/png",
+      "bytes": 37608,
+      "sha256": "0f8d2cc9d73b741c2cabe6c1fee2667b17b9c19d43edd033da3aca374a9ab2a7",
+      "equalsLocalDist": true,
+      "assets": null,
+      "manifest": null,
+      "cache": null,
+      "precache": null
+    },
+    {
+      "path": "/SIGCP/brand/icon-512.png",
+      "status": 200,
+      "mime": "image/png",
+      "bytes": 205570,
+      "sha256": "1823e77edc5fffb9be1b916251c7b7f54d684f6537b266c60cfed4fbbfa7734a",
+      "equalsLocalDist": true,
+      "assets": null,
+      "manifest": null,
+      "cache": null,
+      "precache": null
+    },
+    {
+      "path": "/SIGCP/brand/icon-maskable-512.png",
+      "status": 200,
+      "mime": "image/png",
+      "bytes": 133862,
+      "sha256": "a5057c1ff639cc547f262e1f5eed7d1c3b2fa08393cde034164f22f339368c1d",
+      "equalsLocalDist": true,
+      "assets": null,
+      "manifest": null,
+      "cache": null,
+      "precache": null
+    },
+    {
+      "path": "/SIGCP/brand/emblem-presidence.jpg",
+      "status": 200,
+      "mime": "image/jpeg",
+      "bytes": 61844,
+      "sha256": "1d40d86235ff4169450c1beb9fd47ca4fec485f3f26fb580a1b874db6aec3261",
+      "equalsLocalDist": true,
+      "assets": null,
+      "manifest": null,
+      "cache": null,
+      "precache": null
+    }
+  ]
+}

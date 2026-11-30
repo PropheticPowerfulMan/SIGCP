@@ -1,57 +1,56 @@
 # Publication de la démonstration GitHub Pages
 
-État vérifié le 27 novembre 2026 : version 0.4.0 publiée sur https://propheticpowerfulman.github.io/SIGCP/, page et ressources exactes contrôlées en HTTP 200. Le dépôt est public avec l’accord du propriétaire et la source Pages est GitHub Actions.
+État documentaire du 30 novembre 2026 : version 0.5.0 validée par 56 tests Node, 27 parcours Chromium, audit sans vulnérabilité et build strict en CI PR 5 ; un test de captures conditionnel ignoré. Six parcours locaux distincts réussis. PR 5 fusionnée au commit `7228537ffd7bb8a878bd4a7dc59f101b2018ceb5`. Publication et ressources publiques exactes confirmées par le [run main 46368202706](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46368202706). La publication 0.4.0 constitue l’historique vérifié.
 
-## Activation initiale
+Adresse du projet : [IMPERIUM RDC](https://propheticpowerfulman.github.io/SIGCP/). Le dépôt est public avec l’accord du propriétaire et la source Pages est GitHub Actions.
 
-1. Ouvrir https://github.com/PropheticPowerfulMan/SIGCP/settings/pages avec un compte administrateur du dépôt.
-2. Dans Build and deployment, choisir la source **GitHub Actions**.
-3. Ouvrir https://github.com/PropheticPowerfulMan/SIGCP/actions et exécuter **Validate and deploy demo** (Run workflow), ou publier une correction sur `main`.
-4. Attendre que les tâches de compilation et de déploiement soient toutes les deux réussies.
-5. Ouvrir l’URL retournée par le job de déploiement, choisir un profil fictif et vérifier le tableau de bord.
+## Chaîne de publication
 
-URL de projet attendue : https://propheticpowerfulman.github.io/SIGCP/
-Cette URL ne constitue pas une preuve de publication tant que le déploiement n’a pas réussi.
+1. Publier la correction sur une branche et faire passer la validation de la pull request, ou utiliser le déclenchement autorisé sur `main`.
+2. Le workflow **Validate and deploy demo** exécute `npm ci`, `npm audit --audit-level=high`, `npm test`, le build TypeScript/Vite/PWA puis les tests Playwright Chromium.
+3. Le job build téléverse `dist`. Le job deploy publie seulement une exécution réussie sur `main`, hors événement de pull request.
+4. Relever le SHA, le run, les jobs et l’artefact. Vérifier l’URL retournée par le déploiement, les bundles, le manifeste, le service worker, les icônes, l’emblème, les deux polices WOFF2 et la licence OFL.
+5. Contrôler le parcours d’entrée et le rechargement hors connexion sur l’URL publique avant de présenter la nouvelle édition.
 
-## Pourquoi l’activation initiale est distincte
+Les changements de documentation seuls sont ignorés par le déclencheur push ; ils ne relancent pas la publication. Aucun changement de visibilité n’est automatique.
 
-L’action officielle `actions/configure-pages` indique que `enablement: true` exige un jeton autre que `GITHUB_TOKEN`. Le jeton automatique dispose des droits pour publier une fois Pages configuré, mais ne peut pas activer un nouveau site à lui seul. L’activation manuelle dans les paramètres évite de créer un secret supplémentaire.
+## Activation et diagnostic
 
-Source : https://github.com/actions/configure-pages/blob/main/action.yml
-
-## Dépôt privé
-
-GitHub Pages dans un dépôt privé exige une offre GitHub Pro, Team ou Enterprise compatible. Le projet ne change jamais automatiquement la visibilité du dépôt. Si GitHub affiche une demande de mise à niveau, le propriétaire doit décider du mode d’hébergement ou de l’offre avant poursuite.
-
-Source : https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
-
-## Diagnostic
+Dans [Settings → Pages](https://github.com/PropheticPowerfulMan/SIGCP/settings/pages), choisir **Build and deployment → Source → GitHub Actions**. Le [workflow](https://github.com/PropheticPowerfulMan/SIGCP/actions) peut être lancé manuellement avec **Run workflow**.
 
 - **Get Pages site failed** : vérifier l’activation et la source GitHub Actions.
-- **Resource not accessible by integration** : vérifier l’offre du dépôt et les permissions `pages: write` / `id-token: write` du workflow.
-- **404 après un déploiement réussi** : patienter jusqu’à la disponibilité du site, vérifier l’URL retournée par le déploiement, la casse `/SIGCP/` et l’éventuel domaine personnalisé.
-- **Échec de build ou de tests** : corriger l’erreur dans les journaux GitHub Actions avant publication.
+- **Resource not accessible by integration** : vérifier les permissions `pages: write` et `id-token: write` du job deploy et l’éligibilité du dépôt.
+- **404 après succès** : vérifier l’URL du déploiement, la casse `/SIGCP/` et un éventuel domaine personnalisé, puis attendre la disponibilité effective.
+- **Échec de build/tests** : corriger l’erreur des journaux avant de considérer la version publiée.
 
-Les données de démonstration sont exclusivement fictives. La publication Pages n’installe pas le backend, l’identité OIDC, le stockage documentaire ou les contrôles d’accès institutionnels.
+L’activation initiale de Pages reste distincte de la publication ; la configuration du site doit exister avant le déploiement. Voir l’[action configure-pages](https://github.com/actions/configure-pages/blob/main/action.yml) et la [documentation des limites Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
 
-## Contrôle de la version installable 0.4.0
+## Vérifications de la version 0.5.0
 
-La PR 4 est fusionnée au commit applicatif `be9463cd13cc596ac63e0e4a190b02272a14c223`. La [validation PR 45985797807](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45985797807) concernait la source `ea5eccfa` ; le [run main 45986496672](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45986496672) a publié le commit fusionné. Résultats : 47 tests Node, 23 parcours Chromium, audit npm sans vulnérabilité et typage/build réussis ; un test de captures conditionnel ignoré.
+| Étape | État |
+| --- | --- |
+| Tests Node et build strict | 56 tests et build réussis en CI/localement |
+| CI PR 5 | [run PR 46367381803](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46367381803), source `628b96ba3ae7cf0b3f2927da3a0a2bdaffc71851`, build `141676117454` réussi |
+| Parcours navigateur | 27 Chromium CI et six parcours locaux distincts réussis ; un test de captures conditionnel ignoré |
+| Source fusionnée | PR 5, `7228537ffd7bb8a878bd4a7dc59f101b2018ceb5` |
+| Publication main | [run main 46368202706](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46368202706), succès ; build `141678711747`, deploy `141679110918`, artefact `15353830390` |
+| Ressources publiques | Onze URL : HTTP 200 et MIME attendus ; empreintes SHA-256 identiques au dist |
+| Cache publié | `9254ae3987de1470e885`, 13 ressources statiques ; correspondance du service worker confirmée |
+| Bundles publiés | `index-bUe3Y4zq.js` : 345 414 octets / 102,21 kB gzip ; `index-gEAy0Yuk.css` : 114 616 octets / 23,82 kB gzip |
+| Deux polices locales | Latin `IvpUvPa2`, Latin Extended `CIII54If` : HTTP 200, `font/woff2`, SHA-256 conformes |
+| Licence OFL, contrôle complémentaire | HTTP 200, `text/plain; charset=utf-8`, 4 429 octets ; contenu identique au dist par SHA-256 |
+| Test public hors connexion | Un succès en une tentative ; scénario 55,024 s / exécution 139,067 s ; réseau/cache HTTP désactivés, SW/CSS/IBM Plex Sans 400/700/images et 42 dossiers disponibles |
 
-Build `140463373730` et deploy `140463879230` réussis ; artefact Pages `15191024538`, déploiement terminé à 10:59:17 UTC. Le HTML public référence `index-DRwZDCfA.js` (339,74 kB ; 100,72 kB gzip) et `index-CF7AcEUd.css` (112,82 kB ; 23,20 kB gzip). Le cache de coque `cc9b9de510c6dda81353` contient 27 ressources statiques.
+Le [relevé public archivé](proofs/v05-public-proof.json) consigne les résultats HTTP, les empreintes et les identifiants du run de publication. La [preuve publique hors connexion](proofs/v05-public-offline-proof.json) conserve le test unique réussi, ses durées et ses assertions. Ce contrôle est distinct de la CI et ne démontre pas une installation native sur tous les systèmes.
 
-La page, le manifeste, le service worker, le JS/CSS, les trois icônes et l’emblème répondent en HTTP 200 avec les types attendus : HTML, `application/manifest+json`, `application/javascript`, `text/css`, `image/png`, `image/jpeg`. Le manifeste conserve id/scope/start_url `/SIGCP/`, `standalone` et les icônes 192 any/512 any/512 maskable.
+Le manifeste conserve l’identité, le point d’entrée et le périmètre `/SIGCP/`, le mode `standalone` et les icônes 192 any, 512 any et 512 maskable. Le service worker précache uniquement les ressources statiques connues, dont les polices compilées. Une mise à jour exige une confirmation et reste bloquée pendant une édition. Le nettoyage vise uniquement les caches `imperium-sigcp-shell-`.
 
-Six parcours locaux et la revue visuelle sur 1440/390/820 px, clair/sombre, sont confirmés. Un test public hors connexion a réussi : scénario 25,0 s, exécution 1,0 min, code de sortie 0. Réseau/cache HTTP désactivés, le service worker contrôle le tableau de bord de 42 dossiers ; CSS, DM Sans et images sont disponibles. Le [rapport](VALIDATION_REPORT.md) distingue ce contrôle de la CI et documente le PDF final 0.4.0 : dix pages, 1 251 108 octets, rendu et inspection vérifiés.
+La nouvelle propriété optionnelle `replyToId` est compatible avec les dossiers sans lien. Les anciens propriétaires ne sont pas réaffectés. Pour utiliser le nouveau jeu initial, la réinitialisation des données fictives doit être explicite. Ces opérations locales n’ajoutent aucun backend ni habilitation serveur.
 
-Le schéma `Mail` est inchangé, aucune nouvelle dépendance ni migration n’est ajoutée. La publication statique n’ajoute aucun backend ni habilitation serveur. Les anciens bundles et runs ci-dessous ne valident pas la 0.4.0.
+## Historique publié 0.4.0
 
-## Historique vérifié de la version 0.3.1
+La [validation PR 45985797807](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45985797807), source `ea5eccfa`, puis le [run main 45986496672](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45986496672) ont réussi. La PR 4 a été fusionnée au commit applicatif `be9463cd13cc596ac63e0e4a190b02272a14c223` : 47 Node, 23 Chromium, audit/typage/build et un test conditionnel ignoré.
 
-Publication vérifiée : [run 45886138008](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45886138008), révision applicative de `main` `1bee9bf2f77728652758725e404b1aaa1ca68475`. Build `140137188118` et deploy `140137540180` réussis ; artefact Pages `15149296772`. Les 32 tests Node et 19 parcours Chromium ont réussi, avec un test de captures conditionnel ignoré ; typage/build et audit npm sans vulnérabilité confirmés.
+Build `140463373730`, deploy `140463879230`, artefact `15191024538`. Bundles `index-DRwZDCfA.js` / `index-CF7AcEUd.css`, cache `cc9b9de510c6dda81353` de 27 ressources. Page, manifeste, SW, bundles, trois icônes et emblème contrôlés en HTTP 200 avec les types attendus. Le test public hors connexion a réussi en 25,0 s de scénario, 1,0 min d’exécution et code 0, avec CSS, DM Sans, images et 42 dossiers disponibles.
 
-Le HTML public sert `index-CA1h1BLN.js` (330,44 kB ; 97,65 kB gzip) et `index-BctLyuSp.css` (99,43 kB ; 20,60 kB gzip). La page, le manifeste, le service worker, ces bundles, l’icône PNG 512 et l’emblème répondent en HTTP 200 avec leurs types MIME attendus. L’identité, le démarrage et le périmètre du manifeste sont `/SIGCP/`, avec affichage `standalone` et trois icônes. Le cache de coque `9f7f654df48ed8f6037f` contient 27 ressources statiques autorisées.
-
-Le test final hors connexion sur l’adresse publique a réussi en 36 secondes avec le cache HTTP désactivé : service worker actif, tableau de bord de 42 dossiers, CSS, police DM Sans et images chargés. Ce contrôle ne remplace pas la vérification de l’installation propre au navigateur de chaque appareil.
-
-Après une correction, vérifier ces ressources et le parcours d’entrée avant d’utiliser le mode hors connexion. Les changements d’interface restent publiés par la chaîne de validation ; les mises à jour de documentation seules ne relancent pas le déploiement. Consulter [le guide d’installation](PWA_INSTALLATION.md) et [le guide de présentation](PRESENTATION_GUIDE.md).
+Ces références ne prouvent pas la publication de la 0.5.0. Le [rapport de validation](VALIDATION_REPORT.md) conserve également les publications antérieures. La publication statique ne met en place aucune identité OIDC, base métier, GED privée ni infrastructure institutionnelle.
