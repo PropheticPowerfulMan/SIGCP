@@ -1,26 +1,51 @@
-/* Consistent feedback: hover for pointers, press for touch, clear focus for keys. */
-:root{--action-focus:#ad8b42;--action-ring:#bea15d26;--action-shadow:0 6px 18px #102c4820}
-[data-theme=dark]{--action-focus:#e0c47f;--action-ring:#d7ba6b24;--action-shadow:0 6px 20px #00000030}
-button,.nav-item{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .2s ease,transform .16s ease;touch-action:manipulation}
-button:focus-visible,.nav-item:focus-visible{outline:3px solid var(--action-focus);outline-offset:3px;box-shadow:0 0 0 6px var(--action-ring)}
-.primary,.login-enter,.hero-button,.pwa-install-button{position:relative;isolation:isolate;overflow:hidden}
+/* One visual language for pointer, touch, keys and explicit pending states. */
+:root{--action-focus:#ad8b42;--action-ring:#bea15d26;--action-shadow:0 8px 24px #102c4824;--action-ease:cubic-bezier(.22,.8,.24,1)}
+[data-theme=dark]{--action-focus:#e0c47f;--action-ring:#d7ba6b24;--action-shadow:0 8px 24px #00000040}
+button,.nav-item,.presentation-download{transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .24s var(--action-ease),transform .18s var(--action-ease);touch-action:manipulation}
+button:focus-visible,.nav-item:focus-visible,.presentation-download:focus-visible{outline:3px solid var(--action-focus);outline-offset:3px;box-shadow:0 0 0 6px var(--action-ring)}
+.primary,.login-enter,.hero-button,.pwa-install-button,.pwa-update-button,.presentation-download{position:relative;isolation:isolate;overflow:hidden}
 .primary{background:linear-gradient(135deg,#0d2945,#204865);border-color:#1b3d59;box-shadow:0 3px 8px #102c481a}
-.primary::after,.login-enter::after,.hero-button::after,.pwa-install-button::after{content:'';position:absolute;inset:-50% -30%;background:linear-gradient(105deg,transparent 30%,#ffffff15 47%,#ffffff05 55%,transparent 70%);transform:translateX(-130%);pointer-events:none;transition:transform .65s ease;z-index:-1}
-button:enabled:active{transform:translateY(1px) scale(.985)}
-.primary:enabled:active,.login-enter:enabled:active{box-shadow:inset 0 2px 5px #06172b25}
-button:disabled{transform:none;box-shadow:none}
-button[aria-busy=true]{cursor:progress;opacity:.8}
-.button-spinner{animation:imperium-button-spin .85s linear infinite;flex-shrink:0;transform-origin:center}
+.primary::after,.login-enter::after,.hero-button::after,.pwa-install-button::after,.presentation-download::after{content:'';position:absolute;inset:-50% -30%;background:linear-gradient(105deg,transparent 30%,#ffffff1a 47%,#ffffff07 55%,transparent 70%);transform:translateX(-130%);pointer-events:none;transition:transform .7s var(--action-ease);z-index:-1}
+button:enabled:not([aria-disabled=true]):not([aria-busy=true]):active,.presentation-download:not([aria-disabled=true]):not([aria-busy=true]):active{transform:translateY(1px) scale(.982)}
+.primary:enabled:not([aria-disabled=true]):not([aria-busy=true]):active,.login-enter:enabled:not([aria-disabled=true]):not([aria-busy=true]):active{box-shadow:inset 0 2px 7px #06172b38}
+button:disabled,button[aria-disabled=true],button[aria-busy=true],.presentation-download[aria-disabled=true],.presentation-download[aria-busy=true]{transform:none;cursor:default}
+button[aria-busy=true],.presentation-download[aria-busy=true]{cursor:progress;opacity:.85}
+.button-spinner{animation:imperium-button-spin .8s linear infinite;flex-shrink:0;transform-origin:center}
+.primary[aria-busy=true]::after,.login-enter[aria-busy=true]::after,.pwa-install-button[aria-busy=true]::after,.pwa-update-button[aria-busy=true]::after,.presentation-download[aria-busy=true]::after{content:'';inset:auto 0 0;height:2px;background:linear-gradient(90deg,transparent,#e3c77f,transparent);animation:imperium-action-pending 1.25s ease-in-out infinite;transition:none;z-index:0}
+
+/* Portals draw outside button contents and preserve existing navigation markers. */
+.action-effect{position:fixed;z-index:10000;pointer-events:none!important;overflow:hidden;contain:strict;isolation:isolate;color:#9a783a}
+.action-effect::after{content:'';position:absolute;inset:0;border:1px solid currentColor;border-radius:inherit;box-shadow:inset 0 0 15px #b89b5a15;animation:imperium-action-ring .65s var(--action-ease) both}
+.action-effect-wave{position:absolute;border-radius:50%;background:radial-gradient(circle,#a8884a23 0,#a8884a1b 43%,#a8884a0c 61%,transparent 72%);animation:imperium-action-wave .68s var(--action-ease) both;transform-origin:center;will-change:transform,opacity}
+.action-effect-bright{color:#e2c77e}
+.action-effect-bright .action-effect-wave{background:radial-gradient(circle,#fff3cc30 0,#fff3cc20 42%,#fff3cc0a 62%,transparent 72%)}
+.action-effect-bright::after{box-shadow:inset 0 0 16px #e4c67c1c}
+.toast{animation:imperium-action-notice .3s var(--action-ease) both}
+.toast>svg{animation:imperium-action-check .38s var(--action-ease) both}
 @keyframes imperium-button-spin{to{transform:rotate(360deg)}}
+@keyframes imperium-action-wave{0%{transform:scale(.04);opacity:0}18%{opacity:1}100%{transform:scale(1);opacity:0}}
+@keyframes imperium-action-ring{0%{opacity:0}18%{opacity:.75}100%{opacity:0}}
+@keyframes imperium-action-pending{0%{transform:translateX(-100%);opacity:.25}50%{opacity:1}100%{transform:translateX(100%);opacity:.25}}
+@keyframes imperium-action-notice{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes imperium-action-check{from{opacity:.3;transform:scale(.75) rotate(-10deg)}to{opacity:1;transform:scale(1) rotate(0)}}
 @media(hover:hover) and (pointer:fine){
-  .primary:enabled:hover,.login-enter:enabled:hover{background:linear-gradient(135deg,#173b5d,#2c5875);border-color:#6d8291;box-shadow:var(--action-shadow);transform:translateY(-2px)}
-  .primary:enabled:hover::after,.login-enter:enabled:hover::after,.hero-button:enabled:hover::after,.pwa-install-button:enabled:hover::after{transform:translateX(130%)}
-  .secondary:enabled:hover,.pwa-install-button:enabled:hover,.hero-button:enabled:hover{box-shadow:var(--action-shadow);transform:translateY(-1px)}
-  .icon-button:enabled:hover{background:var(--soft);box-shadow:0 2px 7px #102c480c}
-  .text-button:enabled:hover,.guide-link:enabled:hover{color:#aa853a}
-  .mail-card:enabled:hover{box-shadow:var(--action-shadow);transform:translateY(-2px)}
-  .nav-item:hover{box-shadow:inset 0 0 0 1px #ffffff08}
-  button:enabled:active,.primary:enabled:active,.login-enter:enabled:active,.secondary:enabled:active,.mail-card:enabled:active,.pwa-install-button:enabled:active,.hero-button:enabled:active{transform:translateY(1px) scale(.985)}
+  .primary:enabled:not([aria-busy=true]):not([aria-disabled=true]):hover,.login-enter:enabled:not([aria-busy=true]):not([aria-disabled=true]):hover{background:linear-gradient(135deg,#173b5d,#2c5875);border-color:#83949e;box-shadow:var(--action-shadow),inset 0 1px 0 #ffffff12;transform:translateY(-2px)}
+  .primary:enabled:not([aria-busy=true]):not([aria-disabled=true]):hover::after,.login-enter:enabled:not([aria-busy=true]):not([aria-disabled=true]):hover::after,.hero-button:enabled:not([aria-busy=true]):not([aria-disabled=true]):hover::after,.pwa-install-button:enabled:not([aria-busy=true]):not([aria-disabled=true]):hover::after,.presentation-download:not([aria-busy=true]):not([aria-disabled=true]):hover::after{transform:translateX(130%)}
+  .secondary:enabled:not([aria-busy=true]):not([aria-disabled=true]):hover,.pwa-install-button:enabled:not([aria-busy=true]):not([aria-disabled=true]):hover,.hero-button:enabled:not([aria-busy=true]):not([aria-disabled=true]):hover,.presentation-download:not([aria-busy=true]):not([aria-disabled=true]):hover{box-shadow:var(--action-shadow);transform:translateY(-1px)}
+  .icon-button:enabled:not([aria-busy=true]):not([aria-disabled=true]):hover{background:var(--soft);box-shadow:0 3px 10px #102c4812}
+  .text-button:enabled:not([aria-busy=true]):not([aria-disabled=true]):hover,.guide-link:enabled:not([aria-busy=true]):not([aria-disabled=true]):hover{color:#aa853a}
+  .mail-card:enabled:not([aria-busy=true]):not([aria-disabled=true]):hover{box-shadow:var(--action-shadow);transform:translateY(-2px)}
+  .nav-item:hover{box-shadow:inset 0 0 0 1px #e5c98720}
+  button:enabled:not([aria-disabled=true]):not([aria-busy=true]):active,.primary:enabled:not([aria-disabled=true]):not([aria-busy=true]):active,.login-enter:enabled:not([aria-disabled=true]):not([aria-busy=true]):active,.secondary:enabled:not([aria-disabled=true]):not([aria-busy=true]):active,.mail-card:enabled:not([aria-disabled=true]):not([aria-busy=true]):active,.pwa-install-button:enabled:not([aria-disabled=true]):not([aria-busy=true]):active,.hero-button:enabled:not([aria-disabled=true]):not([aria-busy=true]):active,.presentation-download:not([aria-disabled=true]):not([aria-busy=true]):active{transform:translateY(1px) scale(.982)}
 }
-@media(prefers-reduced-motion:reduce){button,.nav-item,button::after{transition:none!important}button:enabled:active,.primary:enabled:hover,.login-enter:enabled:hover,.secondary:enabled:hover,.mail-card:enabled:hover{transform:none!important}.button-spinner{animation:none}}
-@media(forced-colors:active){.primary,.login-enter,.hero-button,.pwa-install-button{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}.primary::after,.login-enter::after,.hero-button::after,.pwa-install-button::after{display:none}button:focus-visible,.nav-item:focus-visible{outline-color:Highlight;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){
+  button,.nav-item,.presentation-download,button::after,.presentation-download::after{transition:none!important}
+  button:enabled:active,.primary:enabled:hover,.login-enter:enabled:hover,.secondary:enabled:hover,.mail-card:enabled:hover,.pwa-install-button:enabled:hover,.hero-button:enabled:hover,.presentation-download:hover,.presentation-download:active{transform:none!important}
+  .action-effect{display:none!important}
+  .button-spinner,.toast,.toast>svg,button[aria-busy=true]::after,.presentation-download[aria-busy=true]::after{animation:none!important}
+}
+@media(forced-colors:active){
+  .primary,.login-enter,.hero-button,.pwa-install-button,.pwa-update-button,.presentation-download{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}
+  .primary::after,.login-enter::after,.hero-button::after,.pwa-install-button::after,.presentation-download::after,.action-effect{display:none}
+  button:focus-visible,.nav-item:focus-visible,.presentation-download:focus-visible{outline-color:Highlight;box-shadow:none}
+}

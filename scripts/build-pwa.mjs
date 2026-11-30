@@ -5,15 +5,16 @@ import { fileURLToPath } from 'node:url';
 
 export const PWA_SCOPE = '/SIGCP/';
 export const CACHE_PREFIX = 'imperium-sigcp-shell-';
+export const PUBLIC_PRESENTATION_FILE = 'documents/IMPERIUM_RDC_Presentation.pdf';
 const ROOT_ASSETS = new Set(['index.html', 'manifest.webmanifest', 'favicon.svg', 'favicon.ico']);
-const BRAND_FILE = /^brand\/(?:emblem-presidence\.(?:jpe?g|png|webp)|icon-(?:192|512|maskable-512)\.png|apple-touch-icon(?:-180)?\.png|favicon-64\.png)$/;
+const BRAND_FILE = /^brand\/(?:emblem-presidence\.(?:jpe?g|png|webp)|icon-(?:192|512|round-192|round-512|maskable-512)\.png|apple-touch-icon(?:-180)?\.png|favicon-64\.png)$/;
 const BUNDLE_FILE = /^assets\/[a-zA-Z0-9_.-]+\.(?:js|css|woff2?|png|svg|webp|jpe?g)$/;
 
-/** Deliberately excludes API responses, exports, uploaded files and JSON records. */
+/** Only the named public presentation joins the shell; all user documents stay excluded. */
 export function isShellAsset(relativePath) {
   return typeof relativePath === 'string' && !relativePath.includes('..') &&
     !relativePath.includes('\\') && !relativePath.includes('?') &&
-    (ROOT_ASSETS.has(relativePath) || BRAND_FILE.test(relativePath) || BUNDLE_FILE.test(relativePath));
+    (ROOT_ASSETS.has(relativePath) || relativePath === PUBLIC_PRESENTATION_FILE || BRAND_FILE.test(relativePath) || BUNDLE_FILE.test(relativePath));
 }
 
 async function walk(directory, prefix = '') {
@@ -34,6 +35,7 @@ const SCOPE = ${JSON.stringify(scope)};
 const CACHE_PREFIX = ${JSON.stringify(CACHE_PREFIX)};
 const CACHE_NAME = CACHE_PREFIX + ${JSON.stringify(revision)};
 const SHELL_URL = SCOPE + 'index.html';
+const PRESENTATION_URL = SCOPE + ${JSON.stringify(PUBLIC_PRESENTATION_FILE)};
 const PRECACHE_URLS = ${JSON.stringify(assets)};
 const ALLOWED_PATHS = new Set(PRECACHE_URLS);
 
@@ -42,6 +44,7 @@ function isEligible(request) {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || !url.pathname.startsWith(SCOPE) || url.search) return false;
   if (request.headers.has('Authorization')) return false;
+  if (url.pathname === PRESENTATION_URL) return ALLOWED_PATHS.has(url.pathname);
   if (/\\/(?:api|auth|oauth|callback|login|logout|files|uploads|exports|documents)(?:\\/|$)/i.test(url.pathname)) return false;
   return url.pathname === SCOPE || ALLOWED_PATHS.has(url.pathname);
 }
@@ -74,11 +77,30 @@ self.addEventListener('message', event => {
   } catch { /* A malformed or unrelated message never activates an update. */ }
 });
 
+async function presentationRange(response, value) {
+  const range = /^bytes=(\\d*)-(\\d*)$/.exec(value.trim());
+  if (!range || (!range[1] && !range[2])) return response;
+  const bytes = await response.arrayBuffer();
+  const total = bytes.byteLength;
+  let start = range[1] ? Number(range[1]) : Math.max(0, total - Number(range[2]));
+  let end = range[1] && range[2] ? Number(range[2]) : total - 1;
+  if ((range[1] && !Number.isSafeInteger(Number(range[1]))) || (range[2] && !Number.isSafeInteger(Number(range[2]))) || !Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 0 || start >= total || end < start || (!range[1] && Number(range[2]) === 0)) {
+    return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + total } });
+  }
+  end = Math.min(end, total - 1);
+  const headers = new Headers(response.headers);
+  headers.delete('Content-Encoding');
+  headers.set('Content-Range', 'bytes ' + start + '-' + end + '/' + total);
+  headers.set('Content-Length', String(end - start + 1));
+  headers.set('Accept-Ranges', 'bytes');
+  return new Response(bytes.slice(start, end + 1), { status: 206, headers });
+}
+
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (!isEligible(request)) return;
   const url = new URL(request.url);
-  if (request.mode === 'navigate') {
+  if (request.mode === 'navigate' && url.pathname !== PRESENTATION_URL) {
     // Only the known application entry is an offline navigation fallback.
     if (url.pathname !== SCOPE && url.pathname !== SHELL_URL) return;
     event.respondWith((async () => {
@@ -95,7 +117,11 @@ self.addEventListener('fetch', event => {
   }
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    return (await cache.match(url.pathname)) || fetch(request);
+    const response = (await cache.match(url.pathname)) || await fetch(request);
+    if (url.pathname === PRESENTATION_URL && response.status === 200 && request.headers.has('Range') && !request.headers.has('If-Range')) {
+      return presentationRange(response, request.headers.get('Range'));
+    }
+    return response;
   })());
 });
 `;
@@ -120,6 +146,11 @@ export async function buildPwa({ outDir = path.resolve('dist') } = {}) {
     throw new Error('Les icônes 192, 512 et maskable sont requises.');
   }
   const allFiles = await walk(outDir);
+  if (!allFiles.includes(PUBLIC_PRESENTATION_FILE)) throw new Error('Le dossier de présentation public est manquant.');
+  const presentation = await readFile(path.join(outDir, PUBLIC_PRESENTATION_FILE));
+  if (presentation.subarray(0, 5).toString('ascii') !== '%PDF-' || presentation.length > 25 * 1024 * 1024) {
+    throw new Error('Le dossier de présentation doit être un PDF valide de moins de 25 Mio.');
+  }
   const files = allFiles.filter(isShellAsset);
   if (!files.includes('index.html') || !files.some(file => /^assets\/.+\.js$/.test(file))) throw new Error('Le bundle de production est incomplet.');
   const hash = createHash('sha256');
@@ -128,8 +159,12 @@ export async function buildPwa({ outDir = path.resolve('dist') } = {}) {
     hash.update(await readFile(path.join(outDir, file)));
     hash.update('\0');
   }
-  const revision = hash.digest('hex').slice(0, 20);
   const assets = files.map(file => PWA_SCOPE + file);
+  // A worker-only update gets a fresh namespace as well, so a failed install
+  // can never delete the complete cache still used by the active worker.
+  hash.update('\0service-worker-template\0');
+  hash.update(renderServiceWorker({ revision: '__CONTENT_REVISION__', assets }));
+  const revision = hash.digest('hex').slice(0, 20);
   await writeFile(path.join(outDir, 'sw.js'), renderServiceWorker({ revision, assets }), 'utf8');
   return { revision, assets, cacheName: CACHE_PREFIX + revision };
 }

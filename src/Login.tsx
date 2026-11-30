@@ -16,6 +16,7 @@ import {
   UsersRound,
 } from 'lucide-react';
 import { Modal } from './ui';
+import { PresentationDownload } from './PresentationDownload';
 import './login.css';
 
 export interface LoginProps {
@@ -93,6 +94,8 @@ export function Login({ onEnter, onInstall }: LoginProps) {
               <button className="login-enter" type="submit"><LogIn size={19} />Ouvrir la démonstration</button>
               <p className="login-no-credentials"><LockKeyhole size={14} />Aucun identifiant ni mot de passe réel requis</p>
             </form>
+
+            <PresentationDownload />
 
             {onInstall && <button className="login-install" type="button" onClick={onInstall}><span className="login-install-icon"><Download size={20} /></span><span><strong>Installer l’application</strong><small>Retrouver IMPERIUM RDC depuis votre appareil</small></span><span className="login-install-tag">PWA</span></button>}
 

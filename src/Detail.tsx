@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import {PresentationDownload} from './PresentationDownload';
 import {FileText,GitBranch,Paperclip,Check,ShieldCheck,Download,Settings,Sun,Moon,RotateCcw,Clock3,CheckCircle2,LockKeyhole,BookOpen,Inbox} from 'lucide-react';
 import {nextStatuses,isOverdue,exportCsv,type Mail,type MailStatus} from './domain.ts';
 import {Modal,Status,Priority,Notice,Empty,formatDate,formatTime,download} from './ui';
@@ -23,6 +24,7 @@ export function Help({onClose}:{onClose:()=>void}) {
     <p className="intro-paragraph">Votre guide du pilote : du premier accès au suivi d’un courrier, sur ordinateur, tablette ou téléphone.</p>
     <div className="guide-steps">{steps.map(([n,h,p])=><div key={n}><span>{n}</span><div><h3>{h}</h3><p>{p}</p></div></div>)}</div>
     <Notice>Utilisez uniquement des données fictives. La PWA et les profils de démonstration ne remplacent pas une authentification institutionnelle. L’identité OIDC, le MFA, les habilitations et les services métier restent à intégrer sur l’infrastructure cible.</Notice>
+    <section className="presentation-help" aria-label="Dossier de présentation"><h3>Emportez la présentation du projet</h3><PresentationDownload/><p className="intro-paragraph">Après une première préparation en ligne, le dossier est également disponible hors connexion dans la PWA. Selon votre appareil, le PDF peut s’ouvrir pour être enregistré depuis le menu de partage.</p></section>
     <button className="primary" onClick={onClose}>Explorer la démonstration</button>
   </Modal>;
 }
