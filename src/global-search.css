@@ -3,7 +3,7 @@
 .global-search-field{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 8px 0 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--muted)}
 .global-search-field:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px var(--soft)}
 .global-search-field>svg{flex-shrink:0}
-.global-search-field input{width:100%;min-width:0;flex:1;min-height:54px;padding:13px 0;border:0;outline:none;background:var(--panel);color:var(--ink);font:400 16px/1.6 'DM Sans',sans-serif;box-shadow:none}
+.global-search-field input{width:100%;min-width:0;flex:1;min-height:54px;padding:13px 0;border:0;outline:none;background:var(--panel);color:var(--ink);font:400 16px/1.6 'IBM Plex Sans',sans-serif;box-shadow:none}
 .global-search-field input::placeholder{color:var(--muted);opacity:1}
 .global-search-field input:focus{outline:none;box-shadow:none}
 .global-search-field input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
@@ -15,7 +15,7 @@
 .global-search-summary>span{max-width:430px;font-size:12px;color:var(--muted)}
 .global-search-results{list-style:none;margin:0;padding:16px 4px 4px;max-height:min(48dvh,520px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) var(--panel)}
 .global-search-results>li+li{margin-top:10px}
-.global-search-result{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:15px;width:100%;padding:18px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:400 14px/1.6 'DM Sans',sans-serif}
+.global-search-result{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:15px;width:100%;padding:18px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:400 14px/1.6 'IBM Plex Sans',sans-serif}
 .global-search-result:hover{background:var(--soft);border-color:var(--muted)}
 .global-search-result:focus-visible,.global-search-clear:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .global-search-result-content{min-width:0}
