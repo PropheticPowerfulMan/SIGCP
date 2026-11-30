@@ -105,18 +105,24 @@ test('le manifeste installe le pilote au bon périmètre avec une vraie icône P
   expect(response.headers()['content-type']).toMatch(/json|manifest/i);
   const manifest = await response.json();
   expect(manifest.name).toContain('IMPERIUM');
+  expect(manifest.id).toBe('/SIGCP/');
   expect(manifest.display).toBe('standalone');
   expect(new URL(manifest.scope, manifestUrl).pathname).toBe('/SIGCP/');
   expect(new URL(manifest.start_url, manifestUrl).pathname).toBe('/SIGCP/');
   expect(new URL(manifest.start_url, manifestUrl).origin).toBe(new URL(manifestUrl).origin);
   expect(Array.isArray(manifest.icons)).toBe(true);
-  const icons = manifest.icons as Array<{ src: string; sizes: string; type?: string }>;
-  const large = icons.find(icon => icon.sizes.split(/\s+/).includes('512x512'));
+  const icons = manifest.icons as Array<{ src: string; sizes: string; type?: string; purpose?: string }>;
+  expect(icons).toEqual(expect.arrayContaining([
+    expect.objectContaining({ src: '/SIGCP/brand/icon-round-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' }),
+    expect.objectContaining({ src: '/SIGCP/brand/icon-round-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }),
+    expect.objectContaining({ src: '/SIGCP/brand/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }),
+  ]));
+  const large = icons.find(icon => icon.sizes.split(/\s+/).includes('512x512') && icon.purpose === 'any');
   expect(large, 'Une icône PNG réelle de 512 × 512 pixels est nécessaire.').toBeTruthy();
   expect(large!.type).toBe('image/png');
   const iconUrl = new URL(large!.src, manifestUrl);
   expect(iconUrl.origin).toBe(new URL(manifestUrl).origin);
-  expect(iconUrl.pathname).toMatch(/^\/SIGCP\//);
+  expect(iconUrl.pathname).toBe('/SIGCP/brand/icon-round-512.png');
   const iconResponse = await request.get(iconUrl.href);
   expect(iconResponse.status()).toBe(200);
   expect(iconResponse.headers()['content-type']).toContain('image/png');
@@ -168,9 +174,11 @@ test('le service worker conserve uniquement des assets statiques et ignore les s
   await page.reload({ waitUntil: 'domcontentloaded' });
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   await page.evaluate(async () => {
-    for (const path of ['api/demo-private-cache-probe', 'auth/demo-session-cache-probe']) {
+    for (const path of ['api/demo-private-cache-probe', 'auth/demo-session-cache-probe', 'documents/demo-private-cache-probe.pdf']) {
+      const headers: Record<string, string> = {};
+      if (!path.startsWith('documents/')) headers.Authorization = 'Bearer SYNTHETIC_TEST_ONLY_DO_NOT_CACHE';
       await fetch(new URL(path, location.href.split('#')[0]), {
-        headers: { Authorization: 'Bearer SYNTHETIC_TEST_ONLY_DO_NOT_CACHE' },
+        headers,
         credentials: 'omit', cache: 'no-store',
       }).then(response => response.arrayBuffer()).catch(() => undefined);
     }
@@ -187,14 +195,17 @@ test('le service worker conserve uniquement des assets statiques et ignore les s
   expect(cached.names.length).toBeGreaterThan(0);
   expect(cached.requests.length).toBeGreaterThan(0);
   const origin = new URL(page.url()).origin;
-  const forbidden = /\/(?:api|auth|oauth|session|sessions|token|tokens|courriers|users)(?:\/|$)/i;
+  const publicPresentation = '/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf';
+  expect(cached.requests.some(entry => new URL(entry.url).pathname === publicPresentation)).toBe(true);
+  const forbidden = /\/(?:api|auth|oauth|session|sessions|token|tokens|courriers|users|documents|files|uploads|exports)(?:\/|$)/i;
   for (const entry of cached.requests) {
     const url = new URL(entry.url);
     expect(url.origin).toBe(origin);
     expect(url.pathname).toMatch(/^\/SIGCP\//);
-    expect(url.pathname).not.toMatch(forbidden);
+    if (url.pathname !== publicPresentation) expect(url.pathname).not.toMatch(forbidden);
+    expect(url.search).toBe('');
     expect(entry.authorization).toBeNull();
-    const staticAsset = url.pathname === '/SIGCP/' || /\.(?:html|js|css|woff2?|png|jpe?g|webp|avif|gif|svg|ico|webmanifest)$/i.test(url.pathname) || /\/manifest\.json$/i.test(url.pathname);
+    const staticAsset = url.pathname === '/SIGCP/' || url.pathname === publicPresentation || /\.(?:html|js|css|woff2?|png|jpe?g|webp|avif|gif|svg|ico|webmanifest)$/i.test(url.pathname) || /\/manifest\.json$/i.test(url.pathname);
     expect(staticAsset, `Le cache ne doit pas contenir de données applicatives : ${url.pathname}`).toBe(true);
   }
 });
