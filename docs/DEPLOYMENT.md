@@ -1,20 +1,41 @@
 # Publication de la démonstration GitHub Pages
 
-État documentaire du 30 novembre 2026 : version 0.5.0 validée par 56 tests Node, 27 parcours Chromium, audit sans vulnérabilité et build strict en CI PR 5 ; un test de captures conditionnel ignoré. Six parcours locaux distincts réussis. PR 5 fusionnée au commit `7228537ffd7bb8a878bd4a7dc59f101b2018ceb5`. Publication et ressources publiques exactes confirmées par le [run main 46368202706](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46368202706). La publication 0.4.0 constitue l’historique vérifié.
+État du 30 novembre 2026 : version 0.6.0 publiée et contrôlée. CI PR 6 confirmée par le [run PR 46393395763](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46393395763) : 62 Node, 34 Chromium, un test de captures conditionnel ignoré, audit sans vulnérabilité et build final strict réussis. PR 6 fusionnée au commit `b52bcd0cc80b1179a928b0a1343aee896e33c0a6`. Publication et 19 URL publiques vérifiées par le [run main 46394172025](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46394172025) ; les trois tests publics de téléchargement/hors connexion ont réussi sans reprise, distincts de la CI.
 
-Adresse du projet : [IMPERIUM RDC](https://propheticpowerfulman.github.io/SIGCP/). Le dépôt est public avec l’accord du propriétaire et la source Pages est GitHub Actions.
+Adresse du projet : [IMPERIUM RDC](https://propheticpowerfulman.github.io/SIGCP/). La source Pages est GitHub Actions. L’URL existante ne prouve pas que la nouvelle édition est déployée.
 
-## Chaîne de publication
+## Construction et publication 0.6.0
 
-1. Publier la correction sur une branche et faire passer la validation de la pull request, ou utiliser le déclenchement autorisé sur `main`.
-2. Le workflow **Validate and deploy demo** exécute `npm ci`, `npm audit --audit-level=high`, `npm test`, le build TypeScript/Vite/PWA puis les tests Playwright Chromium.
-3. Le job build téléverse `dist`. Le job deploy publie seulement une exécution réussie sur `main`, hors événement de pull request.
-4. Relever le SHA, le run, les jobs et l’artefact. Vérifier l’URL retournée par le déploiement, les bundles, le manifeste, le service worker, les icônes, l’emblème, les deux polices WOFF2 et la licence OFL.
-5. Contrôler le parcours d’entrée et le rechargement hors connexion sur l’URL publique avant de présenter la nouvelle édition.
+1. Geler le dossier illustré puis placer le PDF public à `public/documents/IMPERIUM_RDC_Presentation.pdf`. Vérifier ses pages rendues et sa taille maximale de 25 Mio ; le build refuse l’absence ou une signature différente de `%PDF-`.
+2. Exécuter les tests et la construction finale. Le workflow **Validate and deploy demo** utilise `npm ci`, `npm audit --audit-level=high`, `npm test`, build TypeScript/Vite/PWA puis Playwright Chromium.
+3. Publier la source autorisée. Le job deploy n’exécute que la construction réussie de `main`, hors événement de pull request ; `dist` constitue l’artefact Pages.
+4. Relever SHA, run, jobs, artefact, noms des bundles et version du cache. Contrôler page, manifeste, service worker, deux WOFF2, icônes arrondies/maskable, emblème, licence et PDF public avec leurs types MIME et empreintes.
+5. Tester le téléchargement depuis les accès prévus, puis le rechargement public hors connexion et les plages simples PDF 206/416. Vérifier le véritable PDF après activation du nouveau service worker.
 
-Les changements de documentation seuls sont ignorés par le déclencheur push ; ils ne relancent pas la publication. Aucun changement de visibilité n’est automatique.
+Le chemin public du document est `/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf`. Ses octets contribuent à l’empreinte du cache avec les ressources admises et le code canonique du worker. Un changement du worker seul utilise un nouvel espace de cache ; une installation échouée ne supprime pas le cache de la version active. Les autres documents, courriers, téléversements, exports, données d’API et jetons restent exclus ; cette exception ne doit pas être élargie aux pièces métier.
+
+Les mises à jour exigent une confirmation et restent bloquées pendant l’édition. Seuls les caches `imperium-sigcp-shell-` sont nettoyés. Les changements de documentation seuls sont ignorés par le déclencheur push ; ils ne relancent pas le déploiement. La visibilité du dépôt n’est pas modifiée automatiquement.
+
+## Vérifications 0.6.0
+
+| Étape | État |
+| --- | --- |
+| Node et build strict final | 62 tests et construction finale avec PDF réussis en CI PR 6 |
+| PDF illustré final | 35 pages/29 captures/35 signets, 4 420 731 octets ; deux copies identiques et rendu/relecture contrôlés ; SHA-256 `a2dc0448b6d2d13a7df712210343aa53a7987b2d126fa64f5845a35eab5b0a69` |
+| Nouveaux parcours navigateur locaux | Sept réussis sans reprise en 1,1 min : quatre effets et trois PDF ; distincts de la CI complète |
+| CI PR 6 | [run PR 46393395763](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46393395763), build `141761196216` réussi ; audit sans vulnérabilité |
+| Suite Chromium complète | 34 réussis ; un test de captures conditionnel ignoré |
+| Source fusionnée | PR 6, `b52bcd0cc80b1179a928b0a1343aee896e33c0a6` |
+| Cache/bundles du build | `7678f4b3332f647e3da6`, 16 ressources ; `index-CUnNY4uk.js` / `index-BP1UKWf3.css` |
+| Publication main | [run main 46394172025](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46394172025), succès ; source `b52bcd0cc80b1179a928b0a1343aee896e33c0a6`, build `141763834131`, deploy `141764596276`, artefact `15364664051` |
+| Ressources publiques/bundles/cache | 19 URL HTTP 200/MIME et SHA-256 conformes au dist ; JS 352 604 octets / 104,68 kB gzip, CSS 123 032 / 25,19 kB gzip ; cache `7678f4b3332f647e3da6`, 16 entrées |
+| PDF public | HTTP 200, application/pdf, %PDF-, 4 420 731 octets, SHA-256 identique aux copies public/docs/dist |
+| Contrôles publics PDF/hors connexion | Trois réussis sans reprise, flaky, ignoré ni échec inattendu ; 182,785 s au total. Téléchargement/octet exact, menu mobile et PDF hors connexion/plage 206, puis coque/IBM 400-700/CSS/images/42 dossiers vérifiés |
+
+Le [relevé public archivé](proofs/v06-public-proof.json) contient les 19 réponses, empreintes, informations du manifeste et références de publication. Le PDF est accessible à [son adresse publique](https://propheticpowerfulman.github.io/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf). La [preuve navigateur archivée](proofs/v06-public-offline-proof.json) consigne les trois tests publics réussis et leurs assertions. La plage 206 est exercée publiquement ; le worker implémente aussi le refus 416 des plages impossibles. Cette recette ne certifie pas l’installation native sur tous les appareils.
 
 ## Activation et diagnostic
+
 
 Dans [Settings → Pages](https://github.com/PropheticPowerfulMan/SIGCP/settings/pages), choisir **Build and deployment → Source → GitHub Actions**. Le [workflow](https://github.com/PropheticPowerfulMan/SIGCP/actions) peut être lancé manuellement avec **Run workflow**.
 
@@ -25,32 +46,11 @@ Dans [Settings → Pages](https://github.com/PropheticPowerfulMan/SIGCP/settings
 
 L’activation initiale de Pages reste distincte de la publication ; la configuration du site doit exister avant le déploiement. Voir l’[action configure-pages](https://github.com/actions/configure-pages/blob/main/action.yml) et la [documentation des limites Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
 
-## Vérifications de la version 0.5.0
 
-| Étape | État |
-| --- | --- |
-| Tests Node et build strict | 56 tests et build réussis en CI/localement |
-| CI PR 5 | [run PR 46367381803](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46367381803), source `628b96ba3ae7cf0b3f2927da3a0a2bdaffc71851`, build `141676117454` réussi |
-| Parcours navigateur | 27 Chromium CI et six parcours locaux distincts réussis ; un test de captures conditionnel ignoré |
-| Source fusionnée | PR 5, `7228537ffd7bb8a878bd4a7dc59f101b2018ceb5` |
-| Publication main | [run main 46368202706](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46368202706), succès ; build `141678711747`, deploy `141679110918`, artefact `15353830390` |
-| Ressources publiques | Onze URL : HTTP 200 et MIME attendus ; empreintes SHA-256 identiques au dist |
-| Cache publié | `9254ae3987de1470e885`, 13 ressources statiques ; correspondance du service worker confirmée |
-| Bundles publiés | `index-bUe3Y4zq.js` : 345 414 octets / 102,21 kB gzip ; `index-gEAy0Yuk.css` : 114 616 octets / 23,82 kB gzip |
-| Deux polices locales | Latin `IvpUvPa2`, Latin Extended `CIII54If` : HTTP 200, `font/woff2`, SHA-256 conformes |
-| Licence OFL, contrôle complémentaire | HTTP 200, `text/plain; charset=utf-8`, 4 429 octets ; contenu identique au dist par SHA-256 |
-| Test public hors connexion | Un succès en une tentative ; scénario 55,024 s / exécution 139,067 s ; réseau/cache HTTP désactivés, SW/CSS/IBM Plex Sans 400/700/images et 42 dossiers disponibles |
+## Historique publié 0.5.0
 
-Le [relevé public archivé](proofs/v05-public-proof.json) consigne les résultats HTTP, les empreintes et les identifiants du run de publication. La [preuve publique hors connexion](proofs/v05-public-offline-proof.json) conserve le test unique réussi, ses durées et ses assertions. Ce contrôle est distinct de la CI et ne démontre pas une installation native sur tous les systèmes.
+Le [run main 46368202706](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46368202706) avait publié le commit `7228537ffd7bb8a878bd4a7dc59f101b2018ceb5` : 56 Node, 27 Chromium, un test de captures ignoré, audit sans vulnérabilité et build strict. Build `141678711747`, deploy `141679110918`, artefact `15353830390`.
 
-Le manifeste conserve l’identité, le point d’entrée et le périmètre `/SIGCP/`, le mode `standalone` et les icônes 192 any, 512 any et 512 maskable. Le service worker précache uniquement les ressources statiques connues, dont les polices compilées. Une mise à jour exige une confirmation et reste bloquée pendant une édition. Le nettoyage vise uniquement les caches `imperium-sigcp-shell-`.
+Bundles `index-bUe3Y4zq.js` / `index-gEAy0Yuk.css`, cache `9254ae3987de1470e885` de 13 ressources. Onze URL HTTP 200/MIME/digests conformes, licence contrôlée séparément. Le [relevé de publication](proofs/v05-public-proof.json) et le [test public hors connexion](proofs/v05-public-offline-proof.json) sont historiques. Ce dernier a réussi en une tentative (55,024 s de scénario / 139,067 s d’exécution), avec SW/CSS/IBM Plex Sans/images et 42 dossiers disponibles ; il ne testait pas le nouveau PDF public.
 
-La nouvelle propriété optionnelle `replyToId` est compatible avec les dossiers sans lien. Les anciens propriétaires ne sont pas réaffectés. Pour utiliser le nouveau jeu initial, la réinitialisation des données fictives doit être explicite. Ces opérations locales n’ajoutent aucun backend ni habilitation serveur.
-
-## Historique publié 0.4.0
-
-La [validation PR 45985797807](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45985797807), source `ea5eccfa`, puis le [run main 45986496672](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45986496672) ont réussi. La PR 4 a été fusionnée au commit applicatif `be9463cd13cc596ac63e0e4a190b02272a14c223` : 47 Node, 23 Chromium, audit/typage/build et un test conditionnel ignoré.
-
-Build `140463373730`, deploy `140463879230`, artefact `15191024538`. Bundles `index-DRwZDCfA.js` / `index-CF7AcEUd.css`, cache `cc9b9de510c6dda81353` de 27 ressources. Page, manifeste, SW, bundles, trois icônes et emblème contrôlés en HTTP 200 avec les types attendus. Le test public hors connexion a réussi en 25,0 s de scénario, 1,0 min d’exécution et code 0, avec CSS, DM Sans, images et 42 dossiers disponibles.
-
-Ces références ne prouvent pas la publication de la 0.5.0. Le [rapport de validation](VALIDATION_REPORT.md) conserve également les publications antérieures. La publication statique ne met en place aucune identité OIDC, base métier, GED privée ni infrastructure institutionnelle.
+Ces résultats ne valident pas la 0.6.0. Le [rapport](VALIDATION_REPORT.md) conserve également les éditions antérieures. Aucune publication statique ne met en place l’identité, les autorisations serveur, la base métier ou la GED privée.

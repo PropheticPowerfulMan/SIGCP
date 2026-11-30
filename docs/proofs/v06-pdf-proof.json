@@ -1,0 +1,16 @@
+{
+  "pages": 35,
+  "captures": 29,
+  "bytes": 4420731,
+  "sha256": "a2dc0448b6d2d13a7df712210343aa53a7987b2d126fa64f5845a35eab5b0a69",
+  "fonts": [
+    "/AAAAAA+ImperiumReportSans-Bold",
+    "/AAAAAA+ImperiumReportSans-Regular",
+    "/Helvetica"
+  ],
+  "minimumExtractedTextLength": 396,
+  "captureHashesVerified": true,
+  "renderedPages": 35,
+  "outlineEntries": 35,
+  "publicCopyIdentical": true
+}

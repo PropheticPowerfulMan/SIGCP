@@ -1,0 +1,531 @@
+{
+  "version": "0.6.0",
+  "capturedAtUtc": "2026-11-30T08:33:59.293Z",
+  "environment": "Local production preview, synthetic data only; browser viewport emulation, no physical-device certification",
+  "captures": [
+    {
+      "title": "Accéder au pilote et au dossier",
+      "description": "Page d’entrée : emblème fourni, profils fictifs, installation et présentation PDF téléchargeable.",
+      "category": "Accès",
+      "focus": "Choisir un profil de démonstration. Aucun identifiant institutionnel réel n’est demandé.",
+      "file": "docs/screenshots/v06-login.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "route": "#/login",
+      "sha256": "b679643fe60c71292a4ca764f1d8ef5a228067f23eab2ddfd206393c2dd3071d"
+    },
+    {
+      "title": "Piloter l’activité en un regard",
+      "description": "Les indicateurs et les priorités sont calculés depuis le registre fictif de ce navigateur.",
+      "category": "Pilotage",
+      "focus": "Relier les chiffres aux dossiers et aux prochaines actions.",
+      "file": "docs/screenshots/v06-dashboard.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "route": "#/dashboard",
+      "sha256": "616a021041ac0e6cbbb8d16886f08931648b26e8f6a27b1c1cca543d511a69d9"
+    },
+    {
+      "title": "Centraliser les courriers entrants",
+      "description": "Registre des correspondances entrantes, références de démonstration et actions de consultation.",
+      "category": "Registre",
+      "focus": "Repérer l’objet, l’expéditeur, le statut, la priorité et l’échéance.",
+      "file": "docs/screenshots/v06-incoming.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "route": "#/entrant",
+      "sha256": "8cb54456c34c93d072802103f79db1885fdc902e165d748ea9651eb856effe32"
+    },
+    {
+      "title": "Suivre les correspondances sortantes",
+      "description": "Registre sortant avec ses propres références et états de traitement.",
+      "category": "Registre",
+      "focus": "Distinguer la préparation d’une correspondance de sa transmission officielle, absente du pilote.",
+      "file": "docs/screenshots/v06-outgoing.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "route": "#/sortant",
+      "sha256": "7209330e81aab66467d641cbf62a0b5785776a8e0f508a9e11302650d6cbc73b"
+    },
+    {
+      "title": "Affiner une vue avec des critères explicites",
+      "description": "Filtres avancés du registre : statut, priorité, service, dates et retards.",
+      "category": "Recherche",
+      "focus": "Combiner les critères, lire le nombre de résultats puis effacer les filtres.",
+      "file": "docs/screenshots/v06-filters.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "route": "#/entrant",
+      "sha256": "47360647ba09621e4b1107ee7f74e1b5843a9e8c1a4c93a439936d410c2d942d"
+    },
+    {
+      "title": "Retrouver un dossier depuis toutes les rubriques",
+      "description": "Recherche globale ouverte depuis l’application, avec résultats accessibles dans les métadonnées fictives.",
+      "category": "Recherche",
+      "focus": "Utiliser Ctrl K ou la commande de recherche ; ouvrir une fiche depuis un résultat.",
+      "file": "docs/screenshots/v06-search.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 820,
+        "height": 766
+      },
+      "theme": "light",
+      "route": "#/entrant",
+      "sha256": "f0c506da92335a8f648570d80eb9b73dd202e7994b1323ab31a904dd6761a638"
+    },
+    {
+      "title": "Lire la fiche d’une correspondance",
+      "description": "Informations, priorité, état et prochaine étape d’un courrier entrant synthétique.",
+      "category": "Fiche métier",
+      "focus": "Une fiche rassemble les métadonnées et le suivi ; elle n’héberge aucun courrier institutionnel réel.",
+      "file": "docs/screenshots/v06-detail.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 820,
+        "height": 900
+      },
+      "theme": "light",
+      "route": "#/entrant",
+      "sha256": "b18642f34fc1176c189427c7d31a61cd0e0d59a61291b5e7515e75dfd56f893a"
+    },
+    {
+      "title": "Comprendre l’évolution du dossier",
+      "description": "Chronologie des étapes locales et de leur acteur fictif.",
+      "category": "Traçabilité locale",
+      "focus": "Le journal du navigateur est modifiable et ne remplace pas un audit serveur durable.",
+      "file": "docs/screenshots/v06-history.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 820,
+        "height": 696
+      },
+      "theme": "light",
+      "route": "#/entrant",
+      "sha256": "a9c5f3018de7f82816b5d061bef589e018ca28b5f3dea95fb128e8399eb8fe5b"
+    },
+    {
+      "title": "Consulter les fiches documentaires",
+      "description": "Onglet des documents descriptifs de démonstration.",
+      "category": "Documents",
+      "focus": "Une fiche texte locale ne constitue ni une pièce jointe originale ni une GED sécurisée.",
+      "file": "docs/screenshots/v06-document-metadata.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 820,
+        "height": 854
+      },
+      "theme": "light",
+      "route": "#/entrant",
+      "sha256": "7fea091e66cd59caee8cea7c16430703ee4bf781618c7d0e44ee57c682a7ce88"
+    },
+    {
+      "title": "Enregistrer une correspondance fictive",
+      "description": "Formulaire de création et données de réception, de responsabilité et d’affectation.",
+      "category": "Saisie",
+      "focus": "Le propriétaire du dossier et le destinataire sont deux notions distinctes.",
+      "file": "docs/screenshots/v06-create.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 820,
+        "height": 900
+      },
+      "theme": "light",
+      "route": "#/entrant",
+      "sha256": "503ed1d2630525e186ccdd5923df312f74dd63a73469ecc27ddf2c896aed938e"
+    },
+    {
+      "title": "Corriger la saisie sans perdre le parcours",
+      "description": "Résumé des erreurs après une tentative d’enregistrement incomplète.",
+      "category": "Qualité des données",
+      "focus": "Les liens d’erreur ramènent au champ concerné ; aucune création n’a précédé la correction.",
+      "file": "docs/screenshots/v06-form-errors.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 820,
+        "height": 900
+      },
+      "theme": "light",
+      "route": "#/entrant",
+      "sha256": "47e0a271034bb42fb9bad7f7d4450c1744b5c91b736eb504bf72a0c3dbe4b0ee"
+    },
+    {
+      "title": "Examiner un doublon potentiel",
+      "description": "Avertissement affiché lorsqu’un nouvel exemple reprend les caractéristiques d’un courrier existant.",
+      "category": "Qualité des données",
+      "focus": "Comparer les références puis confirmer explicitement seulement si le courrier est distinct.",
+      "file": "docs/screenshots/v06-duplicate.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 820,
+        "height": 900
+      },
+      "theme": "light",
+      "route": "#/entrant",
+      "sha256": "72744f50a919e1756c46a2e183c67f320ac84e0c1e4c4de73dd1bcaa43ed4a48"
+    },
+    {
+      "title": "Préparer une réponse liée à l’entrant",
+      "description": "Réponse sortante préremplie depuis une fiche entrante, avec origine et propriétaire conservés.",
+      "category": "Réponse liée",
+      "focus": "La préparation ne modifie pas le statut de l’entrant et ne transmet aucun message.",
+      "file": "docs/screenshots/v06-reply.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 820,
+        "height": 900
+      },
+      "theme": "light",
+      "route": "#/entrant",
+      "sha256": "fe2379d981b21792181a9c30b128d3eea0e2979a73dbd579e603b6ac08f8c0a3"
+    },
+    {
+      "title": "Naviguer entre l’origine et sa réponse",
+      "description": "La réponse enregistrée affiche le courrier d’origine et son lien de navigation.",
+      "category": "Réponse liée",
+      "focus": "Chaque correspondance conserve son propre historique ; le lien persiste dans ce navigateur.",
+      "file": "docs/screenshots/v06-linked.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 820,
+        "height": 900
+      },
+      "theme": "light",
+      "route": "#/entrant",
+      "sha256": "12aad609b39b34e7a6d6373426d8c2c25ec5cae7c1cb57c881adf7dc952649e8"
+    },
+    {
+      "title": "Visualiser les étapes de traitement",
+      "description": "Tableau de suivi organisé selon les états du circuit de démonstration.",
+      "category": "Circuit",
+      "focus": "Faire défiler horizontalement les colonnes au besoin ; une transition reste une simulation locale.",
+      "file": "docs/screenshots/v06-workflow.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "route": "#/workflow",
+      "sha256": "e2bd9ff8b77360fa7b93bcd3e2bdee183b0b686198a131b9810d2f9e02e0846c"
+    },
+    {
+      "title": "Examiner les dossiers à valider",
+      "description": "Centre de validation : cartes des correspondances prêtes pour un examen fictif.",
+      "category": "Validation",
+      "focus": "Le profil et le statut affichés ne créent ni habilitation serveur ni signature officielle.",
+      "file": "docs/screenshots/v06-validation.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "route": "#/validation",
+      "sha256": "08644aa20a09dc65991a7aaac8ecd1fcf17cef08dc7b8b2d18e17d365857a870"
+    },
+    {
+      "title": "Retrouver les dossiers archivés",
+      "description": "Registre documentaire limité aux exemples archivés.",
+      "category": "Archives",
+      "focus": "L’archivage local termine un circuit fictif ; les règles de conservation institutionnelles restent à définir.",
+      "file": "docs/screenshots/v06-archives.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "route": "#/documents",
+      "sha256": "dbec306b5239864695235f1bfa5bf74386e3969c090389a104a87a1feac8d469"
+    },
+    {
+      "title": "Lire les synthèses du registre",
+      "description": "Indicateurs et graphiques calculés à partir des données synthétiques du navigateur.",
+      "category": "Synthèses",
+      "focus": "Changer la période et rapprocher les répartitions des dossiers correspondants.",
+      "file": "docs/screenshots/v06-statistics.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "route": "#/analytics",
+      "sha256": "9d1f98572808b8d4f36be44df21428fe5dd7653ba01b45f528adaa3ebad1fef9"
+    },
+    {
+      "title": "Explorer le réseau institutionnel fictif",
+      "description": "Annuaire de démonstration et vision IMPERIUM Secure Exchange.",
+      "category": "Vision NSEN",
+      "focus": "Les espaces sont fictifs ; l’admission et l’isolation institutionnelles réelles nécessitent des services serveur.",
+      "file": "docs/screenshots/v06-network.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "route": "#/institutions",
+      "sha256": "830b834b2888ea0430c3f00e87372d478f75869d1beb5cf8970cd56283f6d944"
+    },
+    {
+      "title": "Distinguer transmission et réception",
+      "description": "Fiche d’un scénario d’échange local, de sa préparation à l’accusé simulé.",
+      "category": "Échange simulé",
+      "focus": "Une source et une destination connectées et distinctes sont requises ; aucun envoi distant n’a lieu.",
+      "file": "docs/screenshots/v06-exchange.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 820,
+        "height": 900
+      },
+      "theme": "light",
+      "route": "#/institutions",
+      "sha256": "a09fa87d621732b176f3e22e56aee60d02e49346e29be87490874114119e8ba1"
+    },
+    {
+      "title": "Relire l’activité de la session",
+      "description": "Journal indicatif alimenté par les actions effectuées dans cette démonstration.",
+      "category": "Journal",
+      "focus": "La conservation et la protection d’un audit opposable seront assurées sur l’infrastructure cible.",
+      "file": "docs/screenshots/v06-activity.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "route": "#/audit",
+      "sha256": "f208748542c926adcc796b71d5bb9d2244c22a77e840fbc76f74e5e67221ec65"
+    },
+    {
+      "title": "Comprendre l’environnement du pilote",
+      "description": "Thème, export du registre fictif, réinitialisation et état de préparation des services.",
+      "category": "Paramètres",
+      "focus": "Exporter les exemples utiles avant toute réinitialisation. La préférence reste propre au navigateur.",
+      "file": "docs/screenshots/v06-settings.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "route": "#/settings",
+      "sha256": "209c50fd413230574f000f8ce12227b59080dc6410962f51e7ed2b1b899a100f"
+    },
+    {
+      "title": "Présenter le projet avec un guide intégré",
+      "description": "Aide de démonstration disponible dans l’application avec son dossier illustré.",
+      "category": "Présentation",
+      "focus": "Suivre le parcours de cinq minutes et conserver le PDF pour une présentation hors connexion préparée.",
+      "file": "docs/screenshots/v06-guide.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 620,
+        "height": 900
+      },
+      "theme": "light",
+      "route": "#/settings",
+      "sha256": "efe00930d5efbe17dbd6c75af220d8ade00eba2a0ce8fa76aea1005b3e333b9a"
+    },
+    {
+      "title": "Installer selon son appareil",
+      "description": "Aide d’installation affichée quand le navigateur ne fournit pas de dialogue natif.",
+      "category": "PWA",
+      "focus": "Le système choisit la forme finale de l’icône et peut imposer son masque. Le guide ne prouve pas une installation.",
+      "file": "docs/screenshots/v06-installation.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 620,
+        "height": 666
+      },
+      "theme": "light",
+      "route": "#/settings",
+      "sha256": "1e208fc783fc5f77250d436d280ec4bf278ec487f2f5c93d0fc550fa5d518846",
+      "preparation": "Fresh context with service worker allowed, worker control verified and public presentation PDF present in cache."
+    },
+    {
+      "title": "Conserver de l’espace sur tablette",
+      "description": "Vue réelle dans une fenêtre de navigateur de 820 × 1180 pixels, avec rail de navigation compact.",
+      "category": "Tablette",
+      "focus": "Développer le menu pour retrouver les rubriques, puis le rétracter pour lire le contenu.",
+      "file": "docs/screenshots/v06-tablet.png",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "image": {
+        "width": 820,
+        "height": 1180
+      },
+      "theme": "light",
+      "route": "#/dashboard",
+      "sha256": "176871af5243266036aebcca154a7f37d738d379870c31f7cd6769d53880f6ec"
+    },
+    {
+      "title": "Accéder rapidement depuis un téléphone",
+      "description": "Page de connexion au format de navigateur 390 × 844 pixels.",
+      "category": "Téléphone",
+      "focus": "Le profil et l’accès à la démonstration passent avant la longue présentation.",
+      "file": "docs/screenshots/v06-mobile-login.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "route": "#/login",
+      "sha256": "f4161c64c8d3ce9bbecd4b1473e7802672d878f5f4ebe8e013270f74b8c432e1"
+    },
+    {
+      "title": "Parcourir les courriers sous forme de cartes",
+      "description": "Registre entrant tactile au format de navigateur 390 × 844 pixels.",
+      "category": "Téléphone",
+      "focus": "Les cartes et la navigation inférieure remplacent un tableau trop large.",
+      "file": "docs/screenshots/v06-mobile-register.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "route": "#/entrant",
+      "sha256": "773c5fffe394c6a51df2f5002ba20c281fb334a7c062010d02953b4fd0c081ab"
+    },
+    {
+      "title": "Atteindre toutes les rubriques sur téléphone",
+      "description": "Menu rétractable ouvert depuis la navigation rapide du téléphone.",
+      "category": "Téléphone",
+      "focus": "Fermer le menu après avoir choisi une destination pour retrouver toute la largeur utile.",
+      "file": "docs/screenshots/v06-mobile-menu.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "route": "#/entrant",
+      "sha256": "1d992b370159779ecee3f17df1dd8ca0c481dfd152ed696aa510ecbe04d2251d"
+    },
+    {
+      "title": "Choisir une apparence sombre cohérente",
+      "description": "Vue d’ensemble réelle en thème sombre, avec la même typographie et les mêmes repères.",
+      "category": "Apparence",
+      "focus": "La préférence est conservée localement ; les effets respectent la réduction des animations.",
+      "file": "docs/screenshots/v06-dark.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "image": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "route": "#/dashboard",
+      "sha256": "0b71949ea03b6e0cbd09c6e722f346126fca2d4a2698271ffacc1c9bbf611753"
+    }
+  ],
+  "lastUpdatedAtUtc": "2026-11-30T08:37:51.594Z"
+}

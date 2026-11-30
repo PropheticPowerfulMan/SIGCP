@@ -1,10 +1,28 @@
-# Installer et utiliser IMPERIUM RDC — pilote PWA v0.5.0
+# Installer et utiliser IMPERIUM RDC — pilote PWA v0.6.0 publiée
 
-Guide actualisé le 30 novembre 2026. Édition **0.5.0 validée et publiée**. Le [workflow main 46368202706](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46368202706), révision `7228537ffd7bb8a878bd4a7dc59f101b2018ceb5`, a réussi : 56 tests Node, 27 parcours Chromium, une capture conditionnelle ignorée, typage strict, audit npm à zéro et compilation de production. Les tâches build et deploy sont réussies. Six parcours locaux ciblés ont également réussi. Les preuves 0.4.0, 0.3.1 et 0.3 conservées plus bas sont historiques.
+Guide actualisé le 30 novembre 2026. Édition **0.6.0 validée et publiée**, avec version web et trois parcours navigateur publics contrôlés, dont le PDF et la coque hors connexion. Les preuves 0.5.0, 0.4.0, 0.3.1 et 0.3 conservées plus bas sont historiques.
 
 Adresse : [IMPERIUM RDC / SIGCP](https://propheticpowerfulman.github.io/SIGCP/).
 
 La PWA fournit un accès web et, lorsque le navigateur le permet, une icône et une fenêtre d’application. Le pilote ne collecte pas de mot de passe institutionnel. L’entrée par profil est une démonstration locale ; elle n’est ni une authentification OIDC/MFA, ni une habilitation serveur.
+
+## Vérification de la publication 0.6
+
+La [CI de la PR 6, run 46393395763](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46393395763), tâche build `141761196216`, a réussi : **62 tests Node, 34 parcours Chromium et une capture facultative ignorée**, audit npm sans vulnérabilité signalée, typage strict et compilation de production. La PR a été fusionnée dans `main`, source `b52bcd0cc80b1179a928b0a1343aee896e33c0a6`. Sept parcours ciblés ont également réussi localement.
+
+Le [workflow de publication main 46394172025](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46394172025) a réussi : tâches build `141763834131` et deploy `141764596276`, artefact `15364664051` de 4 721 315 octets, **62 tests Node et 34 parcours Chromium réussis**, une capture facultative ignorée, audit npm à zéro. La publication a abouti le 30 novembre 2026 à 09:51:08 UTC.
+
+La version servie a été contrôlée sur **19 URL HTTP 200**, avec MIME corrects et SHA-256 identiques au `dist`. Le site référence `index-CUnNY4uk.js` et `index-BP1UKWf3.css`, et le cache statique `7678f4b3332f647e3da6` contient **16 ressources**, dont le seul PDF public de présentation. Le manifeste conserve `/SIGCP/` pour `id`, `start_url` et `scope`, `standalone`, les nouvelles icônes rondes `any` et la variante `maskable`. Le PDF est servi en `application/pdf`. Le contrôle navigateur hors connexion public reste distinct de ces vérifications HTTP.
+
+Le dossier final contient **35 pages, 29 captures réelles et 35 signets**, avec rendu et relecture de toutes les pages. Il mesure **4 420 731 octets**, SHA-256 `a2dc0448b6d2d13a7df712210343aa53a7987b2d126fa64f5845a35eab5b0a69`. Les exemplaires du dépôt et du site sont identiques. Ces contrôles documentaires ne signifient pas qu’une installation native a été exécutée sur chaque appareil.
+
+Les **trois contrôles navigateur publics sont réussis**, sans retry, échec fluctuant ni test ignoré : téléchargement depuis la connexion avec identité des octets du PDF publié ; PDF depuis le menu au format téléphone, hors connexion et cache HTTP désactivé, avec réponse partielle `Range` 206 ; coque hors connexion, service worker actif, CSS, images, 42 dossiers fictifs et IBM Plex Sans chargée en 400/700. Les durées des tests sont respectivement 55,868 s, 46,425 s et 17,383 s ; l’exécution complète a duré 182,785 s. Ces chiffres décrivent cet essai, sans constituer une mesure générale de performance ni une installation native sur chaque appareil.
+
+Voir [le relevé de publication](proofs/v06-public-proof.json), [la preuve des trois contrôles publics](proofs/v06-public-offline-proof.json), [la preuve des icônes](proofs/v06-icons-proof.json), [la preuve du PDF](proofs/v06-pdf-proof.json) et [l’inventaire des captures](screenshots/v06-captures.json).
+
+## Historique vérifié 0.5 et éditions antérieures
+
+Historique distinct de la **0.5.0 validée et publiée** : le [workflow main 46368202706](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46368202706), révision `7228537ffd7bb8a878bd4a7dc59f101b2018ceb5`, a réussi : 56 tests Node, 27 parcours Chromium, une capture conditionnelle ignorée, typage strict, audit npm à zéro et compilation de production. Les tâches build et deploy sont réussies. Six parcours locaux ciblés ont également réussi.
 
 La publication 0.5.0 a été contrôlée en HTTP 200 sur 11 URL : page, bundles `index-bUe3Y4zq.js` et `index-gEAy0Yuk.css`, manifeste, service worker, icônes, emblème et deux polices WOFF2. Les empreintes SHA256 correspondent aux fichiers construits localement. Les polices sont servies en `font/woff2`. Le manifeste utilise `/SIGCP/` pour `id`, `start_url` et `scope`, avec le mode `standalone` et trois icônes ; le cache statique `9254ae3987de1470e885` contient 13 ressources. Ces contrôles attestent la version web servie, sans prouver une installation native sur toutes les plateformes.
 
@@ -15,6 +33,14 @@ Historique 0.4.0 : la [CI main 0.4.0](https://github.com/PropheticPowerfulMan/SI
 Historique 0.3.1 : la [CI main 0.3.1](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45886138008), source `1bee9bf2f77728652758725e404b1aaa1ca68475`, a réussi : 32 tests Node, 19 parcours Chromium, un scénario de captures ignoré, audit npm à zéro et construction stricte réussie. La publication de cette révision a été vérifiée en HTTP 200 pour la page, les bundles attendus, le manifeste, le service worker, l’icône 512 et l’emblème. Ces preuves concernent le pilote web/PWA ; elles ne constituent pas une installation native exécutée sur toutes les plateformes.
 
 Historique distinct : la version publiée v0.3 a été contrôlée le 26 novembre 2026 : accès HTTPS, manifeste, service worker et icônes attendus accessibles. La [CI de publication](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45881652536) est réussie. Cette vérification historique ne constitue pas la recette de la v0.5.0 et ne garantit pas une installation native sur chaque appareil ; utilisez la procédure adaptée ci-dessous.
+
+## Icône circulaire et mise à jour 0.6
+
+Les icônes ordinaires 192/512 et le favicon de cette édition présentent un sceau rond avec un extérieur transparent. L’image d’origine et l’inscription complète sont conservées. Une variante distincte `maskable` protège le médaillon dans la zone sûre et conserve un fond plein ; la variante Apple affiche aussi le sceau rond sur fond plein.
+
+La forme finale du raccourci dépend du navigateur et du système : Android, iOS ou un lanceur peuvent appliquer leur propre cercle, carré arrondi ou autre masque. L’icône fournie exprime la forme circulaire du logo ; elle ne peut pas contraindre la géométrie de tous les emplacements du système. [Spécification des masques et de la zone sûre](https://w3c.github.io/manifest/#icon-masks), [rôle des icônes de manifeste](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/icons).
+
+Pour recevoir l’édition publiée, revenir en ligne, enregistrer les formulaires puis accepter **Nouvelle version** lorsqu’elle apparaît. Les icônes du manifeste ont des noms distincts `icon-round-192.png` et `icon-round-512.png`. Une icône déjà épinglée peut se mettre à jour plus tard que la page ; le délai est contrôlé par la plateforme. Si elle reste ancienne, fermer puis rouvrir l’application et consulter sa gestion d’installation. Ne pas effacer les données locales pour changer l’icône.
 
 ## Depuis le bouton de l’application
 
@@ -72,13 +98,21 @@ Après préparation réussie, la coque statique permet de rouvrir le pilote sans
 
 Pour une répétition : ouvrir le pilote en ligne, laisser terminer le chargement, fermer les formulaires, couper temporairement le réseau, rouvrir le pilote sur le même appareil, puis rétablir le réseau. Ne pas effectuer cette démonstration sur des données réelles.
 
+## Dossier de présentation public
+
+L’édition 0.6 ajoute le bouton **Télécharger la présentation** à la page d’entrée et à l’espace pilote, y compris depuis la fenêtre PWA. Sur téléphone, ouvrir le menu de navigation pour le retrouver. Le fichier public est servi dans le même site à `documents/IMPERIUM_RDC_Presentation.pdf`. Il présente l’application et ses captures de démonstration ; il ne contient pas de courrier, de scan ni de donnée institutionnelle réelle.
+
+Ouvrir d’abord la version publiée en ligne et laisser terminer sa préparation hors connexion. Le fichier de présentation fait partie de cette préparation. Le téléchargement est ensuite disponible depuis le même appareil quand le cache de cette version est complet ; une première visite sans réseau ou l’effacement des données ne prépare aucun PDF. Le navigateur et le système déterminent l’emplacement d’enregistrement et l’ouverture du fichier. La disponibilité de ce fichier public ne constitue pas une synchronisation de documents métier.
+
 ## Ce que le service worker de SIGCP met en cache
 
-La politique du projet limite le précache aux ressources statiques autorisées de la version construite : entrée HTML, manifeste, bundles CSS/JavaScript, polices et images/icônes de la coque.
+La politique du projet limite le précache aux ressources statiques autorisées de la version construite : entrée HTML, manifeste, bundles CSS/JavaScript, polices, images/icônes de la coque et le seul fichier PDF public `documents/IMPERIUM_RDC_Presentation.pdf`. Le build vérifie sa signature PDF et sa taille maximale de 25 Mio avant de préparer la version.
 
-Les requêtes avec autorisation, les URL d’authentification, API, fichiers, exports et documents métier ne sont pas ajoutées au cache du service worker. Les listes de courriers et journaux fictifs sont conservées par l’application dans le navigateur ; cette conservation locale est distincte du cache de ressources.
+Les requêtes avec autorisation, les URL d’authentification, API, fichiers, exports et documents métier ne sont pas ajoutées au cache du service worker. L’exception porte exclusivement sur le chemin exact du PDF public de présentation, sans paramètres d’URL ; elle n’autorise aucun autre document. Les listes de courriers et journaux fictifs sont conservées par l’application dans le navigateur ; cette conservation locale est distincte du cache de ressources.
 
 Ces règles appartiennent au pilote et doivent être revues avant toute connexion à un serveur institutionnel. Le mode hors ligne ne constitue pas une garantie de confidentialité, de synchronisation ou de conservation réglementaire. Références du dépôt : `scripts/build-pwa.mjs`, `src/pwa.ts`, `src/InstallPrompt.tsx`, `tests/pwa.test.mjs`.
+
+Vérification locale et CI de l’édition 0.6 : **62 tests Node réussis**, dont le cercle et l’opacité des PNG, le cache du seul PDF public, ses plages d’octets et la conservation de l’ancien cache après l’échec simulé d’une nouvelle installation. La révision tient compte des fichiers et du modèle du service worker ; une mise à jour portant seulement sur sa politique reçoit ainsi un cache distinct. Les 34 parcours Chromium de la CI sont réussis, avec une capture facultative ignorée. La publication HTTP et les trois contrôles navigateur publics, incluant le PDF et la coque hors connexion, sont confirmés par leurs preuves distinctes.
 
 ## Appliquer une mise à jour
 

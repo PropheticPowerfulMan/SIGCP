@@ -1,6 +1,6 @@
 # IMPERIUM RDC · SIGCP
 
-**Système Intégré de Gestion des Courriers Présidentiels — démonstration 0.5.0**
+**Système Intégré de Gestion des Courriers Présidentiels — démonstration 0.6.0**
 
 Une information maîtrisée. Une action mieux coordonnée.
 
@@ -10,28 +10,25 @@ Proposition technique non homologuée. Institutions, services, agents, référen
 
 ## Accéder à la démonstration
 
-[Ouvrir IMPERIUM RDC](https://propheticpowerfulman.github.io/SIGCP/). L’adresse du projet est conservée. La 0.5.0 est publiée et ses ressources exactes ont été vérifiées ; les preuves de la 0.4.0 restent historiques.
+[Ouvrir IMPERIUM RDC](https://propheticpowerfulman.github.io/SIGCP/). La 0.6.0 est publiée et ses ressources exactes sont vérifiées. [Télécharger le dossier illustré de 35 pages](https://propheticpowerfulman.github.io/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf).
 
-L’écran d’entrée propose **Agent pilote**, **Responsable du courrier** et **Autorité de validation**. Choisir un profil puis « Ouvrir la démonstration ». Aucun mot de passe réel n’est demandé. Le profil présente un usage et n’attribue aucun droit de sécurité. La session locale résiste au rechargement et se ferme depuis le profil.
+L’entrée propose **Agent pilote**, **Responsable du courrier** et **Autorité de validation**. Choisir un profil puis « Ouvrir la démonstration ». Aucun mot de passe réel n’est demandé. Ces profils illustrent des usages et n’attribuent aucun droit de sécurité. La session de présentation résiste au rechargement et se ferme depuis le profil.
 
-## Évolutions de la 0.5.0
+## Évolutions de la 0.6.0
 
-- Nouvelle typographie **IBM Plex Sans variable**, pour les textes, titres, chiffres et formulaires. Deux fichiers WOFF2 originaux, hébergés dans le projet, remplacent DM Sans et Manrope ; licence OFL et provenance vérifiable conservées.
-- Préparation d’une réponse sortante depuis un entrant, avec destinataire et informations préremplis, lien vers l’origine et accès aux réponses depuis la fiche. L’annulation conserve le courrier d’origine ; la réponse suit son propre circuit local.
-- Validation des liens de réponse au chargement du registre : origine entrante existante, même institution propriétaire et chronologie cohérente. Les anciens dossiers sans lien restent compatibles.
-- Réseau en consultation seule lorsque le registre local est invalide : préparation, progression, reprise et sauvegarde des scénarios sont bloquées ; la lecture de l’historique reste possible.
-- Échanges réservés aux sortants validés ou expédiés dont l’institution source est activée. Une destination devenue invalide est effacée et doit être choisie explicitement.
-- Nouveau jeu initial de 42 dossiers appartenant à l’espace Pilote A, avec les partenaires fictifs conservés. Les anciens dossiers du navigateur ne sont pas réaffectés automatiquement.
+- Dossier public illustré accessible depuis la connexion, le menu, la barre supérieure et l’aide. Le téléchargement affiche son véritable état de préparation, permet de réessayer après une erreur et offre un lien de consultation. Une requête déjà en cours ne se répète pas au double clic.
+- Contrôle de la réponse HTTP, de la signature `%PDF-` et de la limite de **25 Mio** avant téléchargement. Le PDF final vérifié comporte 35 pages, 29 captures réelles et 35 signets, pour 4 420 731 octets ; sa copie publique est vérifiée en HTTP 200, application/pdf et empreinte identique.
+- Seul le chemin `documents/IMPERIUM_RDC_Presentation.pdf` rejoint la liste des ressources statiques admises en cache. Les courriers, documents métier, téléversements, exports, réponses d’API et jetons restent exclus. Le lecteur PDF bénéficie des plages simples HTTP 206 et du refus 416 des plages impossibles, y compris hors connexion après activation du cache.
+- Icônes PWA 192/512 arrondies à coins transparents et icône maskable distincte à fond opaque. Le JPG de l’emblème fourni reste intact.
+- Effets de pression et d’onde sur les boutons et liens de navigation concernés, compatibles avec clavier, dialogues et activation assistée. Les contrôles désactivés ou occupés et la préférence de réduction des mouvements sont respectés ; les indicateurs de chargement suivent les opérations réelles.
 
-Les thèmes perle bleutée et sombre, l’emblème fourni, la ligne tricolore, la recherche globale Ctrl K, les avertissements de doublons, le menu rétractable, les cartes tactiles et les barres de défilement sur deux axes sont conservés.
+IBM Plex Sans locale, thèmes perle bleutée/sombre, emblème et ligne tricolore, menu rétractable, cartes tactiles, scrollbars sur deux axes, recherche Ctrl K et réponses liées sont conservés. Les anciens dossiers du navigateur ne sont pas réaffectés.
 
-La CI a réussi : **56 tests Node, 27 parcours Chromium, audit npm sans vulnérabilité et build TypeScript strict** ; un test de captures conditionnel est ignoré. Six parcours locaux ciblés ont également réussi, sans addition aux suites CI. Aucune nouvelle dépendance npm n’est ajoutée.
+La CI a réussi : **62 tests Node, 34 parcours Chromium, audit npm sans vulnérabilité et build TypeScript strict** ; un test de captures conditionnel est ignoré. Sept nouveaux parcours locaux ont également réussi sans reprise (quatre effets, trois PDF), sans addition aux suites CI.
 
-Le [run main 46368202706](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46368202706) a publié le commit `7228537ffd7bb8a878bd4a7dc59f101b2018ceb5`. Onze URL publiques sont vérifiées en HTTP 200, avec types attendus et empreintes identiques au build ; le cache `9254ae3987de1470e885` contient 13 ressources statiques. La licence OFL est contrôlée séparément.
+Le [run main 46394172025](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46394172025) a publié le commit `b52bcd0cc80b1179a928b0a1343aee896e33c0a6`. Les 19 URL contrôlées répondent en HTTP 200, avec types MIME et SHA-256 conformes au build. Cache `7678f4b3332f647e3da6`, 16 ressources ; PDF public identique aux copies de revue et de construction.
 
-La revue visuelle couvre 54 états et 4 268 éléments sur 1440/390/820 px en clair/sombre : aucune autre famille de police, aucun débordement horizontal de la racine ni erreur JavaScript relevés. Six captures 0.5 sont figées. Ces contrôles ciblés ne constituent pas une certification générale d’accessibilité.
-
-Le test public hors connexion a réussi en une tentative : réseau coupé et cache HTTP désactivé, IBM Plex Sans 400/700, CSS/images et tableau de bord de 42 dossiers sont disponibles après rechargement. Le PDF de dix pages est rendu et inspecté. Les références et limites de chaque contrôle figurent dans le [rapport de validation](docs/VALIDATION_REPORT.md).
+**Trois tests publics ont réussi sans reprise** : téléchargement du PDF depuis la connexion, accès mobile et PDF hors connexion avec plage 206, puis rechargement du tableau de bord de 42 dossiers avec IBM Plex Sans 400/700, CSS et images. Le cache HTTP est désactivé pour les contrôles hors connexion. Les durées, preuves et limites sont consignées dans le [rapport de validation](docs/VALIDATION_REPORT.md). Les résultats 0.5 restent historiques.
 
 ## Démarrer le pilote
 
@@ -51,7 +48,7 @@ npm run build
 npm run preview
 ```
 
-Le build génère le service worker à partir des ressources compilées. Évaluer l’installation et le hors connexion sur la version publiée ou sur la prévisualisation de production.
+Le build exige le PDF public dans `public/documents/IMPERIUM_RDC_Presentation.pdf`. Il refuse un fichier absent, sans signature `%PDF-` ou supérieur à 25 Mio. La version du cache dépend des octets du PDF et du code canonique du service worker. Une modification du document ou du worker crée un espace de cache distinct ; une installation échouée conserve le cache de la version active.
 
 ```sh
 npx playwright install chromium
@@ -59,51 +56,40 @@ npm run build
 npm run test:e2e
 ```
 
-En local Windows, la configuration utilise Chrome installé ; en CI, Chromium Playwright. Pour les captures, définir `SIGCP_CAPTURE_SCREENSHOTS=1` avant `npm run test:e2e`.
+En local Windows, la configuration utilise Chrome installé ; en CI, Chromium Playwright. Pour les captures conditionnelles, définir `SIGCP_CAPTURE_SCREENSHOTS=1`. Évaluer installation et hors connexion sur une construction de production, pas avec le serveur de développement.
 
 ## Parcours disponibles
 
 - Tableau de bord : flux sur sept jours, priorités, échéances, indicateurs et accès aux dossiers.
-- Registres entrants et sortants : recherche sans accents, filtres combinés, dates, services, priorités, tri, pagination et export CSV neutralisant les formules.
-- Saisie : expéditeur, destinataire, service, agent, canal, priorité, dates, résumé des erreurs et confirmation des doublons potentiels.
-- Circuits : affectation, instruction, validation, retour motivé pour correction et archivage. Les entrants ne passent pas par l’expédition ; leurs réponses sortantes possèdent leur propre circuit.
-- Fiche : informations, chronologie, liens entre origine et réponses, fiches documentaires fictives téléchargeables en texte.
-- Réseau : annuaire fictif, préparation idempotente, transmission/réception/accusé simulés, historique et reprise après échec.
-- Navigation clavier, préférence du menu rétractable, modes clair/sombre, notifications locales, journal de session, récupération des données corrompues et réinitialisation.
+- Registres : recherche sans accents, filtres combinés, tri, pagination et CSV neutralisant les formules.
+- Saisie : expéditeur, destinataire, service, agent, canal, priorité, dates, erreurs accessibles et confirmation de doublons potentiels.
+- Circuits : affectation, instruction, validation, retour motivé pour correction et archivage. Les réponses sortantes liées aux entrants suivent leur propre circuit.
+- Fiche : informations, chronologie, origine/réponses et fiches documentaires synthétiques téléchargeables en texte.
+- Réseau : annuaire fictif, échanges idempotents simulés, réception/accusé, reprise et consultation seule si le registre est invalide. Source et destination doivent être activées et distinctes.
+- Présentation : dossier public illustré, avec préparation, confirmation et reprise de téléchargement.
 
-Sur une ancienne installation, les dossiers déjà enregistrés sont conservés avec leur propriétaire initial. Pour présenter le nouveau jeu de données, utiliser la réinitialisation explicite du pilote après avoir vérifié que seules des données fictives peuvent être effacées.
+Les nouveaux jeux initiaux contiennent 42 dossiers du Pilote A. Les anciens dossiers restent lisibles sans réaffectation. Une réinitialisation explicite permet d’utiliser les nouveaux exemples, après vérification que seules des données fictives peuvent être effacées.
 
 ## Installer l’application
 
-Utiliser « Installer l’application » sur l’écran d’entrée ou « Installer » dans la barre supérieure. Le bouton ouvre la confirmation native quand le navigateur la fournit ; sinon, l’aide indique la procédure de l’appareil : écran d’accueil sur iPhone/iPad et Android, installation Chrome/Edge sur ordinateur, ajout au Dock sur les versions compatibles de Safari pour Mac.
+Utiliser « Installer l’application » à l’entrée ou « Installer » dans la barre supérieure. Quand le navigateur le permet, le bouton ouvre sa confirmation native ; sinon, l’aide décrit la procédure adaptée à l’appareil. L’installation dépend du navigateur et du système : [guide MDN](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable).
 
-L’identité PWA est propre au projet : identifiant, point d’entrée et périmètre `/SIGCP/`, manifeste, icônes 192/512 pixels et version maskable. La disponibilité et la forme de l’installation dépendent du navigateur et du système ; [voir le guide MDN](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable).
+Identifiant, point d’entrée et périmètre restent `/SIGCP/`, en mode `standalone`. Les icônes `any` arrondies et l’icône maskable remplissent des usages différents ; la forme finale dépend du lanceur du système.
 
-Après une première ouverture en ligne et l’activation du service worker, la coque peut se recharger hors connexion. Le cache contient uniquement le HTML de la version, le JavaScript, le CSS, les polices et les images connues. Aucun résultat d’API, courrier saisi, document téléversé, export ou jeton n’y est ajouté. Le bundle contient le jeu synthétique initial ; les dossiers créés restent dans le stockage local du navigateur.
+Après une première ouverture en ligne et l’activation du service worker, les ressources statiques connues et le seul PDF public de présentation sont disponibles dans le cache. Les dossiers créés restent dans `localStorage`, indépendamment du cache PWA. Les documents métier ne deviennent pas des ressources publiques ou hors connexion.
 
-Une nouvelle version propose une mise à jour explicite, bloquée pendant l’édition d’un formulaire. Le nettoyage concerne seulement les caches préfixés `imperium-sigcp-shell-`.
+La mise à jour exige une confirmation et reste bloquée pendant l’édition d’un formulaire. Le nettoyage vise uniquement les caches `imperium-sigcp-shell-`. Voir le [guide PWA](docs/PWA_INSTALLATION.md).
 
-## Portée du pilote
+## Portée et documentation
 
-Les courriers et scénarios utilisent `localStorage`. Aucun serveur métier n’est connecté. Le navigateur n’est pas une frontière de sécurité : les données restent modifiables localement et les journaux n’ont aucune valeur de preuve. Aucun identifiant, jeton ou secret de production n’est demandé.
+La démonstration ne comporte aucun serveur métier. Le navigateur et ses journaux ne constituent pas une frontière de sécurité ni une preuve institutionnelle. Aucun identifiant, secret ou jeton de production n’est demandé. Les profils ne réalisent aucune authentification ou habilitation serveur ; les échanges sont des simulations locales.
 
-Les échanges sont des **simulations locales**. Les documents proposés sont des fiches textuelles, sans signature ni valeur institutionnelle. Les profils ne réalisent aucune authentification ou habilitation serveur. L’intégration de l’emblème fourni ne vaut pas approbation institutionnelle.
+Le dossier de présentation est un document public du projet, distinct des fiches de courriers fictives et des futurs documents institutionnels privés. Il ne remplace pas les douze PDF prescrits dans les deux prompts. Le [dossier public](https://propheticpowerfulman.github.io/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf) est vérifié sur `/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf`, avec le même contenu que les copies de revue et de construction.
 
-## Déploiement et documentation
+Le workflow [pages.yml](.github/workflows/pages.yml) audite les dépendances, teste, compile puis publie sur `main`. Source Pages : **GitHub Actions**. Les corrections sont examinées dans cette démonstration avant migration. Voir [la procédure](docs/DEPLOYMENT.md).
 
-Le workflow [pages.yml](.github/workflows/pages.yml) audite les dépendances, exécute les tests Node, compile et teste les parcours navigateur avant de publier. La source Pages est **GitHub Actions**. Les corrections sont d’abord examinées dans cette démonstration avant migration ; la visibilité du dépôt n’est pas modifiée automatiquement. Voir [la procédure](docs/DEPLOYMENT.md).
+Historique 0.5 : [run main 46368202706](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46368202706), commit `7228537ffd7bb8a878bd4a7dc59f101b2018ceb5`, 56 Node/27 Chromium, cache `9254ae3987de1470e885`, contrôle public hors connexion et PDF de dix pages vérifiés. Ces résultats restent attribués à cette ancienne édition.
 
-Historique : la 0.4.0 avait été publiée par le [run 45986496672](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45986496672), commit `be9463cd13cc596ac63e0e4a190b02272a14c223`. Ses 47 tests Node et 23 parcours Chromium, ses ressources publiques et son contrôle hors connexion ne valident pas la nouvelle édition.
+Le générateur documentaire utilise Python, ReportLab, pypdf et les outils locaux FontTools/Brotli pour incorporer IBM Plex Sans ; Poppler sert au rendu. Ils ne font pas partie des dépendances npm de l’application. Voir [l’inventaire](docs/DEPENDENCIES.md). Les résultats et captures fournis au générateur doivent provenir d’exécutions réelles.
 
-Les deux prompts sont tracés dans [la matrice des exigences](docs/REQUIREMENTS_MATRIX.md). Le backend Java 25/Spring Boot, PostgreSQL, OIDC/MFA, RBAC/ABAC serveur, GED privée, antivirus, messagerie réelle, signatures, passerelle nationale et migration historique restent à réaliser. Le [dossier de revue 0.5.0](docs/IMPERIUM_RDC_Dossier_Revue_Pilote.pdf) comporte dix pages et 1 146 551 octets ; les dix pages rendues sont inspectées et la police est incorporée aux poids 400/700. Il ne remplace pas les douze PDF institutionnels prescrits.
-
-Le générateur PDF `scripts/generate_pilot_report.py` utilise Python 3.12.14, ReportLab 4.4.9 et pypdf 6.21.4 dans l’environnement de génération vérifié ; le rendu `--render` nécessite Poppler (`pdftoppm`). Pour incorporer IBM Plex Sans, FontTools 4.69.1 et Brotli 1.2.1 sont installés uniquement dans `.local/pdf-font-tools`. Les instances temporaires 400/700 restent dans `.local/pdf-fonts`, puis sont incorporées et sous-ensemblées dans le PDF ; aucun TTF séparé n’est distribué. Ces outils n’appartiennent pas aux dépendances de l’application ni à son déploiement Pages.
-
-```sh
-python -m pip install --target .local/pdf-font-tools fonttools==4.69.1 brotli==1.2.1
-python scripts/generate_pilot_report.py --help
-```
-
-Les résultats, révision, URL de CI et captures passés au générateur doivent provenir d’exécutions réelles ; ses valeurs par défaut ne prouvent aucune publication.
-
-Voir [l’état du projet](PROJECT_STATUS.md), [le plan technique](docs/TECHNICAL_PLAN.md), [l’inventaire des dépendances](docs/DEPENDENCIES.md), [la provenance de la police](docs/FONT_PROVENANCE.json) et [les éléments graphiques](docs/BRAND_ASSETS.md). Les [guides de présentation](docs/PRESENTATION_GUIDE.md) et [d’installation](docs/PWA_INSTALLATION.md) sont alignés avec les résultats de la recette 0.5.0.
+Voir [l’état du projet](PROJECT_STATUS.md), [les 40 sections des exigences](docs/REQUIREMENTS_MATRIX.md), [le plan technique](docs/TECHNICAL_PLAN.md), [la provenance de la police](docs/FONT_PROVENANCE.json), [les éléments graphiques](docs/BRAND_ASSETS.md) et [le guide de présentation](docs/PRESENTATION_GUIDE.md).

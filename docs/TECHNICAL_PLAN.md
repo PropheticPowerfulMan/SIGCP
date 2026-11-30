@@ -2,40 +2,46 @@
 
 ## Livraison actuelle
 
-Édition statique React/TypeScript 0.5.0, à données synthétiques locales, base URL `/SIGCP/`. Les 56 tests Node, 27 parcours Chromium, l’audit sans vulnérabilité et le build strict ont réussi en CI PR 5 ([run PR 46367381803](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46367381803)) ; un test de captures conditionnel ignoré. Six parcours locaux ciblés ont également réussi. La PR 5 est fusionnée au commit `7228537ffd7bb8a878bd4a7dc59f101b2018ceb5`. Revue visuelle confirmée : 54 états/4 268 éléments sur six configurations clair/sombre, sans autre police, débordement horizontal de racine ou erreur JavaScript ; six captures figées. Publication confirmée par le [run main 46368202706](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46368202706) ; onze URL HTTP 200/MIME attendus, SHA-256 identiques au dist, cache 9254ae3987de1470e885 de 13 ressources. Le test public hors connexion a réussi en une tentative : scénario 55,024 s / exécution 139,067 s, réseau/cache HTTP désactivés, SW/CSS/IBM Plex Sans 400/700/images et 42 dossiers disponibles. Le PDF de revue (dix pages, 1 146 551 octets) a été généré, rendu et inspecté ; IBM Plex Sans est incorporée en deux poids distincts 400/700. Les résultats 0.4.0 sont historiques.
+Frontend statique React/TypeScript 0.6.0, données synthétiques locales, base `/SIGCP/`. Le [run PR 46393395763](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46393395763) a réussi : 62 Node, 34 Chromium, audit sans vulnérabilité et build final strict ; un test de captures conditionnel ignoré. Sept nouveaux parcours locaux ont également réussi sans reprise. PR 6 fusionnée au commit `b52bcd0cc80b1179a928b0a1343aee896e33c0a6`.
 
-L’entrée AP/RC/AV, l’emblème fourni, les modes clair/sombre, le menu adaptatif et la PWA sont conservés. Les profils n’authentifient aucune identité et ne donnent aucun droit serveur. Le domaine frontend est séparé de la vue pour préparer le raccordement d’une API.
+Le PDF final vérifié comporte 35 pages, 29 captures et 35 signets (4 420 731 octets), avec deux copies identiques. Le cache du build est `7678f4b3332f647e3da6`, 16 ressources. Publication confirmée par le [run main 46394172025](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46394172025), 19 URL HTTP 200/MIME et SHA-256 identiques au dist, dont le PDF exact. Trois tests publics PDF/hors connexion ont réussi sans reprise (182,785 s au total) : octets exacts, accès mobile/PDF/plage 206, puis coque/IBM 400-700/CSS/images/42 dossiers ; les preuves 0.5 sont historiques et décrites dans `VALIDATION_REPORT.md`.
 
-## Changements de la 0.5.0
+## Dossier public et téléchargement
 
-IBM Plex Sans variable est hébergée dans deux WOFF2 originaux, 76 676 octets au total, avec déclaration CSS locale, licence OFL et provenance vérifiée dans `FONT_PROVENANCE.json`. Les dépendances DM Sans/Manrope sont retirées ; aucun paquet nouveau n’est introduit.
+`src/PresentationDownload.tsx` fournit les accès de la connexion, du menu, de la barre supérieure et de l’aide. La requête protège contre le double clic, exige HTTP 200, une signature `%PDF-` et au plus 25 Mio, puis prépare le fichier avec un objet Blob libéré après usage. Le composant expose préparation, réussite, erreur et nouvelle tentative ; l’état d’occupation provient de la requête réelle. Le PDF est public et distinct des documents de correspondance.
 
-Le modèle ajoute `replyToId?: string`. La préparation d’une réponse ne modifie pas l’entrant : elle fournit un brouillon sortant prérempli, conservant son propriétaire et inversant les interlocuteurs. L’enregistrement crée un nouveau dossier et les fiches exposent le lien. Le validateur individuel `isValidMailRecord` vérifie la forme d’un dossier ; `parseStoredMail` vérifie également les relations du registre complet. Un lien exige une origine entrante existante du même propriétaire et une chronologie cohérente. Cette séparation permet de conserver une réponse dans un instantané d’échange sans dupliquer l’origine.
+`scripts/build-pwa.mjs` exige `public/documents/IMPERIUM_RDC_Presentation.pdf`, vérifie signature/taille puis admet uniquement ce chemin documentaire dans la liste statique. Les autres chemins métier restent refusés. Les octets du PDF et le code canonique du worker participent à la version du cache. Un changement du worker seul crée un nouvel espace ; l’échec d’installation conserve le cache de l’ancienne version active. Le service worker restitue le document en cache et prend en charge les plages simples 206/416 ; aucune promesse de cache de la future GED n’en découle.
 
-Le réseau reçoit l’état de consultation seule du registre et bloque toutes ses mutations si celui-ci est invalide, y compris l’enregistrement automatique. L’admissibilité exige un sortant validé/expédié et une source connectée. Toute destination devenue incompatible est effacée ; aucun choix de destinataire n’est effectué silencieusement.
+Le document final est généré à partir de 29 captures réelles : 35 pages, 35 signets et 4 420 731 octets, rendus et contrôlés. Les copies docs/public sont identiques ; leur SHA-256 figure dans le rapport. La page de résultats présente 62 Node et sept nouveaux Chrome locaux, les preuves finales de CI/publication restant suivies séparément. Les outils documentaires sont séparés des dépendances npm.
 
-Les 42 nouveaux dossiers initiaux appartiennent à l’espace Pilote A ; leurs expéditeurs restent distincts. Aucun dossier déjà persisté n’est réaffecté automatiquement. Les anciens dossiers sans `replyToId` restent compatibles. Une réinitialisation explicite permet d’utiliser les nouveaux exemples avant une démonstration.
+## Effets et identité PWA
+
+`src/ButtonEffects.tsx` rend un retour décoratif de pression/onde pour les actions prévues. Il tient compte du clavier, de l’activation assistée, de la couche des dialogues, des contrôles inertes/désactivés/occupés et de la réduction des mouvements. Les activations natives et les états métier doivent rester cohérents ; les quatre parcours locaux ciblés ont réussi sans reprise, avec les trois nouveaux parcours PDF ; la suite complète CI confirme 34 parcours réussis et un test de captures conditionnel ignoré.
+
+Les icônes `any` 192/512 arrondies utilisent des coins transparents ; la maskable reste opaque et distincte. Le JPG original de l’emblème n’est pas retouché. Le manifeste conserve l’identité, le périmètre et le point d’entrée `/SIGCP/`. Géométrie et installation sont documentées dans `BRAND_ASSETS.md` et `PWA_INSTALLATION.md`.
+
+## Fonctions et compatibilité conservées
+
+IBM Plex Sans est hébergée localement sous OFL, avec provenance et empreintes. Réponses liées via `replyToId?`, validation individuelle des dossiers et des relations du registre complet, réseau en consultation seule sur registre invalide, éligibilité des sources et destination explicite restent conservés. Les 42 nouveaux dossiers du Pilote A n’entraînent aucune réaffectation automatique des anciens dossiers.
+
+Les profils AP/RC/AV servent à la présentation, sans authentification ni droit serveur. Le domaine frontend séparé de la vue prépare un futur raccordement API.
 
 ## Architecture cible
 
-Monolithe modulaire Java 25/Spring Boot, couches domain, application, infrastructure et presentation. Modules identité, référentiels, registre, workflow, GED, messagerie, audit, échanges et migration. PostgreSQL/Flyway ; BFF OIDC avec cookies HttpOnly et Secure ; documents privés compatibles S3 ; outbox transactionnelle. Versions exactes, maintenance, licences et compatibilité restent à vérifier lors du chantier serveur.
+Monolithe modulaire Java 25/Spring Boot, couches domain, application, infrastructure et presentation. Modules identité, référentiels, registre, workflow, GED, messagerie, audit, échanges et migration. PostgreSQL/Flyway ; BFF OIDC avec cookies HttpOnly/Secure ; stockage documentaire privé compatible S3 ; outbox transactionnelle. Versions exactes, maintenance, licences et compatibilité restent à vérifier au démarrage du chantier serveur.
 
 ## Backlog priorisé
 
-1. Faire valider institutionnellement les parcours et la charte ; la recette, la publication et le dossier de revue du pilote 0.5.0 sont vérifiés, sans homologation implicite.
-2. Formaliser organigramme, numérotation, classifications, rôles, délégations et circuits approuvés.
+1. Faire valider institutionnellement le pilote 0.6.0 ; CI 62 Node/34 Chromium, publication, PDF final, sept nouveaux parcours locaux et trois tests publics sont vérifiés, sans homologation implicite.
+2. Faire valider institutionnellement parcours, charte, organigramme, numérotation, classifications, rôles, délégations et circuits.
 3. Initialiser backend, migrations, environnement Docker et identité OIDC.
-4. Implémenter autorisations serveur, transitions concurrentes et registre transactionnel.
-5. Ajouter GED privée, quarantaine antivirus, audit durable et conservation.
-6. Intégrer messagerie de test et passerelle entre institutions fictives isolées.
-7. Exécuter tests de contrats, isolation, sécurité, sauvegarde et restauration.
-8. Produire les douze PDF requis avec preuves, captures réelles et limites explicites.
-9. Préparer migration à blanc, réconciliation et retour arrière avant validation de l’usage réel.
+4. Réaliser autorisations serveur, transactions/concurrence, GED privée, antivirus et audit durable.
+5. Intégrer messagerie de test et passerelle entre institutions fictives isolées.
+6. Tester contrats, isolation, sécurité, sauvegarde/restauration et résilience.
+7. Produire les douze PDF prescrits avec preuves et limites ; préparer migration à blanc, réconciliation et retour arrière avant validation de l’usage réel.
 
-## Frontières et validation
+## Frontières
 
-Le navigateur et `localStorage` ne constituent pas une frontière de sécurité. Aucun secret ni contenu institutionnel ne doit être chargé sur Pages. React encode les champs affichés et les exports CSV neutralisent les formules. Les contrôles d’accès, signatures vérifiables et garanties d’archivage nécessitent le serveur.
+Le navigateur et `localStorage` ne constituent pas une frontière de sécurité. Aucun contenu institutionnel ni secret ne doit être chargé sur Pages. Le dossier de présentation est volontairement public ; aucun document métier, export, réponse d’API ou jeton n’est ajouté au cache. Les données initiales synthétiques restent dans le bundle et les dossiers saisis dans le stockage local.
 
-Le cache PWA reste limité à la coque statique connue. Données saisies, réponses d’API, pièces, exports et jetons n’y sont pas ajoutés ; le jeu initial reste dans le bundle. La mise à jour exige une confirmation et reste bloquée pendant l’édition. L’installation native dépend du navigateur et du système.
-
-Tout changement passe par les tests, la compilation et la revue du pilote. Les résultats exacts figurent dans `VALIDATION_REPORT.md`. Les contrôles de production et validations institutionnelles restent nécessaires avant migration. Aucun accès au système historique n’a été effectué.
+Les contrôles d’accès, signatures vérifiables, garanties d’archivage et habilitations nécessitent le serveur. L’installation native dépend du navigateur et du système. Les résultats frontend et le PDF ne constituent aucune homologation. Aucun accès au système historique n’a été effectué.

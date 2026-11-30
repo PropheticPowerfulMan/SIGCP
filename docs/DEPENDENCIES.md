@@ -1,6 +1,6 @@
-# Dépendances et licences — pilote 0.5.0
+# Dépendances et licences — pilote 0.6.0
 
-Inventaire du verrou `package-lock.json` et des dépendances directes au 30 novembre 2026. Les licences et notices distribuées avec les paquets restent applicables.
+Inventaire des manifests et du verrou au 30 novembre 2026. Les licences et notices distribuées avec les paquets restent applicables.
 
 ## Dépendances directes
 
@@ -15,7 +15,7 @@ Inventaire du verrou `package-lock.json` et des dépendances directes au 30 nove
 | typescript | 5.9.3 | Développement / contrôle | Apache-2.0 |
 | vite | 6.4.6 | Développement / contrôle | MIT |
 
-La 0.5.0 retire `@fontsource/dm-sans` et `@fontsource/manrope`. Aucun nouveau paquet npm n’est ajouté. L’audit du retrait et celui du [run PR 46367381803](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46367381803) signalent 0 vulnérabilité. L’audit du [run main 46368202706](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46368202706) de publication confirme aussi 0 vulnérabilité. Ce résultat n’atteste pas de la sécurité de l’infrastructure cible.
+Aucun nouveau paquet npm n’est introduit par les changements 0.6 examinés : téléchargement, effets et règles PWA utilisent les API existantes. L’audit CI 0.6 du [run PR 46393395763](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46393395763) signale 0 vulnérabilité ; l’audit du [run main 46394172025](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46394172025) de publication confirme aussi 0 vulnérabilité. Aucun résultat de sécurité de l’infrastructure cible n’en est déduit. Le retrait de DM Sans/Manrope et les audits sans vulnérabilité de la 0.5 sont historiques.
 
 ## Police intégrée au dépôt
 
@@ -35,9 +35,10 @@ python -m pip install --target .local/pdf-font-tools fonttools==4.69.1 brotli==1
 
 Ces outils sont propres à la génération documentaire et ne sont ajoutés ni à `package.json`, ni au verrou npm, ni au bundle de l’application. Les licences des outils installés restent applicables. Le générateur vérifie les tailles et SHA-256 des polices d’origine ainsi que la présence du texte OFL.
 
+
 ## Verrou complet
 
-Les dépendances optionnelles par plateforme sont incluses. `npm ci` utilise les versions et empreintes du verrou.
+Les dépendances optionnelles par plateforme sont incluses. `npm ci` utilise versions et empreintes du verrou.
 
 | Chemin dans le verrou | Version | Licence déclarée |
 | --- | --- | --- |
@@ -117,4 +118,4 @@ Les dépendances optionnelles par plateforme sont incluses. `npm ci` utilise les
 | node_modules/typescript | 5.9.3 | Apache-2.0 |
 | node_modules/vite | 6.4.6 | MIT |
 
-Les licences déclarées ne constituent pas un audit juridique indépendant. Aucune conclusion de sécurité d’exécution n’est déduite de ce seul inventaire.
+Le PDF public est une ressource du projet, pas une dépendance npm. Les outils de génération documentaire ne font pas partie du bundle applicatif. Cet inventaire n’est ni un audit juridique indépendant ni une attestation de sécurité de l’infrastructure.

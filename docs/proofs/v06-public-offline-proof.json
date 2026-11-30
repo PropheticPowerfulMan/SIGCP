@@ -1,0 +1,87 @@
+{
+  "version": "0.6.0",
+  "url": "https://propheticpowerfulman.github.io/SIGCP/",
+  "capturedAtUtc": "2026-11-30T10:00:03.209Z",
+  "publishedMergeSha": "b52bcd0cc80b1179a928b0a1343aee896e33c0a6",
+  "sourceHead": "1f41d721a75cfef291246f9d43665470b1db25ad",
+  "result": "passed",
+  "testAttempts": 3,
+  "reporterStats": {
+    "startTime": "2026-11-30T09:55:04.651Z",
+    "duration": 182784.78699999998,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "le dossier illustré se télécharge depuis la connexion et garde les octets du PDF publié",
+      "file": "presentation-v06.spec.ts",
+      "line": 14,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 55868,
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "title": "le dossier est disponible dans le menu mobile et se télécharge hors connexion via le service worker",
+      "file": "presentation-v06.spec.ts",
+      "line": 63,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 46425,
+          "retry": 0
+        }
+      ]
+    },
+    {
+      "title": "le shell de production se recharge hors ligne avec le cache HTTP désactivé",
+      "file": "pwa-login.spec.ts",
+      "line": 135,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 17383,
+          "retry": 0
+        }
+      ]
+    }
+  ],
+  "sourceTests": [
+    {
+      "file": "tests/presentation-v06.spec.ts",
+      "sha256": "a07bbd7431d632709c53c46a24ae947f8883f92caf5f629f486c2e991cf3eb11"
+    },
+    {
+      "file": "tests/pwa-login.spec.ts",
+      "sha256": "15e427a4d88a2662156a5c835c2d89333edca1c9243b830a0cd69f1a1cb258db"
+    }
+  ],
+  "pdf": {
+    "bytes": 4420731,
+    "sha256": "a2dc0448b6d2d13a7df712210343aa53a7987b2d126fa64f5845a35eab5b0a69"
+  },
+  "verifiedAssertions": {
+    "loginDownloadFilename": "IMPERIUM_RDC_Presentation.pdf",
+    "downloadBytesEqualPublishedPdf": true,
+    "mobileMenuDownload": true,
+    "browserNetworkOffline": true,
+    "httpCacheDisabledViaCDP": true,
+    "pdfByteRangeStatus": 206,
+    "pdfByteRangeBody": "%PDF-",
+    "serviceWorkerControlsReloadedPage": true,
+    "dashboardVisibleAfterReload": true,
+    "seededMailCount": 42,
+    "stylesheetAndVisibleImagesLoaded": true,
+    "computedBodyFontFamily": "IBM Plex Sans",
+    "loadedIbmFontFaces": "greater than zero",
+    "documentFonts400And700": true
+  },
+  "evidenceNote": "Les valeurs décrivent les assertions des trois tests figés réussis. Le nombre exact de FontFace chargées n’est pas exporté par ces tests.",
+  "reportPath": ".local/v06-public-e2e-report.json"
+}

@@ -1,14 +1,39 @@
-# Guide de présentation — IMPERIUM RDC / SIGCP v0.5.0
+# Guide de présentation — IMPERIUM RDC / SIGCP v0.6.0
 
 Édition de revue du **lundi 30 novembre 2026**, heure de Lagos (UTC+1).
 
-Édition **0.5.0 validée et publiée**. La CI de publication sur `main` a réussi : 56 tests Node, 27 parcours Chromium et une capture conditionnelle ignorée, typage strict, audit npm à zéro et compilation de production. Six parcours locaux ciblés ont également réussi. La page et les ressources de cette version ont été vérifiées en ligne. Les bilans 0.4.0, 0.3.1 et 0.3 conservés plus bas restent historiques.
+Édition **0.6.0 validée et publiée** : dossier illustré téléchargeable depuis l’accès et l’application, icône PWA circulaire et interactions enrichies. La [CI de la PR 6, run 46393395763](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46393395763), tâche build `141761196216`, a réussi, puis la source `b52bcd0cc80b1179a928b0a1343aee896e33c0a6` a été fusionnée et publiée par le [run main 46394172025](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46394172025). Les deux exécutions ont réussi avec **62 tests Node, 34 parcours Chromium et une capture facultative ignorée**, audit npm sans vulnérabilité signalée, typage strict et compilation de production. Sept parcours ciblés ont aussi réussi localement. La version servie a été contrôlée sur **19 URL HTTP 200**, types MIME corrects et SHA-256 identiques au `dist`, puis trois parcours publics ont réussi sans retry, échec fluctuant ni test ignoré. Les bilans 0.5.0 et antérieurs conservés plus bas sont historiques.
 
 Initiateur et concepteur : **LOKALA LOMBOTO Jonathan**.
 
 Objectif : présenter en cinq minutes le parcours d’un courrier, l’identité visuelle et l’accès sous forme d’application installable, puis distinguer clairement le pilote et la future plateforme institutionnelle.
 
 Adresse : [Ouvrir IMPERIUM RDC](https://propheticpowerfulman.github.io/SIGCP/).
+
+## Emporter la présentation illustrée
+
+Le bouton **Télécharger la présentation** figure sur la page de connexion et dans l’application. Il prépare le PDF publié, signale son chargement puis confie son enregistrement au navigateur. **Consulter le PDF** permet de l’ouvrir dans un nouvel onglet lorsque cette option est affichée. Le dossier est également accessible à son [adresse publique stable](https://propheticpowerfulman.github.io/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf), vérifiée en HTTP 200 et `application/pdf`.
+
+Préparer l’appareil en ligne avant un déplacement : le PDF public fait partie des ressources statiques autorisées pour la PWA. La disponibilité hors connexion dépend de la préparation effective et du stockage conservé par le navigateur ; elle doit être vérifiée sur l’appareil de présentation. Aucun courrier saisi ni export métier n’est ajouté à ce précache. Sur iPhone ou iPad, utiliser au besoin la feuille de partage du lecteur PDF pour enregistrer le fichier.
+
+Le dossier donne une page de contexte aux fonctionnalités et une capture réelle aux états utiles. Son inventaire ordonné, ses dimensions, ses routes et les empreintes des images sont consignés dans `docs/screenshots/v06-captures.json`. Les vues téléphone et tablette sont obtenues par dimensions de navigateur ; elles ne constituent pas une certification de tous les appareils physiques.
+
+Le dossier illustré 0.6 final compte **35 pages, 29 captures réelles et 35 signets de navigation**. Les 35 pages ont été rendues et relues ; les empreintes des images et les glyphes du texte extrait ont été contrôlés. Les captures de connexion montrent le bouton PDF sur ordinateur et téléphone ; l’aide d’installation a été capturée dans un contexte réellement contrôlé par le service worker, après vérification de la présence du PDF public dans son cache. Cette préparation locale précède le build final qui embarque le dossier.
+
+Les deux exemplaires `docs/IMPERIUM_RDC_Dossier_Revue_Pilote.pdf` et `public/documents/IMPERIUM_RDC_Presentation.pdf` doivent rester identiques : **4 420 731 octets**, SHA-256 `a2dc0448b6d2d13a7df712210343aa53a7987b2d126fa64f5845a35eab5b0a69`. La page de preuves du PDF distingue les résultats locaux connus et l’historique 0.5 ; elle renvoie au rapport du dépôt pour la publication et la recette finales 0.6, effectuées après sa génération.
+
+La [preuve documentaire 0.6](proofs/v06-pdf-proof.json), la [preuve des icônes](proofs/v06-icons-proof.json), le [relevé de publication](proofs/v06-public-proof.json) et la [preuve des trois parcours publics](proofs/v06-public-offline-proof.json) conservent les contrôles du dossier, de son identité visuelle et de la version servie.
+
+Les trois parcours publics vérifient le téléchargement depuis la connexion avec identité des octets du PDF publié ; le PDF depuis le menu au format téléphone, hors connexion avec cache HTTP désactivé et réponse `Range` 206 ; la coque hors connexion avec service worker actif, styles, images, tableau de bord à 42 dossiers fictifs et IBM Plex Sans réellement chargée en 400/700. Ces essais Chromium ne constituent pas une installation native exécutée sur chaque appareil physique. Préparer et répéter la séance sur l’appareil effectivement utilisé.
+
+Pour générer à nouveau le document depuis les images du dépôt : exécuter `scripts/generate_pilot_report.py` avec le runtime Python documenté, ReportLab, pypdf et les outils de police locaux, puis `--capture-manifest docs/screenshots/v06-captures.json --render`. Relire chaque page rendue avant de copier le même binaire vers `public/documents/IMPERIUM_RDC_Presentation.pdf` ou d’utiliser `--publish`. Le générateur vérifie la provenance de la police et recrée ses instances privées 400/700 ; aucune TTF préexistante n’est requise.
+
+## Repères de la revue 0.6.0
+
+- **Dossier sur le site et dans la PWA.** Télécharger depuis l’accès ou l’espace de travail, conserver une copie locale et vérifier l’ouverture avant la séance. Une erreur de téléchargement reste visible et permet de réessayer.
+- **Médaillon circulaire.** Les icônes standard utilisent un contour transparent autour du sceau original complet. Le système peut imposer son propre fond ou masque, particulièrement sur iOS ; ne pas promettre une silhouette identique sur tous les lanceurs.
+- **Retours d’action.** Les commandes donnent un retour au clic et les actions en chargement présentent leur état. La préférence de réduction des animations est respectée ; aucun effet n’accorde de droit institutionnel.
+- **Visite illustrée complète.** Parcourir le registre entrant et sortant, les filtres, la recherche globale, les onglets de fiche, les erreurs de saisie, le doublon explicite, la réponse liée, les circuits, la validation, les archives, les statistiques, le réseau simulé, le journal et les paramètres. Terminer par le guide d’installation, la tablette, le téléphone et le thème sombre.
 
 ## Message d’ouverture
 
@@ -42,7 +67,7 @@ L’emblème présenté est le fichier fourni et autorisé par le concepteur. So
 
 Si l’installation ou la confirmation système prend trop de temps, montrer le guide et garder le parcours métier comme priorité de la présentation.
 
-## Nouveautés et repères de la revue 0.5.0
+## Fonctions métier conservées depuis la revue 0.5.0
 
 - **Typographie locale.** IBM Plex Sans variable unifie les titres, les chiffres, les formulaires et les libellés. Les fichiers de police Latin et Latin Extended sont hébergés avec l’application, sous licence OFL ; aucun service de police tiers n’est appelé. La provenance, la version et les empreintes sont consignées dans `docs/FONT_PROVENANCE.json`, avec la licence dans `public/licenses/IBM-Plex-Sans-OFL.txt`.
 - **Réponse liée à un courrier entrant.** Dans sa fiche, choisir **Préparer une réponse**. Le type est fixé à sortant et l’institution propriétaire reste celle de l’entrant ; l’expéditeur devient le destinataire initial et le destinataire devient l’expéditeur du courrier reçu. L’objet est prérempli avec **Réponse :** et reste modifiable dans la limite du formulaire. Contrôler les données puis enregistrer. La fiche sortante affiche **Courrier d’origine** ; la fiche entrante affiche **Réponses préparées**. Utiliser leurs boutons pour naviguer, puis recharger la page afin de constater la conservation du lien. La préparation seule ne crée pas de courrier et ne modifie pas le statut de l’entrant.
@@ -101,9 +126,9 @@ Conserver la référence `DEMO/...` affichée après enregistrement pour retrouv
 | Documents | « Fiches documentaires synthétiques ; aucune pièce institutionnelle réelle hébergée. » |
 | Hors connexion | « Coque statique préparée en ligne ; données fictives conservées dans ce navigateur. » |
 | Sécurité | « Contrôles frontend vérifiés dans le périmètre exécuté ; authentification, autorisation et audit serveur restent à développer. » |
-| Résultats des tests | Pour la publication 0.5.0 : 56 tests Node et 27 parcours Chromium réussis, une capture conditionnelle ignorée, typage strict, audit npm à zéro et compilation réussis. Citer le run et la révision ci-dessous ; les bilans antérieurs restent historiques. |
+| Résultats des tests | Citer le bilan final 0.6 du rapport de validation. Le bilan 0.5 ci-dessous reste historique : 56 tests Node et 27 parcours Chromium réussis, une capture conditionnelle ignorée, typage strict, audit npm à zéro et compilation réussis. |
 
-## Contrôles vérifiés et publication de la v0.5.0
+## Historique vérifié et publication de la v0.5.0
 
 Le [workflow push main 46368202706](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46368202706), révision publiée `7228537ffd7bb8a878bd4a7dc59f101b2018ceb5`, a réussi : **56 tests Node, 27 parcours Chromium et une capture conditionnelle ignorée**, typage strict, audit npm à zéro vulnérabilité signalée et compilation de production. Les tâches build `141678711747` et deploy `141679110918` sont réussies. Le déploiement a abouti le 30 novembre 2026 à 06:43 UTC. La source de la PR n°5, `628b96ba3ae7cf0b3f2927da3a0a2bdaffc71851`, avait également été validée par le [run de revue 46367381803](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46367381803).
 

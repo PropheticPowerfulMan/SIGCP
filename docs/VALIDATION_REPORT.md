@@ -1,78 +1,109 @@
-# Rapport des contrôles · démonstration 0.5.0
+# Rapport des contrôles · démonstration 0.6.0
 
-Date : 30 novembre 2026. Frontend statique à données fictives. La 0.5.0 est publiée ; CI, recette locale, revue visuelle et ressources publiques exactes confirmées. Les contrôles encore attendus restent distingués ; aucun ancien succès n’est attribué à la nouvelle version.
+Date : 30 novembre 2026. Frontend statique à données fictives. CI, PDF final, publication et trois contrôles publics PDF/hors connexion 0.6.0 réussis. Aucun ancien succès n’est présenté comme preuve de la nouvelle édition.
 
-## Contrôles confirmés pour la 0.5.0
+## Résultats confirmés pour la 0.6.0
 
 | Contrôle | Résultat |
 | --- | --- |
-| Tests Node métier, échanges et PWA | 56 réussis en CI PR 5/main et localement |
-| Typage TypeScript strict et build | Réussis en CI et localement |
-| Dépendances npm | Deux dépendances Fontsource retirées ; aucune nouvelle dépendance ; audit du retrait et CI : 0 vulnérabilité signalée |
-| Typographie | IBM Plex Sans variable, distribution 5.3.0, fichiers originaux Latin/Latin Extended |
-| Ressources de police | 30 964 + 45 712 = 76 676 octets ; deux WOFF2 hébergés dans le projet |
-| Provenance et licence | `FONT_PROVENANCE.json` : source, archive, intégrité SHA-512 et SHA-256 par fichier ; `public/licenses/IBM-Plex-Sans-OFL.txt` : OFL-1.1 |
-| Compatibilité du registre | `replyToId` optionnel ; les anciens dossiers sans lien restent acceptés, sans réaffectation de propriétaire |
-| Backend, identité et droits serveur | Aucun ajout ; profils de présentation uniquement |
-| CI PR 5 | [run PR 46367381803](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46367381803), source `628b96ba3ae7cf0b3f2927da3a0a2bdaffc71851`, build `141676117454` réussi |
-| Parcours Chromium | 27 réussis en CI ; un test de captures conditionnel ignoré |
-| Parcours locaux ciblés | Six réussis ; résultats distincts, non additionnés à la CI |
-| Cache publié | `imperium-sigcp-shell-9254ae3987de1470e885`, 13 ressources statiques ; correspondance avec le build confirmée |
+| Tests Node métier, échanges et PWA | 62 réussis en CI et localement |
+| TypeScript strict/build final avec PDF | Réussis en CI PR 6 |
+| Périmètre technique | React/TypeScript statique ; aucun backend ni habilitation serveur ajouté |
+| Modèle et stockage | Réponses liées et anciens dossiers conservés ; pas de réaffectation automatique |
+| Nouvelle dépendance npm | Aucune ; audit CI sans vulnérabilité signalée |
+| CI PR 6 | [run PR 46393395763](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46393395763), build `141761196216` réussi |
+| Suite Chromium complète | 34 réussis ; un test de captures conditionnel ignoré |
+| Source fusionnée | PR 6, `b52bcd0cc80b1179a928b0a1343aee896e33c0a6` |
+| Cache publié | `7678f4b3332f647e3da6`, 16 ressources ; correspondance publique confirmée |
+| Bundles du build | `index-CUnNY4uk.js` : 352 604 octets ; `index-BP1UKWf3.css` : 123 032 octets |
+| Nouveaux parcours Chrome locaux | Sept réussis sans reprise (quatre effets, trois PDF), 1,1 min ; distincts de la CI complète |
+| PWA Node | Dix tests dans la suite de 62, dont changement du worker seul et conservation de l’ancien cache si installation échouée |
+| PDF Node | Quatre tests dans la suite de 62 |
 
-## Revue visuelle et captures 0.5.0
+## Contrôles navigateur sur la publication 0.6.0
 
-Revue visuelle 0.5 confirmée : **54 états et 4 268 éléments** sur six configurations (1440, 390 et 820 px, clair/sombre). Aucun élément contrôlé avec une autre famille de police, aucun débordement horizontal de la racine et aucune erreur JavaScript relevés. Ces contrôles portent sur les états exercés ; ils ne constituent pas une certification générale d’accessibilité.
+Trois tests publics réussis en trois tentatives, sans reprise, résultat instable, test ignoré ni échec inattendu ; exécution totale **182,785 s**. Ils sont distincts de la CI et des sept nouveaux parcours locaux, sans addition des suites.
 
-Six captures figées : [connexion](screenshots/v05-login.png), [tableau de bord](screenshots/v05-dashboard.png), [tablette](screenshots/v05-dashboard-tablet.png), [registre mobile](screenshots/v05-registre-mobile.png), [préparation de réponse](screenshots/v05-reply.png), [réponses liées](screenshots/v05-linked-replies.png).
+| Parcours public | Durée | Résultat vérifié |
+| --- | --- | --- |
+| PDF depuis la connexion | 55,868 s | Nom du téléchargement et octets identiques au PDF publié |
+| Menu mobile et PDF hors connexion | 46,425 s | Accès mobile, service worker, réseau hors ligne/cache HTTP désactivé, plage 206 contenant `%PDF-` |
+| Rechargement de la coque hors connexion | 17,383 s | Service worker, tableau de bord/42 dossiers, CSS, images visibles et IBM Plex Sans 400/700 disponibles |
 
-La PR 5 est fusionnée au commit applicatif `7228537ffd7bb8a878bd4a7dc59f101b2018ceb5`. Sa publication est vérifiée séparément ci-dessous.
+La [preuve publique archivée](proofs/v06-public-offline-proof.json) conserve les trois résultats, leurs durées, les SHA-256 des fichiers de tests et les octets/empreinte du PDF. Les tests ciblent le commit publié `b52bcd0cc80b1179a928b0a1343aee896e33c0a6`. Ils vérifient un nombre positif de FontFace chargées, sans en exporter le nombre exact.
 
-## Publication 0.5.0 contrôlée
+Le navigateur public exerce la plage **206** ; le contrat du worker comprend aussi le refus **416** des plages impossibles. Ces vérifications ne constituent ni une certification sur tous les appareils ni une preuve d’installation native universelle.
 
-Publication 0.5.0 confirmée : [run main 46368202706](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46368202706), commit applicatif `7228537ffd7bb8a878bd4a7dc59f101b2018ceb5`, build `141678711747`, deploy `141679110918` et artefact `15353830390`. Déploiement réussi le 30 novembre 2026 à 06:43:19 UTC. Le run confirme 56 tests Node, 27 Chromium, audit npm sans vulnérabilité et build strict ; un test de captures conditionnel ignoré.
+## Publication 0.6.0 contrôlée
 
-Onze URL publiques contrôlées en HTTP 200, avec les types MIME attendus et les empreintes SHA-256 identiques au build local : page, manifeste, service worker, JavaScript, CSS, deux WOFF2, trois icônes et emblème. Le cache `9254ae3987de1470e885` contient 13 ressources statiques. Le manifeste conserve id/start_url/scope `/SIGCP/`, `standalone` et trois icônes.
+Le [run main 46394172025](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46394172025) a publié le commit `b52bcd0cc80b1179a928b0a1343aee896e33c0a6` le 30 novembre 2026 à **09:51:08 UTC**. Build `141763834131` et deploy `141764596276` réussis ; artefact Pages `15364664051`, 4 721 315 octets, digest `sha256:38c9bebb385a60713c32bdf0180d7b1e6cf47ca23bf66050f32a97e6d2572a2c`.
 
-| Ressource publiée | Taille / type / contrôle |
+Le push confirme **62 Node et 34 Chromium réussis**, un test de captures conditionnel ignoré, audit sans vulnérabilité et build strict. La validation PR 6 concernait la source `1f41d721a75cfef291246f9d43665470b1db25ad` ; son job deploy était ignoré, tandis que la publication ci-dessus est une exécution push sur `main`.
+
+Dix-neuf URL publiques répondent en HTTP 200 avec les types MIME attendus et des SHA-256 identiques au `dist` : toutes les entrées du cache, la racine, le service worker et la licence. Le [relevé public archivé](proofs/v06-public-proof.json) en conserve les réponses et les références GitHub.
+
+| Ressource publiée | Résultat |
 | --- | --- |
-| `index-bUe3Y4zq.js` | 345 414 octets ; 102,21 kB gzip ; JavaScript |
-| `index-gEAy0Yuk.css` | 114 616 octets ; 23,82 kB gzip ; CSS |
-| `ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2` | 45 712 octets ; `font/woff2` |
-| `ibm-plex-sans-latin-ext-wght-normal-CIII54If.woff2` | 30 964 octets ; `font/woff2` |
-| Service worker | 3 347 octets ; cache `9254ae3987de1470e885`, 13 entrées autorisées |
-| Manifeste | `application/manifest+json`, identité/périmètre corrects, trois icônes |
-| Trois icônes et emblème | `image/png` et `image/jpeg` |
-| Licence OFL, contrôle complémentaire | HTTP 200, `text/plain; charset=utf-8`, 4 429 octets ; SHA-256 identique au dist |
+| `index-CUnNY4uk.js` | 352 604 octets ; 104,68 kB gzip ; JavaScript |
+| `index-BP1UKWf3.css` | 123 032 octets ; 25,19 kB gzip ; CSS |
+| Service worker | 5 058 octets ; cache `7678f4b3332f647e3da6`, 16 ressources admises |
+| Manifeste | Un seul id `/SIGCP/`, start_url/scope identiques, `standalone`, any round-192/round-512 et maskable distincte |
+| Deux polices | `font/woff2`, tailles et empreintes conformes ; CSS lié aux deux fichiers locaux |
+| Emblème et icônes | JPEG/PNG conformes ; maskable au chemin/purpose conservés et binaire 0.6 vérifié |
+| Licence OFL | `text/plain; charset=utf-8`, 4 429 octets |
+| PDF public | `application/pdf`, signature `%PDF-`, 4 420 731 octets ; même SHA-256 que les copies public/docs/dist |
 
-Le [relevé public archivé](proofs/v05-public-proof.json) conserve les références GitHub, les réponses HTTP, les tailles, les types MIME, les SHA-256 et leur comparaison au build local. Il décrit les onze ressources réellement contrôlées.
+[Ouvrir le dossier public](https://propheticpowerfulman.github.io/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf). Son contrôle HTTP et son fonctionnement hors connexion sont confirmés par des vérifications distinctes.
 
-## Rechargement public hors connexion 0.5.0
+## Dossier illustré 0.6.0 vérifié localement
 
-Un test unique a réussi sur https://propheticpowerfulman.github.io/SIGCP/ : une tentative effective, un succès, aucun échec inattendu, test ignoré ou résultat instable. Le scénario dure **55,024 s** ; l’exécution complète **139,067 s**. Après désactivation du cache HTTP par CDP et coupure du réseau, le rechargement est contrôlé par le service worker et conserve le tableau de bord, 42 dossiers, le CSS, les images visibles et IBM Plex Sans réellement chargée aux poids 400/700. Le nombre exact de FontFace chargées n’est pas exporté ; le test vérifie qu’il est supérieur à zéro.
+Le [dossier de présentation](../public/documents/IMPERIUM_RDC_Presentation.pdf) et sa [copie de revue](IMPERIUM_RDC_Dossier_Revue_Pilote.pdf) sont strictement identiques : **35 pages, 29 captures réelles, 35 signets, 4 420 731 octets**.
 
-La [preuve publique hors connexion](proofs/v05-public-offline-proof.json) conserve le résultat, les durées, les assertions, le chemin et le SHA-256 du test. Ce contrôle est distinct des suites CI et locales et n’est pas additionné à leurs totaux. Il ne démontre pas une installation native sur chaque appareil.
+SHA-256 : `a2dc0448b6d2d13a7df712210343aa53a7987b2d126fa64f5845a35eab5b0a69`.
 
-## Dossier de revue final 0.5.0
+Les 35 pages ont été rendues et relues ; la page 4 harmonisée avec les résultats de 62 tests Node et sept nouveaux parcours Chrome locaux a été contrôlée visuellement, les 34 autres textes restant identiques. Les 29 SHA-256 des captures correspondent au manifeste, les glyphes extraits sont sains et les fontes IBM Plex Sans Regular/Bold incorporées sont distinctes. La génération comporte des gardes de débordement et des signets ; aucun nouveau prérequis documentaire n’est ajouté.
 
-Le [dossier de revue](IMPERIUM_RDC_Dossier_Revue_Pilote.pdf) comporte **10 pages et 1 146 551 octets**. La génération, le rendu et l’inspection des dix pages ont réussi sans défaut constaté ; le texte extrait est sain. Les quatre captures intégrées proviennent des captures réelles 0.5.0.
+Le PDF présente les résultats locaux connus et renvoie au rapport et à GitHub Actions pour le bilan final de publication ; il n’invente aucune future exécution CI. Ce dossier public ne remplace pas les douze livrables institutionnels et ne constitue aucune homologation. La disponibilité HTTP de cette nouvelle copie est vérifiée ; son hors connexion est contrôlé séparément.
 
-SHA-256 : `1b37478655e54f78f329349b2d075989e6111d4cfe25aa9d62549e23d639cd71`.
+## Périmètre des contrôles PDF et PWA
 
-IBM Plex Sans est incorporée en deux sous-ensembles distincts, issus des instances locales de poids 400 et 700 : `ImperiumReportSans-Regular` et `ImperiumReportSans-Bold`. Le générateur vérifie les octets et le SHA-256 du WOFF2 Latin original ainsi que la présence de sa licence, puis recrée les instances temporaires à chaque export. Aucun TTF préalable ni TTF autonome distribué n’est nécessaire ; les WOFF2 de l’application restent intacts. Les outils documentaires sont décrits dans [l’inventaire](DEPENDENCIES.md).
+Le téléchargement vise uniquement `/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf`. Il exige HTTP 200, une signature `%PDF-` et au plus 25 Mio, expose les vrais états de préparation/réussite/erreur et empêche une seconde requête pendant l’opération. L’erreur permet une nouvelle tentative ou la consultation directe. La signature initiale n’est pas une analyse structurelle exhaustive du PDF ; son contenu et son rendu font l’objet d’une inspection distincte.
 
-Le run main, le contrôle public hors connexion et leurs limites figurent dans le dossier et les guides. Le dossier de revue ne remplace pas les douze PDF institutionnels prescrits et ne constitue aucune homologation.
+Le build refuse l’absence du document, une signature incorrecte ou une taille supérieure à 25 Mio. Le seul fichier public nommé est admis au précache ; les autres chemins `documents`, téléversements, exports et réponses d’API restent exclus. Les octets du PDF et le code canonique du worker contribuent à la version du cache : une modification du worker seul change son espace de cache, et un échec d’installation ne supprime pas le cache actif de l’ancienne version. Le lecteur utilise des plages simples, avec réponse 206 ou refus 416 pour une plage impossible ; ce contrat ne revendique pas un protocole d’échange documentaire institutionnel.
 
-## Périmètre fonctionnel de la recette
+Sept nouveaux parcours Chrome locaux ont réussi sans reprise : quatre effets et trois PDF, en 1,1 min. Ils contrôlent notamment les octets du téléchargement, le refus d’une réponse HTML et la reprise, le double clic, l’accès mobile à 390 px et le PDF hors connexion avec plage 206/cache HTTP désactivé. Ce résultat local reste distinct des 34 parcours réussis en CI et ne constitue pas une preuve de publication. La disponibilité en ligne du PDF ne suffit pas à démontrer son fonctionnement hors connexion sur la nouvelle publication.
 
-La nouvelle réponse locale possède une référence et un circuit propres. La préparation conserve l’institution propriétaire, inverse les interlocuteurs et relie la réponse à un entrant existant. Les fiches permettent de suivre ce lien. Annuler la saisie doit laisser l’entrant inchangé. La validation complète refuse les liens absents, incohérents, cycliques ou chronologiquement invalides ; le validateur individuel permet d’échanger une réponse valide sans exiger que son origine soit dupliquée dans un instantané d’échange.
+## Périmètre des effets et icônes
 
-Le réseau doit rester en consultation seule lorsque le registre est invalide, sans écriture de scénarios lors de l’affichage ou du rechargement. Seuls les sortants validés/expédiés à source connectée sont admissibles. Si la source rend la destination invalide, la sélection est vidée ; la préparation exige un choix explicite.
+Les effets de pression/onde concernent les boutons et liens de navigation prévus, y compris les dialogues et l’activation clavier/assistée. Ils doivent être absents sur les contrôles désactivés ou occupés et respecter `prefers-reduced-motion`. Les indicateurs d’action restent associés à un véritable état de traitement.
 
-Les nouveaux jeux initiaux placent les 42 dossiers dans l’espace Pilote A. Les anciens dossiers du navigateur ne sont pas migrés silencieusement. La réinitialisation reste une action explicite portant sur des données fictives.
+Les icônes `any` 192/512 arrondies ont des coins transparents ; l’icône maskable est distincte, opaque et garde son contenu dans sa zone de sécurité. Le JPG de l’emblème reste intact. Le rendu final du lanceur et l’installation native dépendent du navigateur et du système. Les preuves géométriques dédiées sont suivies dans [l’identité visuelle](BRAND_ASSETS.md) et le [guide PWA](PWA_INSTALLATION.md).
 
-Les résultats Node et le build ne prouvent pas à eux seuls la lisibilité sur tous les appareils, l’installation native sur chaque système, l’accès serveur ou l’authenticité d’une signature. Les mesures de contraste et les captures devront désigner précisément les états réellement exercés.
+Le [manifeste des captures 0.6](screenshots/v06-captures.json) décrit 29 vues réelles de la prévisualisation de production, leurs routes, formats, thèmes et SHA-256. Les formats 1440, 820 et 390 px et les modes clair/sombre sont représentés ; il s’agit d’émulation de viewport, sans certification sur appareils physiques. Le PDF final, ses deux copies et son rendu sont vérifiés localement ; les contrôles publics restent séparés.
+
+## Historique vérifié de la version 0.5.0
+
+Ces résultats appartiennent à la publication du 30 novembre 2026 et ne valident pas la 0.6.0. Les fichiers PDF et guides à chemin stable peuvent être remplacés lors d’une nouvelle édition.
+
+| Contrôle historique 0.5 | Résultat |
+| --- | --- |
+| Validation PR 5 | [46367381803](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46367381803), source `628b96ba3ae7cf0b3f2927da3a0a2bdaffc71851`, build `141676117454` |
+| Publication main | [46368202706](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46368202706), succès ; commit `7228537ffd7bb8a878bd4a7dc59f101b2018ceb5` |
+| Jobs/artefact | Build `141678711747`, deploy `141679110918`, artefact `15353830390` |
+| Tests/qualité | 56 Node, 27 Chromium, un test de captures conditionnel ignoré ; audit 0 et build strict réussis |
+| Parcours locaux | Six ciblés réussis, distincts de la CI |
+| Revue visuelle | 54 états/4 268 éléments, six configurations 1440/390/820 px clair/sombre ; aucun autre choix de police, débordement horizontal de racine ou erreur JS relevé |
+| Bundles | `index-bUe3Y4zq.js` : 345 414 octets / 102,21 kB gzip ; `index-gEAy0Yuk.css` : 114 616 octets / 23,82 kB gzip |
+| Cache | `9254ae3987de1470e885`, 13 ressources statiques |
+| HTTP | Onze URL HTTP 200/MIME et SHA-256 identiques au dist ; licence OFL contrôlée séparément : HTTP 200, 4 429 octets |
+| Hors connexion | Une tentative, un succès, aucun flaky/ignoré/échec inattendu ; scénario 55,024 s / exécution 139,067 s, cache HTTP et réseau désactivés, SW/CSS/IBM Plex Sans 400/700/images et 42 dossiers disponibles |
+| PDF d’alors | Dix pages, 1 146 551 octets ; génération, rendu et inspection réussis, texte sain, fontes 400/700 distinctes |
+| SHA-256 du PDF d’alors | `1b37478655e54f78f329349b2d075989e6111d4cfe25aa9d62549e23d639cd71` |
+
+[Preuve de publication 0.5](proofs/v05-public-proof.json) et [preuve hors connexion 0.5](proofs/v05-public-offline-proof.json). Captures historiques : [connexion](screenshots/v05-login.png), [tableau de bord](screenshots/v05-dashboard.png), [tablette](screenshots/v05-dashboard-tablet.png), [registre mobile](screenshots/v05-registre-mobile.png), [réponse](screenshots/v05-reply.png), [réponses liées](screenshots/v05-linked-replies.png). Ces contrôles ciblés ne constituent pas une certification générale d’accessibilité.
 
 ## Historique vérifié de la version 0.4.0
+
 
 Les références suivantes appartiennent au 27 novembre 2026. Elles sont conservées pour la traçabilité et ne valident pas les modifications 0.5.0. Les fichiers de revue à chemin stable peuvent être remplacés lors d’une nouvelle édition.
 
@@ -159,7 +190,7 @@ Le [run de validation 45881470660](https://github.com/PropheticPowerfulMan/SIGCP
 | Audit npm | 0 vulnérabilité signalée |
 | Typage et build | Réussis |
 | JavaScript | `index-DCWiXY7w.js` : 325,75 kB, 96,43 kB gzip |
-| CSS | `index-6kHQ4sAP.css` : 79,43 kB, 16,61 kB gzip |
+| CSS | `index-6kHQ4sAP.css` : 79,43 kB, 16,62 kB gzip |
 | Cache | `imperium-sigcp-shell-89c6d17eea990bedf670`, 27 ressources |
 
 Le [run de publication 45881652536](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/45881652536) avait réussi au commit fusionné : build `140122197195`, deploy `140122737703`. La page https://propheticpowerfulman.github.io/SIGCP/ et les bundles exacts avaient été vérifiés en HTTP 200, ainsi que le service worker, le manifeste `application/manifest+json`, l’emblème et les icônes PNG 512, Apple 180 et favicon 64 avec les types attendus. Le manifeste avait id/scope/start_url `/SIGCP/`, standalone et trois icônes.
