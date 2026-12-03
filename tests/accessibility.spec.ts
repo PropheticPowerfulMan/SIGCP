@@ -21,6 +21,7 @@ for (const theme of ['light', 'dark'] as const) {
         await writeFile(info.outputPath('accessibility.json'), JSON.stringify(summaries, null, 2));
         await info.attach('accessibilité — ' + name, { body: JSON.stringify(summary, null, 2), contentType: 'application/json' });
         expect.soft(summary.violations, JSON.stringify(summary.violations, null, 2)).toEqual([]);
+        expect.soft(summary.manualReview.filter(rule => rule.id !== 'color-contrast'), 'Les incertitudes structurelles doivent être résolues.').toEqual([]);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
       }
       await page.goto('./#/login', { waitUntil: 'domcontentloaded' });
