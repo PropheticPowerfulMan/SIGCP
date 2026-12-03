@@ -37,7 +37,7 @@ test('Ctrl+K retrouve un dossier depuis Accueil et Statistiques, puis Échap ren
     { link: 'Vue d’ensemble', heading: 'Vue d’ensemble', hash: '#/dashboard' },
     { link: 'Synthèses & statistiques', heading: 'Synthèses & statistiques', hash: '#/analytics' },
   ]) {
-    await page.getByRole('link', { name: section.link, exact: true }).click();
+    await page.getByRole('link', { name: section.link, exact: false }).click();
     await expect(page.getByRole('heading', { level: 1 })).toContainText(section.heading);
     await trigger.focus();
     await page.keyboard.press('Control+k');

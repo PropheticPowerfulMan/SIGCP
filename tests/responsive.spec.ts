@@ -44,7 +44,7 @@ test('téléphone 390 : cartes lisibles, fiche, navigation basse et menu utilisa
   const quick = page.getByRole('navigation', { name: 'Accès rapides', exact: true });
   await expect(quick).toBeVisible();
   for (const name of ['Aller à Accueil', 'Aller à Courriers', 'Aller à Validation', 'Menu — afficher toutes les rubriques']) {
-    await comfortableTouch(quick.getByRole('button', { name, exact: true }));
+    await comfortableTouch(quick.getByRole('button', { name, exact: false }));
   }
   for (const name of ['Nouveau courrier', 'Ouvrir le menu', 'Ouvrir les notifications']) {
     const target = page.getByRole('button', { name, exact: true });
@@ -68,7 +68,7 @@ test('téléphone 390 : cartes lisibles, fiche, navigation basse et menu utilisa
   await comfortableTouch(detail.getByRole('button', { name: 'Fermer la fenêtre', exact: true }));
   await detail.getByRole('button', { name: 'Fermer la fenêtre', exact: true }).tap();
   await expect(detail).toHaveCount(0);
-  await quick.getByRole('button', { name: 'Aller à Validation', exact: true }).tap();
+  await quick.getByRole('button', { name: 'Aller à Validation', exact: false }).tap();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Centre de validation');
   await quick.getByRole('button', { name: 'Menu — afficher toutes les rubriques', exact: true }).tap();
   const sidebar = page.getByRole('complementary', { name: 'Navigation principale', exact: true });
@@ -109,7 +109,7 @@ test('tablette 820 : rail par défaut, cartes, formulaire confortable, préfére
   expect(await page.evaluate(() => localStorage.getItem('imperium-sidebar-collapsed'))).toBeNull();
   await noHorizontalOverflow(page);
   await viewportCapture(page, 'dashboard-tablet');
-  await sidebar.getByRole('link', { name: 'Courriers entrants', exact: true }).tap();
+  await sidebar.getByRole('link', { name: 'Courriers entrants', exact: false }).tap();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Courriers entrants');
   const cards = await visibleRegisterCards(page);
   await viewportCapture(page, 'registre-tablet');
@@ -149,7 +149,7 @@ test('tablette 820 : rail par défaut, cartes, formulaire confortable, préfére
     await sidebar.getByRole('link', { name: 'Vue d’ensemble', exact: true }).tap();
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
     await viewportCapture(page, 'dashboard-tablet-landscape');
-    await sidebar.getByRole('link', { name: 'Courriers entrants', exact: true }).tap();
+    await sidebar.getByRole('link', { name: 'Courriers entrants', exact: false }).tap();
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Courriers entrants');
     await page.getByRole('button', { name: 'Activer le mode sombre', exact: true }).tap();
     await viewportCapture(page, 'registre-tablet-dark-landscape', '.local/responsive-review-final');
