@@ -63,17 +63,17 @@ test('une réponse conserve son origine et permet le retour entre les deux fiche
   expect(stored.find(mail => mail.ref === replyRef)?.replyToId).toBe(originalBefore.id);
   expect(stored.find(mail => mail.id === originalBefore.id)).toEqual(originalBefore);
 
-  await detail.getByRole('button', { name: `Ouvrir le courrier d’origine ${originalRef}`, exact: true }).click();
+  await detail.getByRole('button', { name: `Ouvrir le courrier d’origine ${originalRef}`, exact: false }).click();
   await expect(detail.locator('.detail-title .reference')).toHaveText(originalRef);
   await expect(detail.getByRole('region', { name: 'Courriers liés', exact: true })).toContainText('Réponses préparées');
-  await detail.getByRole('button', { name: `Ouvrir la réponse ${replyRef}`, exact: true }).click();
+  await detail.getByRole('button', { name: `Ouvrir la réponse ${replyRef}`, exact: false }).click();
   await expect(detail.locator('.detail-title .reference')).toHaveText(replyRef);
   await closeDetail(detail);
   await page.reload({ waitUntil: 'domcontentloaded' });
   const persistedReply = await findByReference(page, replyRef);
-  await persistedReply.getByRole('button', { name: `Ouvrir le courrier d’origine ${originalRef}`, exact: true }).click();
+  await persistedReply.getByRole('button', { name: `Ouvrir le courrier d’origine ${originalRef}`, exact: false }).click();
   await expect(persistedReply.locator('.detail-title .reference')).toHaveText(originalRef);
-  await expect(persistedReply.getByRole('button', { name: `Ouvrir la réponse ${replyRef}`, exact: true })).toBeVisible();
+  await expect(persistedReply.getByRole('button', { name: `Ouvrir la réponse ${replyRef}`, exact: false })).toBeVisible();
 });
 
 test.describe('réponse sur téléphone', () => {

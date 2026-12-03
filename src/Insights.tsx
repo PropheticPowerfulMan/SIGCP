@@ -122,8 +122,8 @@ export function Analytics({ items, onService }: AnalyticsProps) {
     <div className="analytics-grid">
       <section className="panel" aria-labelledby="service-chart-title">
         <div className="panel-heading"><div><span className="section-overline">RÉPARTITION DU REGISTRE</span><h3 id="service-chart-title">L’activité par service</h3><p>Sélectionnez un service pour ouvrir ses correspondances</p></div><ChartNoAxesCombined size={22} aria-hidden="true" /></div>
-        <div className="service-chart">{stats.byService.map((service, index) => <button className="service-row" key={service.name} onClick={() => onService(service.name)} aria-label={`${service.name} : ${service.total} courriers, dont ${service.active} actifs. Consulter le registre.`}>
-          <span className="service-row-label"><strong>{service.name}</strong><b>{service.total}</b></span>
+        <div className="service-chart">{stats.byService.map((service, index) => <button className="service-row" key={service.name} onClick={() => onService(service.name)}>
+          <span className="sr-only">Consulter le registre pour </span><span className="service-row-label"><strong>{service.name}</strong><b>{service.total}</b></span>
           <span className="service-track" aria-hidden="true"><span className={`service-fill fill-${index}`} style={{ width: `${service.total / maxService * 100}%` }} /></span>
           <span className="service-row-meta"><small>{service.active} dossier{service.active > 1 ? 's' : ''} actif{service.active > 1 ? 's' : ''}</small><ChevronRight size={14} aria-hidden="true" /></span>
         </button>)}</div>
@@ -132,10 +132,10 @@ export function Analytics({ items, onService }: AnalyticsProps) {
       <section className="panel" aria-labelledby="completion-title">
         <div className="panel-heading"><div><span className="section-overline">AVANCEMENT DES DOSSIERS</span><h3 id="completion-title">Du courrier à l’aboutissement</h3><p>Une mesure calculée sur le registre courant</p></div><CheckCheck size={22} aria-hidden="true" /></div>
         <div className="completion-visual">
-          <div className="completion-ring" role="img" aria-label={`${stats.completionRate} pour cent des dossiers ont terminé leur traitement : ${stats.completed} sur ${stats.total}.`} style={{ background: `conic-gradient(var(--gold, #c5a761) 0% ${stats.completionRate}%, var(--line, #e8edf2) ${stats.completionRate}% 100%)` }}>
+          <div className="completion-ring" role="img" aria-label={`${stats.completionRate} pour cent des dossiers ont terminé leur traitement : ${stats.completed} sur ${stats.total}.`} style={{ background: `conic-gradient(var(--chart-three) 0% ${stats.completionRate}%, var(--chart-track) ${stats.completionRate}% 100%)` }}>
             <div><strong>{stats.completionRate}<span>%</span></strong><small>de traitement terminé</small></div>
           </div>
-          <div className="completion-legend"><span><i className="legend-gold" /><strong>{stats.completed}</strong> terminés</span><span><i className="legend-blue" /><strong>{stats.inProgress}</strong> en cours</span></div>
+          <div className="completion-legend"><span><i className="legend-completed" /><strong>{stats.completed}</strong> terminés</span><span><i className="legend-pending" /><strong>{stats.inProgress}</strong> en cours</span></div>
         </div>
         <div className="quiet-note"><FileCheck2 size={17} aria-hidden="true" /><p>Un dossier est compté comme terminé lorsqu’il est validé, expédié ou archivé dans le circuit fictif.</p></div>
       </section>

@@ -1,6 +1,6 @@
 {
   "name": "imperium-rdc-sigcp",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -17,6 +17,7 @@
     "react-dom": "19.2.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@playwright/test": "^1.65.1",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",

@@ -21,7 +21,7 @@ test('le dossier illustré se télécharge depuis la connexion et garde les octe
   const card = page.locator('.presentation-card');
   await expect(card.getByRole('link', { name: 'Consulter le PDF' })).toHaveAttribute('href', PDF);
   const event = page.waitForEvent('download');
-  await card.getByRole('button', { name: 'Télécharger la présentation', exact: true }).click();
+  await card.getByRole('button', { name: /^Télécharger la présentation/ }).click();
   const download = await event;
   expect(download.suggestedFilename()).toBe(filename);
   expect(await download.failure()).toBeNull();
@@ -42,9 +42,9 @@ test('le téléchargement bloque les doubles actions et refuse une page HTML ava
     await gate;
     await route.fulfill({ status: 200, contentType: 'text/html', body: '<html>Not a presentation</html>' });
   });
-  const button = page.getByRole('button', { name: 'Télécharger la présentation', exact: true });
+  const button = page.getByRole('button', { name: /^Télécharger la présentation/ });
   await button.click();
-  const loading = page.getByRole('button', { name: 'Préparation du PDF…', exact: true });
+  const loading = page.getByRole('button', { name: /^Préparation du PDF…/ });
   await expect(loading).toBeDisabled();
   await expect(loading).toHaveAttribute('aria-busy', 'true');
   await loading.evaluate(element => { (element as HTMLButtonElement).click(); (element as HTMLButtonElement).click(); });
@@ -83,9 +83,9 @@ test('le dossier est disponible dans le menu mobile et se télécharge hors conn
     expect(range.status).toBe(206);
     expect(range.body).toBe('%PDF-');
     expect(range.contentRange).toMatch(/^bytes 0-4\/\d+$/);
-    await page.getByRole('button', { name: 'Afficher toutes les rubriques', exact: true }).click();
+    await page.getByRole('button', { name: 'Menu — afficher toutes les rubriques', exact: true }).click();
     const event = page.waitForEvent('download');
-    await page.locator('.presentation-sidebar').getByRole('button', { name: 'Télécharger la présentation', exact: true }).click();
+    await page.locator('.presentation-sidebar').getByRole('button', { name: /^Télécharger la présentation/ }).click();
     const download = await event;
     expect(download.suggestedFilename()).toBe(filename);
     expect(await download.failure()).toBeNull();
