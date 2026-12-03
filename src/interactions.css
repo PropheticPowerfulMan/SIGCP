@@ -18,7 +18,7 @@ button[aria-busy=true],.presentation-download[aria-busy=true]{cursor:progress;op
 .action-effect::after{content:'';position:absolute;inset:0;border:1px solid currentColor;border-radius:inherit;box-shadow:inset 0 0 15px #b89b5a15;animation:imperium-action-ring .65s var(--action-ease) both}
 .action-effect-wave{position:absolute;border-radius:50%;background:radial-gradient(circle,#a8884a14 0,#a8884a0e 43%,#a8884a06 61%,transparent 72%);animation:imperium-action-wave .68s var(--action-ease) both;transform-origin:center;will-change:transform,opacity}
 .action-effect-bright{color:#e2c77e}
-.action-effect-bright .action-effect-wave{background:radial-gradient(circle,#fff3cc18 0,#fff3cc10 42%,#fff3cc05 62%,transparent 72%)}
+.action-effect-bright .action-effect-wave{background:radial-gradient(circle,#fff3cc0c 0,#fff3cc08 42%,#fff3cc03 62%,transparent 72%)}
 .action-effect-bright::after{box-shadow:inset 0 0 16px #e4c67c1c}
 .toast{animation:imperium-action-notice .3s var(--action-ease) both}
 .toast>svg{animation:imperium-action-check .38s var(--action-ease) both}
