@@ -131,7 +131,7 @@ test('un sortant rédigé de A vers B devient éligible à un échange local coh
 test('le profil Autorité conserve AV, son acteur et la rubrique lors du focus d’une erreur', async ({ page }) => {
   await enterProfile(page, 'Autorité de validation');
   const profile = page.getByRole('button', { name: 'Ouvrir le profil pilote', exact: false });
-  await expect(profile).toHaveText('AV');
+  await expect(profile).toHaveAccessibleName('Ouvrir le profil pilote AV');
   await profile.click();
   const identity = page.getByRole('dialog', { name: 'Profil de démonstration', exact: true });
   await expect(identity.getByRole('heading', { name: 'Autorité de validation', exact: true })).toBeVisible();
