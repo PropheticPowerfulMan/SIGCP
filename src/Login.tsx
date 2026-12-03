@@ -82,6 +82,7 @@ export function Login({ onEnter, onInstall }: LoginProps) {
       <main className="login-main">
         <section className="login-access" id="login-access" tabIndex={-1} aria-labelledby="login-title">
           <div className="login-access-inner">
+            <span className="rdc-watermark rdc-login-watermark" aria-hidden="true" />
             <span className="login-access-label"><span /> ACCÈS AU PILOTE</span>
             <h1 id="login-title">Bienvenue dans{' '}<br />votre espace.</h1>
             <p className="login-intro">Découvrez une nouvelle manière de suivre et de coordonner les correspondances institutionnelles.</p>
@@ -108,6 +109,7 @@ export function Login({ onEnter, onInstall }: LoginProps) {
         <section className="login-vision" aria-labelledby="login-vision-title">
           <div className="login-vision-grid" aria-hidden="true" />
           <div className="login-vision-content">
+            <span className="rdc-watermark rdc-vision-watermark" aria-hidden="true" />
             <div className="login-institution"><span>RÉPUBLIQUE DÉMOCRATIQUE DU CONGO</span><strong>Présidence de la République</strong><small>Secrétariat Général · DANTIC</small></div>
             <div className="login-editorial">
               <span className="login-overline">LA CONTINUITÉ DE L’ÉTAT COMMENCE PAR L’INFORMATION</span>
