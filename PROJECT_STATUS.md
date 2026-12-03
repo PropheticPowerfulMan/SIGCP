@@ -1,8 +1,28 @@
-# État de livraison · IMPERIUM RDC 0.6.0
+# État de livraison · IMPERIUM RDC 0.6.1
 
-Date : 30 novembre 2026. Pilote frontend à données exclusivement fictives, non homologué. La 0.6.0 est publiée ; CI, PDF final et ressources publiques sont vérifiés. Les trois contrôles publics de téléchargement et de hors connexion sont réussis, sans reprise.
+Date : 3 décembre 2026. Pilote frontend à données exclusivement fictives, non homologué. La version 0.6.1 est publiée et vérifiée : filigranes, recette locale, CI principale et fonctionnement public hors connexion validés. Les preuves 0.6.0 du 30 novembre 2026 sont conservées ci-dessous comme historique.
 
-## Changements réalisés dans le code
+## Évolution 0.6.1 · filigranes d'écran
+
+- Adaptation du traitement SIGA au sceau RDC déjà fourni, dont le JPG original conserve l'empreinte SHA-256 `1D40D86235FF4169450C1BEB9FD47CA4FEC485F3F26FB580A1B874DB6AEC3261`.
+- Filigrane fixe dans la zone de travail utile ; centrage adapté au menu déployé ou réduit et au format mobile. Chaque dialogue et le panneau de notifications disposent d'une couche propre.
+- Sceaux décoratifs dans le formulaire de connexion et le panneau de présentation. Le texte, les champs, les en-têtes et les états colorés restent opaques.
+- Opacité clair 6 % / sombre 5 %, avec filtres et mélanges limités à la décoration ; connexion à 5,2 % / 4,5 %. Les surfaces principales utilisent 82 % / 88 % de la couleur du panneau.
+- Couches isolées sous le contenu, `aria-hidden` pour les éléments décoratifs, aucun événement de pointeur ni sélection. L'hôte du dialogue ne reçoit ni filtre ni transformation ; les effets des boutons conservent leur positionnement.
+- Filigranes désactivés en impression et en couleurs forcées. Les données, circuits, téléchargements et profils restent ceux du pilote existant.
+
+| Contrôle 0.6.1 | État |
+| --- | --- |
+| Implémentation des filigranes | Livrée et contrôlée dans les espaces et dialogues |
+| Build et typage strict | Réussis localement et en CI |
+| Recette visuelle clair/sombre et formats adaptatifs | 47 états, cinq configurations et six captures relues ; aucune anomalie détectée |
+| CI de la mise à jour | PR 7 puis main : 62 Node et 34 Chromium réussis ; audit 0 sur main, une capture facultative ignorée |
+| Déploiement GitHub Pages | Run 47198652548, build 144583775308 et deploy 144584765958 réussis ; source 1cfb91e6d431aff2139973e0b229d54f420c2851 |
+| Contrôle de la version publique | Six URL HTTP 200, SHA-256 identiques au dist ; mobile clair/sombre, dialogues et emblème hors connexion vérifiés avec cache HTTP désactivé |
+
+Le dossier PDF public **0.6.0**, de 35 pages et 29 captures, demeure une référence fonctionnelle historique inchangée. Il ne montre pas les nouveaux filigranes d'écran et n'est pas régénéré pour cette évolution visuelle. Les résultats de la version précédente ne valident pas la 0.6.1.
+
+## Historique vérifié 0.6.0 · changements réalisés
 
 - Dossier de présentation public publié à `/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf`, accessible depuis la connexion, le menu, la barre supérieure et l’aide.
 - Téléchargement avec état de préparation réel, contrôle HTTP 200/signature `%PDF-`/limite 25 Mio, verrou contre le double clic, message de réussite, erreur et nouvelle tentative.

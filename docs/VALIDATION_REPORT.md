@@ -1,4 +1,19 @@
-# Rapport des contrôles · démonstration 0.6.0
+# Rapport de validation · IMPERIUM RDC
+
+## Mise à jour 0.6.1 — 3 décembre 2026
+
+Filigranes RDC adaptés du traitement SIGA, avec le JPG original déjà intégré. La recette locale réussit sur 47 états et cinq configurations : ordinateur/téléphone en clair et sombre, tablette en sombre. Six captures ont été relues ; leurs métadonnées sont archivées et les fichiers de recette sont conservés dans l’espace local. Les commandes, le focus, les champs opaques, l’absence de débordement et le masquage impression/couleurs forcées sont contrôlés.
+
+La [PR 7](https://github.com/PropheticPowerfulMan/SIGCP/pull/7) utilise la source `0b5d297e218cf7e69726329a9eaca7a265bd259b`. Son run `47155724458` a réussi : 62 Node, 33 parcours Chromium au premier passage et un contrôle de focus réussi à la reprise ; une capture facultative ignorée. Le [run main 47198652548](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47198652548) publie `1cfb91e6d431aff2139973e0b229d54f420c2851` avec **62 Node, 34 Chromium réussis sans reprise**, audit 0, build `144583775308` et deploy `144584765958` réussis.
+
+Bundles `index-yZnQSMAk.js` / `index-DKYOaa-C.css`, cache `72c09c889333460913b6`, 16 ressources. Six URL publiques répondent HTTP 200 et leur SHA-256 est identique au dist. Le contrôle navigateur public vérifie les filigranes clair/sombre, les dialogues et, sur téléphone émulé, le rechargement hors connexion et le JPG original de 61 844 octets, cache HTTP désactivé.
+
+[Recette visuelle](proofs/v061-visual-proof.json) · [Fichiers publics](proofs/v061-public-proof.json) · [PWA publique hors connexion](proofs/v061-public-watermark-proof.json).
+
+Le dossier PDF de 35 pages demeure la référence fonctionnelle 0.6.0 du 30 novembre, sans les nouveaux filigranes d’écran. Les installations physiques et une nouvelle certification d’accessibilité ne sont pas déduites de ces contrôles.
+
+## Historique de validation et de publication 0.6.0
+
 
 Date : 30 novembre 2026. Frontend statique à données fictives. CI, PDF final, publication et trois contrôles publics PDF/hors connexion 0.6.0 réussis. Aucun ancien succès n’est présenté comme preuve de la nouvelle édition.
 

@@ -1,0 +1,2329 @@
+{
+  "version": "0.6.1",
+  "capturedAtUtc": "2026-12-03T20:39:31.095Z",
+  "base": "http://127.0.0.1:4180/SIGCP/",
+  "states": [
+    {
+      "name": "desktop-light-login",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "theme": "light",
+      "marks": [
+        {
+          "target": "span.rdc-watermark rdc-login-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.052",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "368.078px",
+          "height": "368.078px",
+          "zIndex": "-1",
+          "position": "absolute"
+        },
+        {
+          "target": "span.rdc-watermark rdc-vision-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.045",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "480px",
+          "height": "480px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        },
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "desktop-light-dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "theme": "light",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "660px",
+          "height": "660px",
+          "zIndex": "-1",
+          "position": "fixed"
+        }
+      ],
+      "activeMarks": 1,
+      "domMarks": [],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "desktop-light-notifications",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "theme": "light",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "660px",
+          "height": "660px",
+          "zIndex": "-1",
+          "position": "fixed"
+        },
+        {
+          "target": "span.rdc-watermark rdc-window-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "170px",
+          "height": "170px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "desktop-light-register",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "theme": "light",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "660px",
+          "height": "660px",
+          "zIndex": "-1",
+          "position": "fixed"
+        }
+      ],
+      "activeMarks": 1,
+      "domMarks": [],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "desktop-light-detail",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "theme": "light",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "660px",
+          "height": "660px",
+          "zIndex": "-1",
+          "position": "fixed"
+        },
+        {
+          "target": "span.rdc-watermark rdc-window-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "588.969px",
+          "height": "620px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [
+        {
+          "transform": "none",
+          "filter": "none"
+        }
+      ],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "desktop-light-form",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "theme": "light",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "660px",
+          "height": "660px",
+          "zIndex": "-1",
+          "position": "fixed"
+        },
+        {
+          "target": "span.rdc-watermark rdc-window-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "588.969px",
+          "height": "620px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [
+        {
+          "transform": "none",
+          "filter": "none"
+        }
+      ],
+      "inputBackgrounds": [
+        {
+          "opacity": "1",
+          "background": "rgb(231, 238, 244)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(231, 238, 244)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(231, 238, 244)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(231, 238, 244)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(231, 238, 244)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(231, 238, 244)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(231, 238, 244)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(231, 238, 244)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(231, 238, 244)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(231, 238, 244)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(229, 236, 242)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(231, 238, 244)"
+        }
+      ]
+    },
+    {
+      "name": "desktop-light-search",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "theme": "light",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "660px",
+          "height": "660px",
+          "zIndex": "-1",
+          "position": "fixed"
+        },
+        {
+          "target": "span.rdc-watermark rdc-window-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "588.969px",
+          "height": "620px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [
+        {
+          "transform": "none",
+          "filter": "none"
+        }
+      ],
+      "inputBackgrounds": [
+        {
+          "opacity": "1",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "name": "desktop-light-help",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "theme": "light",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "660px",
+          "height": "660px",
+          "zIndex": "-1",
+          "position": "fixed"
+        },
+        {
+          "target": "span.rdc-watermark rdc-window-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "460px",
+          "height": "460px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [
+        {
+          "transform": "none",
+          "filter": "none"
+        }
+      ],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "desktop-light-forced-colors",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "theme": "light",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "none",
+          "width": "660px",
+          "height": "auto",
+          "zIndex": "-1",
+          "position": "fixed"
+        }
+      ],
+      "activeMarks": 0,
+      "domMarks": [],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "desktop-light-print",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "theme": "light",
+      "marks": [],
+      "activeMarks": 0,
+      "domMarks": [],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "desktop-light-javascript",
+      "errors": []
+    },
+    {
+      "name": "desktop-dark-login",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "span.rdc-watermark rdc-login-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.045",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "368.078px",
+          "height": "368.078px",
+          "zIndex": "-1",
+          "position": "absolute"
+        },
+        {
+          "target": "span.rdc-watermark rdc-vision-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.045",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "480px",
+          "height": "480px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        },
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "desktop-dark-dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "660px",
+          "height": "660px",
+          "zIndex": "-1",
+          "position": "fixed"
+        }
+      ],
+      "activeMarks": 1,
+      "domMarks": [],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "desktop-dark-notifications",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "660px",
+          "height": "660px",
+          "zIndex": "-1",
+          "position": "fixed"
+        },
+        {
+          "target": "span.rdc-watermark rdc-window-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "170px",
+          "height": "170px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "desktop-dark-register",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "660px",
+          "height": "660px",
+          "zIndex": "-1",
+          "position": "fixed"
+        }
+      ],
+      "activeMarks": 1,
+      "domMarks": [],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "desktop-dark-detail",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "660px",
+          "height": "660px",
+          "zIndex": "-1",
+          "position": "fixed"
+        },
+        {
+          "target": "span.rdc-watermark rdc-window-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "588.969px",
+          "height": "620px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [
+        {
+          "transform": "none",
+          "filter": "none"
+        }
+      ],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "desktop-dark-form",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "660px",
+          "height": "660px",
+          "zIndex": "-1",
+          "position": "fixed"
+        },
+        {
+          "target": "span.rdc-watermark rdc-window-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "588.969px",
+          "height": "620px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [
+        {
+          "transform": "none",
+          "filter": "none"
+        }
+      ],
+      "inputBackgrounds": [
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        }
+      ]
+    },
+    {
+      "name": "desktop-dark-search",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "660px",
+          "height": "660px",
+          "zIndex": "-1",
+          "position": "fixed"
+        },
+        {
+          "target": "span.rdc-watermark rdc-window-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "588.969px",
+          "height": "620px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [
+        {
+          "transform": "none",
+          "filter": "none"
+        }
+      ],
+      "inputBackgrounds": [
+        {
+          "opacity": "1",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "name": "desktop-dark-help",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "660px",
+          "height": "660px",
+          "zIndex": "-1",
+          "position": "fixed"
+        },
+        {
+          "target": "span.rdc-watermark rdc-window-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "460px",
+          "height": "460px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [
+        {
+          "transform": "none",
+          "filter": "none"
+        }
+      ],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "desktop-dark-forced-colors",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "none",
+          "width": "660px",
+          "height": "auto",
+          "zIndex": "-1",
+          "position": "fixed"
+        }
+      ],
+      "activeMarks": 0,
+      "domMarks": [],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "desktop-dark-print",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "theme": "dark",
+      "marks": [],
+      "activeMarks": 0,
+      "domMarks": [],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "desktop-dark-javascript",
+      "errors": []
+    },
+    {
+      "name": "phone-light-login",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "theme": "light",
+      "marks": [
+        {
+          "target": "span.rdc-watermark rdc-login-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.052",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "304.438px",
+          "height": "304.438px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 1,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        },
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "phone-light-dashboard",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "theme": "light",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "362px",
+          "height": "362px",
+          "zIndex": "-1",
+          "position": "fixed"
+        }
+      ],
+      "activeMarks": 1,
+      "domMarks": [],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "phone-light-notifications",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "theme": "light",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "362px",
+          "height": "362px",
+          "zIndex": "-1",
+          "position": "fixed"
+        },
+        {
+          "target": "span.rdc-watermark rdc-window-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "170px",
+          "height": "170px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "phone-light-register",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "theme": "light",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "362px",
+          "height": "362px",
+          "zIndex": "-1",
+          "position": "fixed"
+        }
+      ],
+      "activeMarks": 1,
+      "domMarks": [],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "phone-light-detail",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "theme": "light",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "362px",
+          "height": "362px",
+          "zIndex": "-1",
+          "position": "fixed"
+        },
+        {
+          "target": "span.rdc-watermark rdc-window-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "267.844px",
+          "height": "620px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [
+        {
+          "transform": "none",
+          "filter": "none"
+        }
+      ],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "phone-light-form",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "theme": "light",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "362px",
+          "height": "362px",
+          "zIndex": "-1",
+          "position": "fixed"
+        },
+        {
+          "target": "span.rdc-watermark rdc-window-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "267.844px",
+          "height": "620px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [
+        {
+          "transform": "none",
+          "filter": "none"
+        }
+      ],
+      "inputBackgrounds": [
+        {
+          "opacity": "1",
+          "background": "rgb(231, 238, 244)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(231, 238, 244)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(231, 238, 244)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(231, 238, 244)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(231, 238, 244)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(231, 238, 244)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(231, 238, 244)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(231, 238, 244)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(231, 238, 244)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(231, 238, 244)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(229, 236, 242)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(231, 238, 244)"
+        }
+      ]
+    },
+    {
+      "name": "phone-light-search",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "theme": "light",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "362px",
+          "height": "362px",
+          "zIndex": "-1",
+          "position": "fixed"
+        },
+        {
+          "target": "span.rdc-watermark rdc-window-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "267.844px",
+          "height": "620px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [
+        {
+          "transform": "none",
+          "filter": "none"
+        }
+      ],
+      "inputBackgrounds": [
+        {
+          "opacity": "1",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "name": "phone-light-forced-colors",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "theme": "light",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.06",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "none",
+          "width": "362px",
+          "height": "auto",
+          "zIndex": "-1",
+          "position": "fixed"
+        }
+      ],
+      "activeMarks": 0,
+      "domMarks": [],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "phone-light-print",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "theme": "light",
+      "marks": [],
+      "activeMarks": 0,
+      "domMarks": [],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "phone-light-javascript",
+      "errors": []
+    },
+    {
+      "name": "phone-dark-login",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "span.rdc-watermark rdc-login-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.045",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "304.438px",
+          "height": "304.438px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 1,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        },
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "phone-dark-dashboard",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "362px",
+          "height": "362px",
+          "zIndex": "-1",
+          "position": "fixed"
+        }
+      ],
+      "activeMarks": 1,
+      "domMarks": [],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "phone-dark-notifications",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "362px",
+          "height": "362px",
+          "zIndex": "-1",
+          "position": "fixed"
+        },
+        {
+          "target": "span.rdc-watermark rdc-window-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "170px",
+          "height": "170px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "phone-dark-register",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "362px",
+          "height": "362px",
+          "zIndex": "-1",
+          "position": "fixed"
+        }
+      ],
+      "activeMarks": 1,
+      "domMarks": [],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "phone-dark-detail",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "362px",
+          "height": "362px",
+          "zIndex": "-1",
+          "position": "fixed"
+        },
+        {
+          "target": "span.rdc-watermark rdc-window-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "267.844px",
+          "height": "620px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [
+        {
+          "transform": "none",
+          "filter": "none"
+        }
+      ],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "phone-dark-form",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "362px",
+          "height": "362px",
+          "zIndex": "-1",
+          "position": "fixed"
+        },
+        {
+          "target": "span.rdc-watermark rdc-window-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "267.844px",
+          "height": "620px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [
+        {
+          "transform": "none",
+          "filter": "none"
+        }
+      ],
+      "inputBackgrounds": [
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        }
+      ]
+    },
+    {
+      "name": "phone-dark-search",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "362px",
+          "height": "362px",
+          "zIndex": "-1",
+          "position": "fixed"
+        },
+        {
+          "target": "span.rdc-watermark rdc-window-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "267.844px",
+          "height": "620px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [
+        {
+          "transform": "none",
+          "filter": "none"
+        }
+      ],
+      "inputBackgrounds": [
+        {
+          "opacity": "1",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "name": "phone-dark-forced-colors",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "none",
+          "width": "362px",
+          "height": "auto",
+          "zIndex": "-1",
+          "position": "fixed"
+        }
+      ],
+      "activeMarks": 0,
+      "domMarks": [],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "phone-dark-print",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentWidth": 390,
+      "theme": "dark",
+      "marks": [],
+      "activeMarks": 0,
+      "domMarks": [],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "phone-dark-javascript",
+      "errors": []
+    },
+    {
+      "name": "tablet-dark-login",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "documentWidth": 820,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "span.rdc-watermark rdc-login-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.045",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "445.469px",
+          "height": "445.469px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 1,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        },
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "tablet-dark-dashboard",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "documentWidth": 820,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "660px",
+          "height": "660px",
+          "zIndex": "-1",
+          "position": "fixed"
+        }
+      ],
+      "activeMarks": 1,
+      "domMarks": [],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "tablet-dark-notifications",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "documentWidth": 820,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "660px",
+          "height": "660px",
+          "zIndex": "-1",
+          "position": "fixed"
+        },
+        {
+          "target": "span.rdc-watermark rdc-window-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "170px",
+          "height": "170px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "tablet-dark-register",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "documentWidth": 820,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "660px",
+          "height": "660px",
+          "zIndex": "-1",
+          "position": "fixed"
+        }
+      ],
+      "activeMarks": 1,
+      "domMarks": [],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "tablet-dark-detail",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "documentWidth": 820,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "660px",
+          "height": "660px",
+          "zIndex": "-1",
+          "position": "fixed"
+        },
+        {
+          "target": "span.rdc-watermark rdc-window-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "561.625px",
+          "height": "620px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [
+        {
+          "transform": "none",
+          "filter": "none"
+        }
+      ],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "tablet-dark-form",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "documentWidth": 820,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "660px",
+          "height": "660px",
+          "zIndex": "-1",
+          "position": "fixed"
+        },
+        {
+          "target": "span.rdc-watermark rdc-window-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "561.625px",
+          "height": "620px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [
+        {
+          "transform": "none",
+          "filter": "none"
+        }
+      ],
+      "inputBackgrounds": [
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        },
+        {
+          "opacity": "1",
+          "background": "rgb(27, 46, 67)"
+        }
+      ]
+    },
+    {
+      "name": "tablet-dark-search",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "documentWidth": 820,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "\"\"",
+          "width": "660px",
+          "height": "660px",
+          "zIndex": "-1",
+          "position": "fixed"
+        },
+        {
+          "target": "span.rdc-watermark rdc-window-watermark",
+          "kind": "dom",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\")",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "",
+          "width": "561.625px",
+          "height": "620px",
+          "zIndex": "-1",
+          "position": "absolute"
+        }
+      ],
+      "activeMarks": 2,
+      "domMarks": [
+        {
+          "tag": "SPAN",
+          "ariaHidden": "true",
+          "text": "",
+          "pointerEvents": "none",
+          "display": "block"
+        }
+      ],
+      "dialogHosts": [
+        {
+          "transform": "none",
+          "filter": "none"
+        }
+      ],
+      "inputBackgrounds": [
+        {
+          "opacity": "1",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "name": "tablet-dark-forced-colors",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "documentWidth": 820,
+      "theme": "dark",
+      "marks": [
+        {
+          "target": "div.workspace",
+          "kind": "pseudo",
+          "pseudo": "::before",
+          "image": "url(\"http://127.0.0.1:4180/SIGCP/brand/emblem-presidence.jpg\") none",
+          "opacity": "0.05",
+          "display": "block",
+          "visibility": "visible",
+          "pointerEvents": "none",
+          "content": "none",
+          "width": "660px",
+          "height": "auto",
+          "zIndex": "-1",
+          "position": "fixed"
+        }
+      ],
+      "activeMarks": 0,
+      "domMarks": [],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "tablet-dark-print",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "documentWidth": 820,
+      "theme": "dark",
+      "marks": [],
+      "activeMarks": 0,
+      "domMarks": [],
+      "dialogHosts": [],
+      "inputBackgrounds": []
+    },
+    {
+      "name": "tablet-dark-javascript",
+      "errors": []
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/screenshots/v061-login.png",
+      "bytes": 514081,
+      "sha256": "9944672286805f473411dd6f49ac89355b9cd249c2384011da6fc3b3bee6ba1a"
+    },
+    {
+      "path": "docs/screenshots/v061-dashboard.png",
+      "bytes": 487828,
+      "sha256": "dcba46204f5b8d9cc920301bda154e8340c35b1b10c33f3ad742975db52e582b"
+    },
+    {
+      "path": "docs/screenshots/v061-modal-light.png",
+      "bytes": 323681,
+      "sha256": "35100069ea1245e4e8e3dd5ed00488c3c9b32264bfd9ca69e4c62f8bb56ba035"
+    },
+    {
+      "path": "docs/screenshots/v061-modal-dark.png",
+      "bytes": 310998,
+      "sha256": "1a6f485ac8fe8bbcb8499196fc514e599bdee42ed7625e809bb137376d8213f5"
+    },
+    {
+      "path": "docs/screenshots/v061-mobile-register.png",
+      "bytes": 63106,
+      "sha256": "56d1cdc5119162e6d9f04d35db1511a255a6e20b01600b3135ac07a15ca7c621"
+    },
+    {
+      "path": "docs/screenshots/v061-tablet-dark.png",
+      "bytes": 315438,
+      "sha256": "92a6966020b03afe5df2e904eda3c2f0feb8d18e588bd19f98356a2205ae02ee"
+    }
+  ],
+  "failures": [],
+  "result": "passed",
+  "limits": "Visual browser emulation at the recorded viewports; no physical-device certification. Service workers blocked to isolate current visual source; PWA behavior remains covered by the existing suite."
+}

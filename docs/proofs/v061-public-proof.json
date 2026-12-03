@@ -1,0 +1,76 @@
+{
+  "version": "0.6.1",
+  "checkedAtUtc": "2026-12-03T20:50:01.4303793Z",
+  "publicUrl": "https://propheticpowerfulman.github.io/SIGCP/",
+  "sourceHead": "0b5d297e218cf7e69726329a9eaca7a265bd259b",
+  "publishedMergeSha": "1cfb91e6d431aff2139973e0b229d54f420c2851",
+  "publication": {
+    "deployJobId": 144584765958,
+    "buildJobId": 144583775308,
+    "runId": 47198652548,
+    "conclusion": "success"
+  },
+  "ci": {
+    "optionalCaptureSkipped": 1,
+    "nodePassed": 62,
+    "browserPassed": 34
+  },
+  "pwa": {
+    "cacheVersion": "72c09c889333460913b6",
+    "resources": 16
+  },
+  "checks": {
+    "allResponsesEqualLocalDist": true,
+    "allHttp200": true
+  },
+  "http": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "mime": "text/html; charset=utf-8",
+      "bytes": 1594,
+      "sha256": "31b34204d931663b627339cd4397f2b31243293504137ed037a8297022220de7",
+      "equalsLocalDist": true
+    },
+    {
+      "path": "assets/index-yZnQSMAk.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "bytes": 352941,
+      "sha256": "d1a0d3ef243c47ca851737e1bf447e02157e30e21f671583db717e5ca235a199",
+      "equalsLocalDist": true
+    },
+    {
+      "path": "assets/index-DKYOaa-C.css",
+      "status": 200,
+      "mime": "text/css; charset=utf-8",
+      "bytes": 125904,
+      "sha256": "dec1c289a57b0beb886a93c2d2d82bacefd1da46091a10f9f3bb32c8a8e750d4",
+      "equalsLocalDist": true
+    },
+    {
+      "path": "sw.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "bytes": 5058,
+      "sha256": "8729ccad38d3ee9001a6b92eeedd1204cc74ed17bb23a60c09ef26e15b15e4f1",
+      "equalsLocalDist": true
+    },
+    {
+      "path": "manifest.webmanifest",
+      "status": 200,
+      "mime": "application/manifest+json; charset=utf-8",
+      "bytes": 914,
+      "sha256": "a0fe173f70a79056afe2a386c26c04de678fb580be96ca0688bb6f7ddaaf279e",
+      "equalsLocalDist": true
+    },
+    {
+      "path": "brand/emblem-presidence.jpg",
+      "status": 200,
+      "mime": "image/jpeg",
+      "bytes": 61844,
+      "sha256": "1d40d86235ff4169450c1beb9fd47ca4fec485f3f26fb580a1b874db6aec3261",
+      "equalsLocalDist": true
+    }
+  ]
+}

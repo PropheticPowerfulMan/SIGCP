@@ -1,6 +1,6 @@
 # IMPERIUM RDC · SIGCP
 
-**Système Intégré de Gestion des Courriers Présidentiels — démonstration 0.6.0**
+**Système Intégré de Gestion des Courriers Présidentiels — démonstration 0.6.1 publiée**
 
 Une information maîtrisée. Une action mieux coordonnée.
 
@@ -10,11 +10,25 @@ Proposition technique non homologuée. Institutions, services, agents, référen
 
 ## Accéder à la démonstration
 
-[Ouvrir IMPERIUM RDC](https://propheticpowerfulman.github.io/SIGCP/). La 0.6.0 est publiée et ses ressources exactes sont vérifiées. [Télécharger le dossier illustré de 35 pages](https://propheticpowerfulman.github.io/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf).
+[Ouvrir IMPERIUM RDC](https://propheticpowerfulman.github.io/SIGCP/). Au 3 décembre 2026, la mise à jour 0.6.1 est publiée et vérifiée : 47 états visuels, 62 tests Node et 34 parcours Chromium réussis dans la CI principale, puis contrôle des filigranes sur le site public et hors connexion. Les preuves de publication 0.6.0 ci-dessous conservent leur attribution historique. [Télécharger le dossier illustré de 35 pages](https://propheticpowerfulman.github.io/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf).
 
 L’entrée propose **Agent pilote**, **Responsable du courrier** et **Autorité de validation**. Choisir un profil puis « Ouvrir la démonstration ». Aucun mot de passe réel n’est demandé. Ces profils illustrent des usages et n’attribuent aucun droit de sécurité. La session de présentation résiste au rechargement et se ferme depuis le profil.
 
-## Évolutions de la 0.6.0
+## Évolution 0.6.1 · filigranes RDC
+
+Le traitement de l'emblème reprend l'approche de SIGA, adaptée aux surfaces bleu nuit et perle du pilote. Le JPG original demeure intact ; aucun nouvel emblème n'est dessiné.
+
+- Sceau centré derrière l'espace de travail, avec un positionnement tenant compte du menu déployé, du rail réduit et du tiroir mobile.
+- Sceau propre à chaque fenêtre native, aux notifications, au formulaire de connexion et à son panneau de présentation ; le contenu et les champs restent au premier plan.
+- En clair : opacité de 6 %, gris partiel et mélange `multiply`. En sombre : 5 %, inversion en gris et mélange `screen`. La connexion emploie un traitement plus léger à 5,2 % / 4,5 %.
+- Grandes surfaces légèrement translucides, tout en conservant l'opacité des champs, en-têtes et états colorés. Les couches décoratives sont ignorées par les technologies d'assistance et ne capturent ni clic ni sélection.
+- Filigranes masqués en impression et en couleurs forcées. Les effets et coordonnées des boutons conservent leur propre espace : aucun filtre ou transformation n'est ajouté à l'hôte du dialogue.
+
+La version 0.6.1 est validée et publiée par le [run 47198652548](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47198652548). Les [preuves visuelles](docs/proofs/v061-visual-proof.json), la [vérification des fichiers publics](docs/proofs/v061-public-proof.json) et le [contrôle navigateur hors connexion](docs/proofs/v061-public-watermark-proof.json) sont archivés. Les détails de ce traitement sont documentés dans [les éléments graphiques](docs/BRAND_ASSETS.md).
+
+Le **dossier PDF 0.6.0 de 35 pages est conservé sans modification** comme référence fonctionnelle du 30 novembre 2026. Ses 29 captures ne présentent pas les filigranes ajoutés en 0.6.1 ; il ne constitue donc pas une preuve visuelle de cette mise à jour.
+
+## Historique vérifié · évolutions de la 0.6.0
 
 - Dossier public illustré accessible depuis la connexion, le menu, la barre supérieure et l’aide. Le téléchargement affiche son véritable état de préparation, permet de réessayer après une erreur et offre un lien de consultation. Une requête déjà en cours ne se répète pas au double clic.
 - Contrôle de la réponse HTTP, de la signature `%PDF-` et de la limite de **25 Mio** avant téléchargement. Le PDF final vérifié comporte 35 pages, 29 captures réelles et 35 signets, pour 4 420 731 octets ; sa copie publique est vérifiée en HTTP 200, application/pdf et empreinte identique.
@@ -24,7 +38,7 @@ L’entrée propose **Agent pilote**, **Responsable du courrier** et **Autorité
 
 IBM Plex Sans locale, thèmes perle bleutée/sombre, emblème et ligne tricolore, menu rétractable, cartes tactiles, scrollbars sur deux axes, recherche Ctrl K et réponses liées sont conservés. Les anciens dossiers du navigateur ne sont pas réaffectés.
 
-La CI a réussi : **62 tests Node, 34 parcours Chromium, audit npm sans vulnérabilité et build TypeScript strict** ; un test de captures conditionnel est ignoré. Sept nouveaux parcours locaux ont également réussi sans reprise (quatre effets, trois PDF), sans addition aux suites CI.
+Preuves historiques du 30 novembre 2026 : la CI 0.6.0 a réussi avec **62 tests Node, 34 parcours Chromium, audit npm sans vulnérabilité et build TypeScript strict** ; un test de captures conditionnel est ignoré. Sept nouveaux parcours locaux avaient également réussi sans reprise (quatre effets, trois PDF), sans addition aux suites CI.
 
 Le [run main 46394172025](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46394172025) a publié le commit `b52bcd0cc80b1179a928b0a1343aee896e33c0a6`. Les 19 URL contrôlées répondent en HTTP 200, avec types MIME et SHA-256 conformes au build. Cache `7678f4b3332f647e3da6`, 16 ressources ; PDF public identique aux copies de revue et de construction.
 

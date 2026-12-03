@@ -1,0 +1,35 @@
+{
+  "version": "0.6.1",
+  "url": "https://propheticpowerfulman.github.io/SIGCP/",
+  "checkedAtUtc": "2026-12-03T20:48:53.233Z",
+  "checks": {
+    "loginDecoration": true,
+    "lightAndDark": true,
+    "mobileNoOverflow": true,
+    "serviceWorkerControlsReload": true,
+    "httpCacheDisabled": true,
+    "offlineReload": true,
+    "offlineOriginalEmblem": true,
+    "offlineDialogAndClose": true
+  },
+  "errors": [],
+  "light": {
+    "opacity": "0.06",
+    "image": "url(\"https://propheticpowerfulman.github.io/SIGCP/brand/emblem-presidence.jpg\")",
+    "pointerEvents": "none"
+  },
+  "dark": {
+    "opacity": "0.05",
+    "image": "url(\"https://propheticpowerfulman.github.io/SIGCP/brand/emblem-presidence.jpg\")",
+    "pointerEvents": "none"
+  },
+  "emblem": {
+    "status": 200,
+    "bytes": 61844,
+    "sha256": "1d40d86235ff4169450c1beb9fd47ca4fec485f3f26fb580a1b874db6aec3261",
+    "caches": [
+      "imperium-sigcp-shell-72c09c889333460913b6"
+    ]
+  },
+  "result": "passed"
+}

@@ -1,4 +1,29 @@
-# Identité visuelle du pilote 0.6.0 — publiée
+# Identité visuelle du pilote 0.6.1
+
+État au 3 décembre 2026 : le traitement des filigranes est publié et vérifié. La recette visuelle couvre 47 états ; la CI principale réussit 62 tests Node et 34 parcours Chromium. Les fichiers publics et le fonctionnement mobile hors connexion sont vérifiés. Les preuves 0.6.0 et antérieures ci-dessous sont historiques.
+
+## Filigranes RDC · évolution 0.6.1
+
+Le traitement reprend l'approche de SIGA pour les surfaces d'écran et l'adapte à la charte bleu nuit, or et perle d'IMPERIUM RDC. Le fichier de référence est le même JPG fourni, dont l'empreinte est indiquée plus bas ; aucune copie graphique redessinée n'est créée.
+
+La mise en œuvre est regroupée dans [watermarks.css](../src/watermarks.css). L'espace de travail possède un sceau fixe, centré dans la zone utile après prise en compte du menu et limité par la largeur et la hauteur disponibles. Le centrage suit le rail réduit ; sur téléphone, la largeur du tiroir n'entre pas dans le calcul de la zone de travail.
+
+Chaque fenêtre native et le panneau de notifications disposent d'un sceau dédié sous leur contenu, car les dialogues sont présentés dans une couche native distincte de celle de la page. Le formulaire de connexion et son panneau de présentation reçoivent également leur propre décoration. Les fenêtres larges utilisent une limite de 620 px, les autres une limite de 460 px et les notifications une limite de 170 px, réduites selon leur espace disponible.
+
+| Surface ou mode | Opacité | Traitement de la décoration |
+| --- | --- | --- |
+| Espace de travail et fenêtres, clair | 6 % | `grayscale(.65)`, mélange `multiply` |
+| Espace de travail et fenêtres, sombre | 5 % | `invert(1) grayscale(1)`, mélange `screen` |
+| Formulaire de connexion, clair / sombre | 5,2 % / 4,5 % | Traitement du thème concerné |
+| Panneau de présentation sur fond bleu nuit | 4,5 % | Gris inversé, mélange `screen` |
+
+Les grandes surfaces laissent légèrement apparaître le sceau : 82 % de la couleur du panneau en clair, 88 % en sombre. Les champs, en-têtes et états colorés conservent leur opacité. Les filigranes restent statiques ; leurs filtres et mélanges ne s'appliquent jamais au texte.
+
+Le positionnement repose sur des contextes isolés et une couche `z-index: -1` sous le contenu. Les éléments décoratifs explicites portent `aria-hidden` ; tous refusent les événements de pointeur et la sélection. Aucun filtre ni transformation n'est ajouté à l'hôte du dialogue, afin de conserver les coordonnées des retours au clic des boutons. Les filigranes sont masqués en impression et en couleurs forcées ; les surfaces retrouvent alors un fond opaque.
+
+La [recette visuelle](proofs/v061-visual-proof.json) confirme les formats 1440 et 390 px en clair/sombre ainsi que 820 px en sombre, les fenêtres, notifications, champs opaques et commandes accessibles, sans débordement. Les filigranes sont correctement masqués à l'impression et en couleurs forcées. Les [fichiers publics](proofs/v061-public-proof.json) correspondent au build et le [contrôle navigateur public](proofs/v061-public-watermark-proof.json) vérifie le sceau dans la PWA hors connexion, cache HTTP désactivé. Ces vérifications sont des émulations de navigateur, sans certification d'appareil physique ni nouvelle mesure WCAG chiffrée.
+
+Le **dossier PDF 0.6.0 de 35 pages reste inchangé** : ses 29 captures sont une référence fonctionnelle du 30 novembre 2026, sans les filigranes 0.6.1. Cette évolution concerne les surfaces d'écran ; elle n'ajoute aucun sceau aux PDF, aux documents métier ni aux impressions.
 
 ## Emblème et icônes
 
@@ -22,7 +47,7 @@ L’icône `maskable` possède un fond bleu nuit entièrement opaque et un sceau
 | `apple-touch-icon-180.png` | 180 × 180, 50 066 octets | Fond opaque et sceau circulaire |
 | `favicon-64.png` | 64 × 64, 7 874 octets | Coins alpha 0 et centre alpha 255 |
 
-Les PNG ont été relus visuellement. Un test Node indépendant décompresse les pixels des fichiers exportés et vérifie la transparence hors du cercle, l’opacité du médaillon et l’empreinte de l’emblème source. Les fichiers PNG restent versionnés ; leur génération n’est pas nécessaire au déploiement courant. La CI complète, la publication et les trois contrôles navigateur de l’URL publique ont réussi.
+Les PNG ont été relus visuellement pour la 0.6.0. Un test Node indépendant décompresse les pixels des fichiers exportés et vérifie la transparence hors du cercle, l’opacité du médaillon et l’empreinte de l’emblème source. Les fichiers PNG restent versionnés ; leur génération n’est pas nécessaire au déploiement courant. La CI complète, la publication et les trois contrôles navigateur publics de la 0.6.0 ont réussi ; ces preuves restent attribuées à cette édition.
 
 Les dimensions, les empreintes et les contrôles de transparence sont conservés dans [la preuve des icônes 0.6](proofs/v06-icons-proof.json).
 
