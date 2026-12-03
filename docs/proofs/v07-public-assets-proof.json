@@ -1,0 +1,191 @@
+{
+  "version": "0.7.0",
+  "checkedAtUtc": "2026-12-03T23:08:17.349Z",
+  "base": "https://propheticpowerfulman.github.io/SIGCP/",
+  "cache": "48a969d4c99820384c5e",
+  "files": [
+    {
+      "path": "/",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "bytes": 1594,
+      "sha256": "c46ac83223e563fa765385a9d07a15e998827ef9aa4ee9e246191ab7adbfde98",
+      "expectedSha256": "c46ac83223e563fa765385a9d07a15e998827ef9aa4ee9e246191ab7adbfde98",
+      "matches": true
+    },
+    {
+      "path": "favicon.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": 239,
+      "sha256": "89be0f5c4acfc5a2175fab319937f844767786994b357589ba7aa56c35b8db11",
+      "expectedSha256": "89be0f5c4acfc5a2175fab319937f844767786994b357589ba7aa56c35b8db11",
+      "matches": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "bytes": 1594,
+      "sha256": "c46ac83223e563fa765385a9d07a15e998827ef9aa4ee9e246191ab7adbfde98",
+      "expectedSha256": "c46ac83223e563fa765385a9d07a15e998827ef9aa4ee9e246191ab7adbfde98",
+      "matches": true
+    },
+    {
+      "path": "manifest.webmanifest",
+      "status": 200,
+      "type": "application/manifest+json; charset=utf-8",
+      "bytes": 914,
+      "sha256": "ce40650ef78bc550198ca943ba13541d45fa32994966d59588408376909c83df",
+      "expectedSha256": "ce40650ef78bc550198ca943ba13541d45fa32994966d59588408376909c83df",
+      "matches": true
+    },
+    {
+      "path": "sw.js",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8",
+      "bytes": 5058,
+      "sha256": "1bb5448f13872bacd88f1ece97a931dc5dc9763001b5797328e4445749fbfebe",
+      "expectedSha256": "1bb5448f13872bacd88f1ece97a931dc5dc9763001b5797328e4445749fbfebe",
+      "matches": true
+    },
+    {
+      "path": "licenses/IBM-Plex-Sans-OFL.txt",
+      "status": 200,
+      "type": "text/plain; charset=utf-8",
+      "bytes": 4429,
+      "sha256": "d0283623ef57e722fd0eb688a8041589670c608ab780cd3612d06ba6f153d3fd",
+      "expectedSha256": "d0283623ef57e722fd0eb688a8041589670c608ab780cd3612d06ba6f153d3fd",
+      "matches": true
+    },
+    {
+      "path": "documents/IMPERIUM_RDC_Presentation.pdf",
+      "status": 200,
+      "type": "application/pdf",
+      "bytes": 4420731,
+      "sha256": "a2dc0448b6d2d13a7df712210343aa53a7987b2d126fa64f5845a35eab5b0a69",
+      "expectedSha256": "a2dc0448b6d2d13a7df712210343aa53a7987b2d126fa64f5845a35eab5b0a69",
+      "matches": true
+    },
+    {
+      "path": "brand/apple-touch-icon-180.png",
+      "status": 200,
+      "type": "image/png",
+      "bytes": 50066,
+      "sha256": "e72d0db78ca8916e6d636281a0243140a7896295dea35ffc0b4214caaf7588cf",
+      "expectedSha256": "e72d0db78ca8916e6d636281a0243140a7896295dea35ffc0b4214caaf7588cf",
+      "matches": true
+    },
+    {
+      "path": "brand/emblem-presidence.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 61844,
+      "sha256": "1d40d86235ff4169450c1beb9fd47ca4fec485f3f26fb580a1b874db6aec3261",
+      "expectedSha256": "1d40d86235ff4169450c1beb9fd47ca4fec485f3f26fb580a1b874db6aec3261",
+      "matches": true
+    },
+    {
+      "path": "brand/favicon-64.png",
+      "status": 200,
+      "type": "image/png",
+      "bytes": 7874,
+      "sha256": "170e835ef6d3dfdaf6a56a656b4dcd6d1a1f1b985cc6ecc403d48ca13f9749fe",
+      "expectedSha256": "170e835ef6d3dfdaf6a56a656b4dcd6d1a1f1b985cc6ecc403d48ca13f9749fe",
+      "matches": true
+    },
+    {
+      "path": "brand/icon-192.png",
+      "status": 200,
+      "type": "image/png",
+      "bytes": 45483,
+      "sha256": "f0c77dc2b83d283e1e9e0f2c47f1e8a47acfbcda5c6a3ce8d73f1c518e761235",
+      "expectedSha256": "f0c77dc2b83d283e1e9e0f2c47f1e8a47acfbcda5c6a3ce8d73f1c518e761235",
+      "matches": true
+    },
+    {
+      "path": "brand/icon-512.png",
+      "status": 200,
+      "type": "image/png",
+      "bytes": 236667,
+      "sha256": "dcc3c7414f6f40a58f7803c8a1b61ec1aa724e5899fde07d3b70c73ab8888cf7",
+      "expectedSha256": "dcc3c7414f6f40a58f7803c8a1b61ec1aa724e5899fde07d3b70c73ab8888cf7",
+      "matches": true
+    },
+    {
+      "path": "brand/icon-maskable-512.png",
+      "status": 200,
+      "type": "image/png",
+      "bytes": 309738,
+      "sha256": "c5211504d8eeabece645ee98372213f5da1eeb63e4fca566c24cd81edf133929",
+      "expectedSha256": "c5211504d8eeabece645ee98372213f5da1eeb63e4fca566c24cd81edf133929",
+      "matches": true
+    },
+    {
+      "path": "brand/icon-round-192.png",
+      "status": 200,
+      "type": "image/png",
+      "bytes": 45142,
+      "sha256": "c872619ab4f0589ec80d879693af5faf6ca9ec96a64d45dad0244a3ae3a45d36",
+      "expectedSha256": "c872619ab4f0589ec80d879693af5faf6ca9ec96a64d45dad0244a3ae3a45d36",
+      "matches": true
+    },
+    {
+      "path": "brand/icon-round-512.png",
+      "status": 200,
+      "type": "image/png",
+      "bytes": 236667,
+      "sha256": "dcc3c7414f6f40a58f7803c8a1b61ec1aa724e5899fde07d3b70c73ab8888cf7",
+      "expectedSha256": "dcc3c7414f6f40a58f7803c8a1b61ec1aa724e5899fde07d3b70c73ab8888cf7",
+      "matches": true
+    },
+    {
+      "path": "assets/ibm-plex-sans-latin-ext-wght-normal-CIII54If.woff2",
+      "status": 200,
+      "type": "font/woff2",
+      "bytes": 30964,
+      "sha256": "d160e20920ae4d6556518d352d3af27a74e9b0de3d8fe17b1c1044fc75aa2f81",
+      "expectedSha256": "d160e20920ae4d6556518d352d3af27a74e9b0de3d8fe17b1c1044fc75aa2f81",
+      "matches": true
+    },
+    {
+      "path": "assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2",
+      "status": 200,
+      "type": "font/woff2",
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
+      "expectedSha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
+      "matches": true
+    },
+    {
+      "path": "assets/index-CUUsjZVW.css",
+      "status": 200,
+      "type": "text/css; charset=utf-8",
+      "bytes": 132607,
+      "sha256": "db91d58dbcdfac935418add15f105376da95560d389bb8c223083655773c73a7",
+      "expectedSha256": "db91d58dbcdfac935418add15f105376da95560d389bb8c223083655773c73a7",
+      "matches": true
+    },
+    {
+      "path": "assets/index-D513YeMT.js",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8",
+      "bytes": 353537,
+      "sha256": "28b3a3dda03e093b022b64e56192ff4b4b3697f58fff6d0ed83858ebd3b3be5f",
+      "expectedSha256": "28b3a3dda03e093b022b64e56192ff4b4b3697f58fff6d0ed83858ebd3b3be5f",
+      "matches": true
+    }
+  ],
+  "sourceCommit": "e74c5c223b8e838f742571114c73967e9c3417ff",
+  "mergeCommit": "87776c96fca1cb80309f8a403caa88b322fc16fd",
+  "prHead": "9ac334f61d5f65ae79b32be0410364cc40338fe4",
+  "prRunId": 47222079193,
+  "runId": 47223912772,
+  "buildJobId": 144673044973,
+  "deployJobId": 144674141881,
+  "bundle": {
+    "js": "index-D513YeMT.js",
+    "css": "index-CUUsjZVW.css"
+  },
+  "result": "passed"
+}

@@ -1,0 +1,1636 @@
+{
+  "schemaVersion": 1,
+  "release": "0.7",
+  "generatedAtUtc": "2026-12-03T22:31:00.567Z",
+  "kind": "Calculated contrast envelope; not a pixel or runtime browser audit",
+  "sourceFiles": [
+    {
+      "path": "src/theme.css",
+      "bytes": 16358,
+      "sha256": "3d158713b813b6f17754d9d675c2414b530f9596fc4158aab009c698c6055bd1"
+    },
+    {
+      "path": "src/interactions.css",
+      "bytes": 7749,
+      "sha256": "50e188559fda75991842a977fc478eefdca52de647b6b81e4ac3505b33a8e149"
+    },
+    {
+      "path": "src/watermarks.css",
+      "bytes": 3600,
+      "sha256": "88b609486a7295ad3951b397446a9161bb87d40fed3fff6e257033d5487b934b"
+    },
+    {
+      "path": "src/style.css",
+      "bytes": 49282,
+      "sha256": "bc971afa2ac752fc517a487ad300f43e40d4a999f57aad77dfacc2ecc2365509"
+    },
+    {
+      "path": "src/correspondence.css",
+      "bytes": 1515,
+      "sha256": "bea9a0886ab18aee95c4a9fb04054adb9256e77b6243611480050c60233c4a12"
+    },
+    {
+      "path": "src/main.tsx",
+      "bytes": 29150,
+      "sha256": "33145217ba73b01ad52e8f8fedc068f9c2876167057eeef7bc9d6128342da0ad"
+    },
+    {
+      "path": "src/CreateForm.tsx",
+      "bytes": 17931,
+      "sha256": "0a3e103510672ed745a9a790ea3ff2744e3d4751924531ae672bb35e731e0088"
+    },
+    {
+      "path": "src/ButtonEffects.tsx",
+      "bytes": 6707,
+      "sha256": "adbd7d5ffc88288c271ce309a4a7c56624476846d64f734d1b926aedf5211f56"
+    }
+  ],
+  "method": {
+    "foreground": "Opaque foreground token, unchanged by the watermark",
+    "backgroundEnvelope": "For every declared background B, test B, 0.965*B + 0.035*[0,0,0], and 0.965*B + 0.035*[1,1,1], channelwise in encoded sRGB.",
+    "relativeLuminance": "Normalize RGB to [0,1]; linearize channel c using c/12.92 when c<=0.04045, otherwise ((c+0.055)/1.055)^2.4. Y=0.2126R+0.7152G+0.0722B.",
+    "ratio": "(max(Yforeground,Ybackground)+0.05)/(min(Yforeground,Ybackground)+0.05)",
+    "textThreshold": 4.5,
+    "informativeGraphicsAndFocusThreshold": 3,
+    "normalTextBackgroundTokens": [
+      "bg",
+      "panel",
+      "soft",
+      "input",
+      "header"
+    ],
+    "focusBackgroundTokens": [
+      "bg",
+      "panel",
+      "soft",
+      "input",
+      "header",
+      "selected-bg"
+    ],
+    "gradientMethod": "Check declared stops and conservative componentwise min/max endpoint bounds; additionally sample 1001 encoded-sRGB positions per consecutive stop pair, including the same black/white envelope. Foregrounds are lighter than the dark gradient bounds, so the maximum-channel bound gives the lowest ratio.",
+    "transientEffects": "Independent peak alpha bounds in encoded sRGB: gloss is composited on background only, then the bright portal wave and inset are composited over BOTH the text and its background. Ratios use the resulting painted foreground and background."
+  },
+  "tokens": {
+    "light": {
+      "bg": "#e7e9eb",
+      "panel": "#f1f3f4",
+      "soft": "#e8ecef",
+      "input": "#f0f2f3",
+      "header": "#eef1f2",
+      "ink": "#293742",
+      "muted": "#52606c",
+      "line": "#c7ced3",
+      "control-border": "#7a8792",
+      "navy": "#233442",
+      "gold": "#7c6234",
+      "gold-ink": "#735a30",
+      "primary": "#304b5e",
+      "primary-hover": "#3b586c",
+      "primary-active": "#263e50",
+      "primary-border": "#304b5e",
+      "on-primary": "#f5f7f9",
+      "on-dark": "#edf1f4",
+      "on-dark-muted": "#c2cdd5",
+      "on-dark-gold": "#ddc89e",
+      "danger-bg": "#efe3e4",
+      "danger-ink": "#85464c",
+      "danger-border": "#986268",
+      "warning-bg": "#ede7da",
+      "warning-ink": "#735b2f",
+      "warning-border": "#967e50",
+      "info-bg": "#e2eaf0",
+      "info-ink": "#365b73",
+      "success-bg": "#e0ebe5",
+      "success-ink": "#36624e",
+      "neutral-bg": "#e5eaed",
+      "neutral-ink": "#536270",
+      "selected-bg": "#dfe8ee",
+      "selected-border": "#4f7188",
+      "selected-ink": "#304f65",
+      "chart-one": "#4e7188",
+      "chart-two": "#8b713e",
+      "chart-three": "#587e6d",
+      "chart-four": "#716887",
+      "chart-track": "#dce2e6",
+      "action-focus": "#376d94",
+      "scroll-track": "#dce2e6",
+      "scroll-thumb": "#657989",
+      "scroll-thumb-hover": "#4d6476"
+    },
+    "dark": {
+      "bg": "#1b232b",
+      "panel": "#222d36",
+      "soft": "#293640",
+      "input": "#26333d",
+      "header": "#25323d",
+      "ink": "#dce3e8",
+      "muted": "#abb9c5",
+      "line": "#42505c",
+      "control-border": "#748593",
+      "navy": "#202f3b",
+      "gold": "#cbb58b",
+      "gold-ink": "#ddc9a1",
+      "primary": "#3b596c",
+      "primary-hover": "#3f5d71",
+      "primary-active": "#334d60",
+      "primary-border": "#8fa4b3",
+      "on-primary": "#f5f7f9",
+      "on-dark": "#edf1f4",
+      "on-dark-muted": "#c2cdd5",
+      "on-dark-gold": "#ddc89e",
+      "danger-bg": "#453238",
+      "danger-ink": "#e7bbc0",
+      "danger-border": "#ad8188",
+      "warning-bg": "#423b2d",
+      "warning-ink": "#dcc69e",
+      "warning-border": "#a9946e",
+      "info-bg": "#293d4b",
+      "info-ink": "#bfd3df",
+      "success-bg": "#293e35",
+      "success-ink": "#b7d1c2",
+      "neutral-bg": "#33414c",
+      "neutral-ink": "#c1cdd6",
+      "selected-bg": "#344c5e",
+      "selected-border": "#a3b5c3",
+      "selected-ink": "#e0e9ee",
+      "chart-one": "#9ab8cc",
+      "chart-two": "#d0b780",
+      "chart-three": "#a3c3b2",
+      "chart-four": "#beb0d0",
+      "chart-track": "#405261",
+      "action-focus": "#a9c9e0",
+      "scroll-track": "#26333e",
+      "scroll-thumb": "#8ba0b0",
+      "scroll-thumb-hover": "#afbfcb"
+    }
+  },
+  "usageConstraints": {
+    "mutedOnSelectedBackground": {
+      "includedInNormalText": false,
+      "reason": "Current selected kind buttons contain only span labels using selected-ink. Reply-link reference hover explicitly replaces muted with selected-ink. Normal muted calculations apply to bg/panel/soft/input/header only.",
+      "evidence": {
+        "kindLabelsContainNoSmall": true,
+        "replyHover": [
+          ".reply-link-button:enabled:hover strong{color:var(--selected-ink)}"
+        ]
+      },
+      "historicalUnsafeCombination": {
+        "light": {
+          "foreground": "#52606c",
+          "background": "#dfe8ee",
+          "nominalRatio": 5.20704,
+          "conservativeRatio": 4.828019,
+          "worstBackground": "black-3.5pct",
+          "threshold": 4.5,
+          "passes": true
+        },
+        "dark": {
+          "foreground": "#abb9c5",
+          "background": "#344c5e",
+          "nominalRatio": 4.474812,
+          "conservativeRatio": 4.054507,
+          "worstBackground": "white-3.5pct",
+          "threshold": 4.5,
+          "passes": false
+        }
+      },
+      "futureCondition": "If muted text is added to selected-bg, this exclusion must be removed and the new context must be recalculated."
+    },
+    "correctedHoverSourceEvidence": {
+      "textButton": [
+        "  .text-button:enabled:not([aria-busy=true]):not([aria-disabled=true]):hover{color:var(--gold-ink)}"
+      ],
+      "sidebarGuide": [
+        "  .guide-link:enabled:not([aria-busy=true]):not([aria-disabled=true]):hover{color:var(--on-dark-gold)}"
+      ],
+      "replyReference": [
+        ".reply-link-button:enabled:hover strong{color:var(--selected-ink)}"
+      ]
+    }
+  },
+  "normalText": {
+    "light": {
+      "ink": {
+        "minimum": {
+          "foreground": "#293742",
+          "background": "#e7e9eb",
+          "nominalRatio": 10.034139,
+          "conservativeRatio": 9.302484,
+          "worstBackground": "black-3.5pct",
+          "threshold": 4.5,
+          "passes": true,
+          "backgroundToken": "bg"
+        },
+        "backgrounds": [
+          {
+            "foreground": "#293742",
+            "background": "#e7e9eb",
+            "nominalRatio": 10.034139,
+            "conservativeRatio": 9.302484,
+            "worstBackground": "black-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "bg"
+          },
+          {
+            "foreground": "#293742",
+            "background": "#f1f3f4",
+            "nominalRatio": 10.972672,
+            "conservativeRatio": 10.166541,
+            "worstBackground": "black-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "panel"
+          },
+          {
+            "foreground": "#293742",
+            "background": "#e8ecef",
+            "nominalRatio": 10.280011,
+            "conservativeRatio": 9.528853,
+            "worstBackground": "black-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "soft"
+          },
+          {
+            "foreground": "#293742",
+            "background": "#f0f2f3",
+            "nominalRatio": 10.875777,
+            "conservativeRatio": 10.07734,
+            "worstBackground": "black-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "input"
+          },
+          {
+            "foreground": "#293742",
+            "background": "#eef1f2",
+            "nominalRatio": 10.759221,
+            "conservativeRatio": 9.970036,
+            "worstBackground": "black-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "header"
+          }
+        ]
+      },
+      "muted": {
+        "minimum": {
+          "foreground": "#52606c",
+          "background": "#e7e9eb",
+          "nominalRatio": 5.31113,
+          "conservativeRatio": 4.92386,
+          "worstBackground": "black-3.5pct",
+          "threshold": 4.5,
+          "passes": true,
+          "backgroundToken": "bg"
+        },
+        "backgrounds": [
+          {
+            "foreground": "#52606c",
+            "background": "#e7e9eb",
+            "nominalRatio": 5.31113,
+            "conservativeRatio": 4.92386,
+            "worstBackground": "black-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "bg"
+          },
+          {
+            "foreground": "#52606c",
+            "background": "#f1f3f4",
+            "nominalRatio": 5.807901,
+            "conservativeRatio": 5.381211,
+            "worstBackground": "black-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "panel"
+          },
+          {
+            "foreground": "#52606c",
+            "background": "#e8ecef",
+            "nominalRatio": 5.441271,
+            "conservativeRatio": 5.043679,
+            "worstBackground": "black-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "soft"
+          },
+          {
+            "foreground": "#52606c",
+            "background": "#f0f2f3",
+            "nominalRatio": 5.756614,
+            "conservativeRatio": 5.333996,
+            "worstBackground": "black-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "input"
+          },
+          {
+            "foreground": "#52606c",
+            "background": "#eef1f2",
+            "nominalRatio": 5.69492,
+            "conservativeRatio": 5.2772,
+            "worstBackground": "black-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "header"
+          }
+        ]
+      },
+      "gold-ink": {
+        "minimum": {
+          "foreground": "#735a30",
+          "background": "#e7e9eb",
+          "nominalRatio": 5.334687,
+          "conservativeRatio": 4.9457,
+          "worstBackground": "black-3.5pct",
+          "threshold": 4.5,
+          "passes": true,
+          "backgroundToken": "bg"
+        },
+        "backgrounds": [
+          {
+            "foreground": "#735a30",
+            "background": "#e7e9eb",
+            "nominalRatio": 5.334687,
+            "conservativeRatio": 4.9457,
+            "worstBackground": "black-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "bg"
+          },
+          {
+            "foreground": "#735a30",
+            "background": "#f1f3f4",
+            "nominalRatio": 5.833661,
+            "conservativeRatio": 5.405079,
+            "worstBackground": "black-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "panel"
+          },
+          {
+            "foreground": "#735a30",
+            "background": "#e8ecef",
+            "nominalRatio": 5.465406,
+            "conservativeRatio": 5.06605,
+            "worstBackground": "black-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "soft"
+          },
+          {
+            "foreground": "#735a30",
+            "background": "#f0f2f3",
+            "nominalRatio": 5.782147,
+            "conservativeRatio": 5.357655,
+            "worstBackground": "black-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "input"
+          },
+          {
+            "foreground": "#735a30",
+            "background": "#eef1f2",
+            "nominalRatio": 5.720179,
+            "conservativeRatio": 5.300606,
+            "worstBackground": "black-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "header"
+          }
+        ]
+      },
+      "focus": {
+        "minimum": {
+          "foreground": "#376d94",
+          "background": "#dfe8ee",
+          "nominalRatio": 4.477761,
+          "conservativeRatio": 4.151824,
+          "worstBackground": "black-3.5pct",
+          "threshold": 3,
+          "passes": true,
+          "backgroundToken": "selected-bg"
+        },
+        "backgrounds": [
+          {
+            "foreground": "#376d94",
+            "background": "#e7e9eb",
+            "nominalRatio": 4.567272,
+            "conservativeRatio": 4.234242,
+            "worstBackground": "black-3.5pct",
+            "threshold": 3,
+            "passes": true,
+            "backgroundToken": "bg"
+          },
+          {
+            "foreground": "#376d94",
+            "background": "#f1f3f4",
+            "nominalRatio": 4.994467,
+            "conservativeRatio": 4.627538,
+            "worstBackground": "black-3.5pct",
+            "threshold": 3,
+            "passes": true,
+            "backgroundToken": "panel"
+          },
+          {
+            "foreground": "#376d94",
+            "background": "#e8ecef",
+            "nominalRatio": 4.679187,
+            "conservativeRatio": 4.33728,
+            "worstBackground": "black-3.5pct",
+            "threshold": 3,
+            "passes": true,
+            "backgroundToken": "soft"
+          },
+          {
+            "foreground": "#376d94",
+            "background": "#f0f2f3",
+            "nominalRatio": 4.950363,
+            "conservativeRatio": 4.586936,
+            "worstBackground": "black-3.5pct",
+            "threshold": 3,
+            "passes": true,
+            "backgroundToken": "input"
+          },
+          {
+            "foreground": "#376d94",
+            "background": "#eef1f2",
+            "nominalRatio": 4.89731,
+            "conservativeRatio": 4.538094,
+            "worstBackground": "black-3.5pct",
+            "threshold": 3,
+            "passes": true,
+            "backgroundToken": "header"
+          },
+          {
+            "foreground": "#376d94",
+            "background": "#dfe8ee",
+            "nominalRatio": 4.477761,
+            "conservativeRatio": 4.151824,
+            "worstBackground": "black-3.5pct",
+            "threshold": 3,
+            "passes": true,
+            "backgroundToken": "selected-bg"
+          }
+        ]
+      }
+    },
+    "dark": {
+      "ink": {
+        "minimum": {
+          "foreground": "#dce3e8",
+          "background": "#293640",
+          "nominalRatio": 9.549624,
+          "conservativeRatio": 8.585229,
+          "worstBackground": "white-3.5pct",
+          "threshold": 4.5,
+          "passes": true,
+          "backgroundToken": "soft"
+        },
+        "backgrounds": [
+          {
+            "foreground": "#dce3e8",
+            "background": "#1b232b",
+            "nominalRatio": 12.252075,
+            "conservativeRatio": 11.097825,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "bg"
+          },
+          {
+            "foreground": "#dce3e8",
+            "background": "#222d36",
+            "nominalRatio": 10.821582,
+            "conservativeRatio": 9.743344,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "panel"
+          },
+          {
+            "foreground": "#dce3e8",
+            "background": "#293640",
+            "nominalRatio": 9.549624,
+            "conservativeRatio": 8.585229,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "soft"
+          },
+          {
+            "foreground": "#dce3e8",
+            "background": "#26333d",
+            "nominalRatio": 9.977031,
+            "conservativeRatio": 8.971339,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "input"
+          },
+          {
+            "foreground": "#dce3e8",
+            "background": "#25323d",
+            "nominalRatio": 10.108046,
+            "conservativeRatio": 9.090791,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "header"
+          }
+        ]
+      },
+      "muted": {
+        "minimum": {
+          "foreground": "#abb9c5",
+          "background": "#293640",
+          "nominalRatio": 6.177782,
+          "conservativeRatio": 5.553901,
+          "worstBackground": "white-3.5pct",
+          "threshold": 4.5,
+          "passes": true,
+          "backgroundToken": "soft"
+        },
+        "backgrounds": [
+          {
+            "foreground": "#abb9c5",
+            "background": "#1b232b",
+            "nominalRatio": 7.926034,
+            "conservativeRatio": 7.179334,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "bg"
+          },
+          {
+            "foreground": "#abb9c5",
+            "background": "#222d36",
+            "nominalRatio": 7.000628,
+            "conservativeRatio": 6.303102,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "panel"
+          },
+          {
+            "foreground": "#abb9c5",
+            "background": "#293640",
+            "nominalRatio": 6.177782,
+            "conservativeRatio": 5.553901,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "soft"
+          },
+          {
+            "foreground": "#abb9c5",
+            "background": "#26333d",
+            "nominalRatio": 6.454277,
+            "conservativeRatio": 5.803681,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "input"
+          },
+          {
+            "foreground": "#abb9c5",
+            "background": "#25323d",
+            "nominalRatio": 6.539032,
+            "conservativeRatio": 5.880956,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "header"
+          }
+        ]
+      },
+      "gold-ink": {
+        "minimum": {
+          "foreground": "#ddc9a1",
+          "background": "#293640",
+          "nominalRatio": 7.631992,
+          "conservativeRatio": 6.861254,
+          "worstBackground": "white-3.5pct",
+          "threshold": 4.5,
+          "passes": true,
+          "backgroundToken": "soft"
+        },
+        "backgrounds": [
+          {
+            "foreground": "#ddc9a1",
+            "background": "#1b232b",
+            "nominalRatio": 9.791772,
+            "conservativeRatio": 8.869303,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "bg"
+          },
+          {
+            "foreground": "#ddc9a1",
+            "background": "#222d36",
+            "nominalRatio": 8.648531,
+            "conservativeRatio": 7.786812,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "panel"
+          },
+          {
+            "foreground": "#ddc9a1",
+            "background": "#293640",
+            "nominalRatio": 7.631992,
+            "conservativeRatio": 6.861254,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "soft"
+          },
+          {
+            "foreground": "#ddc9a1",
+            "background": "#26333d",
+            "nominalRatio": 7.973573,
+            "conservativeRatio": 7.16983,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "input"
+          },
+          {
+            "foreground": "#ddc9a1",
+            "background": "#25323d",
+            "nominalRatio": 8.078278,
+            "conservativeRatio": 7.265296,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "backgroundToken": "header"
+          }
+        ]
+      },
+      "focus": {
+        "minimum": {
+          "foreground": "#a9c9e0",
+          "background": "#344c5e",
+          "nominalRatio": 5.175503,
+          "conservativeRatio": 4.689385,
+          "worstBackground": "white-3.5pct",
+          "threshold": 3,
+          "passes": true,
+          "backgroundToken": "selected-bg"
+        },
+        "backgrounds": [
+          {
+            "foreground": "#a9c9e0",
+            "background": "#1b232b",
+            "nominalRatio": 9.167136,
+            "conservativeRatio": 8.303513,
+            "worstBackground": "white-3.5pct",
+            "threshold": 3,
+            "passes": true,
+            "backgroundToken": "bg"
+          },
+          {
+            "foreground": "#a9c9e0",
+            "background": "#222d36",
+            "nominalRatio": 8.096825,
+            "conservativeRatio": 7.290076,
+            "worstBackground": "white-3.5pct",
+            "threshold": 3,
+            "passes": true,
+            "backgroundToken": "panel"
+          },
+          {
+            "foreground": "#a9c9e0",
+            "background": "#293640",
+            "nominalRatio": 7.145133,
+            "conservativeRatio": 6.423562,
+            "worstBackground": "white-3.5pct",
+            "threshold": 3,
+            "passes": true,
+            "backgroundToken": "soft"
+          },
+          {
+            "foreground": "#a9c9e0",
+            "background": "#26333d",
+            "nominalRatio": 7.464923,
+            "conservativeRatio": 6.712453,
+            "worstBackground": "white-3.5pct",
+            "threshold": 3,
+            "passes": true,
+            "backgroundToken": "input"
+          },
+          {
+            "foreground": "#a9c9e0",
+            "background": "#25323d",
+            "nominalRatio": 7.56295,
+            "conservativeRatio": 6.801829,
+            "worstBackground": "white-3.5pct",
+            "threshold": 3,
+            "passes": true,
+            "backgroundToken": "header"
+          },
+          {
+            "foreground": "#a9c9e0",
+            "background": "#344c5e",
+            "nominalRatio": 5.175503,
+            "conservativeRatio": 4.689385,
+            "worstBackground": "white-3.5pct",
+            "threshold": 3,
+            "passes": true,
+            "backgroundToken": "selected-bg"
+          }
+        ]
+      }
+    }
+  },
+  "selectedContexts": {
+    "light": {
+      "selectedLabel": {
+        "foreground": "#304f65",
+        "background": "#dfe8ee",
+        "nominalRatio": 6.95516,
+        "conservativeRatio": 6.448894,
+        "worstBackground": "black-3.5pct",
+        "threshold": 4.5,
+        "passes": true
+      },
+      "replyReferenceHover": {
+        "foreground": "#304f65",
+        "background": "#dfe8ee",
+        "nominalRatio": 6.95516,
+        "conservativeRatio": 6.448894,
+        "worstBackground": "black-3.5pct",
+        "threshold": 4.5,
+        "passes": true
+      },
+      "unselectedReplyReference": {
+        "foreground": "#52606c",
+        "background": "#e8ecef",
+        "nominalRatio": 5.441271,
+        "conservativeRatio": 5.043679,
+        "worstBackground": "black-3.5pct",
+        "threshold": 4.5,
+        "passes": true
+      }
+    },
+    "dark": {
+      "selectedLabel": {
+        "foreground": "#e0e9ee",
+        "background": "#344c5e",
+        "nominalRatio": 7.286021,
+        "conservativeRatio": 6.601668,
+        "worstBackground": "white-3.5pct",
+        "threshold": 4.5,
+        "passes": true
+      },
+      "replyReferenceHover": {
+        "foreground": "#e0e9ee",
+        "background": "#344c5e",
+        "nominalRatio": 7.286021,
+        "conservativeRatio": 6.601668,
+        "worstBackground": "white-3.5pct",
+        "threshold": 4.5,
+        "passes": true
+      },
+      "unselectedReplyReference": {
+        "foreground": "#abb9c5",
+        "background": "#293640",
+        "nominalRatio": 6.177782,
+        "conservativeRatio": 5.553901,
+        "worstBackground": "white-3.5pct",
+        "threshold": 4.5,
+        "passes": true
+      }
+    }
+  },
+  "statuses": {
+    "light": {
+      "danger": {
+        "foreground": "#85464c",
+        "background": "#efe3e4",
+        "nominalRatio": 5.634509,
+        "conservativeRatio": 5.224669,
+        "worstBackground": "black-3.5pct",
+        "threshold": 4.5,
+        "passes": true
+      },
+      "warning": {
+        "foreground": "#735b2f",
+        "background": "#ede7da",
+        "nominalRatio": 5.217795,
+        "conservativeRatio": 4.837735,
+        "worstBackground": "black-3.5pct",
+        "threshold": 4.5,
+        "passes": true
+      },
+      "info": {
+        "foreground": "#365b73",
+        "background": "#e2eaf0",
+        "nominalRatio": 5.950372,
+        "conservativeRatio": 5.51647,
+        "worstBackground": "black-3.5pct",
+        "threshold": 4.5,
+        "passes": true
+      },
+      "success": {
+        "foreground": "#36624e",
+        "background": "#e0ebe5",
+        "nominalRatio": 5.701582,
+        "conservativeRatio": 5.285983,
+        "worstBackground": "black-3.5pct",
+        "threshold": 4.5,
+        "passes": true
+      },
+      "neutral": {
+        "foreground": "#536270",
+        "background": "#e5eaed",
+        "nominalRatio": 5.173014,
+        "conservativeRatio": 4.79568,
+        "worstBackground": "black-3.5pct",
+        "threshold": 4.5,
+        "passes": true
+      },
+      "selected": {
+        "foreground": "#304f65",
+        "background": "#dfe8ee",
+        "nominalRatio": 6.95516,
+        "conservativeRatio": 6.448894,
+        "worstBackground": "black-3.5pct",
+        "threshold": 4.5,
+        "passes": true
+      }
+    },
+    "dark": {
+      "danger": {
+        "foreground": "#e7bbc0",
+        "background": "#453238",
+        "nominalRatio": 6.944722,
+        "conservativeRatio": 6.246863,
+        "worstBackground": "white-3.5pct",
+        "threshold": 4.5,
+        "passes": true
+      },
+      "warning": {
+        "foreground": "#dcc69e",
+        "background": "#423b2d",
+        "nominalRatio": 6.65627,
+        "conservativeRatio": 5.98827,
+        "worstBackground": "white-3.5pct",
+        "threshold": 4.5,
+        "passes": true
+      },
+      "info": {
+        "foreground": "#bfd3df",
+        "background": "#293d4b",
+        "nominalRatio": 7.297769,
+        "conservativeRatio": 6.570707,
+        "worstBackground": "white-3.5pct",
+        "threshold": 4.5,
+        "passes": true
+      },
+      "success": {
+        "foreground": "#b7d1c2",
+        "background": "#293e35",
+        "nominalRatio": 7.037858,
+        "conservativeRatio": 6.333763,
+        "worstBackground": "white-3.5pct",
+        "threshold": 4.5,
+        "passes": true
+      },
+      "neutral": {
+        "foreground": "#c1cdd6",
+        "background": "#33414c",
+        "nominalRatio": 6.481493,
+        "conservativeRatio": 5.839342,
+        "worstBackground": "white-3.5pct",
+        "threshold": 4.5,
+        "passes": true
+      },
+      "selected": {
+        "foreground": "#e0e9ee",
+        "background": "#344c5e",
+        "nominalRatio": 7.286021,
+        "conservativeRatio": 6.601668,
+        "worstBackground": "white-3.5pct",
+        "threshold": 4.5,
+        "passes": true
+      }
+    }
+  },
+  "correctedHovers": {
+    "light": {
+      "textButton": {
+        "foreground": "#735a30",
+        "background": "#e8ecef",
+        "nominalRatio": 5.465406,
+        "conservativeRatio": 5.06605,
+        "worstBackground": "black-3.5pct",
+        "threshold": 4.5,
+        "passes": true
+      },
+      "sidebarGuide": {
+        "foreground": "#ddc89e",
+        "background": "#293d4b",
+        "nominalRatio": 6.885262,
+        "conservativeRatio": 6.199298,
+        "worstBackground": "white-3.5pct",
+        "threshold": 4.5,
+        "passes": true
+      }
+    },
+    "dark": {
+      "textButton": {
+        "foreground": "#ddc9a1",
+        "background": "#293640",
+        "nominalRatio": 7.631992,
+        "conservativeRatio": 6.861254,
+        "worstBackground": "white-3.5pct",
+        "threshold": 4.5,
+        "passes": true
+      },
+      "sidebarGuide": {
+        "foreground": "#ddc89e",
+        "background": "#293d4b",
+        "nominalRatio": 6.885262,
+        "conservativeRatio": 6.199298,
+        "worstBackground": "white-3.5pct",
+        "threshold": 4.5,
+        "passes": true
+      }
+    }
+  },
+  "gradients": {
+    "hero-and-network": {
+      "declaration": "linear-gradient(115deg,#233746,#354b59)",
+      "stops": [
+        "#233746",
+        "#354b59"
+      ],
+      "minChannelBackground": "#233746",
+      "maxChannelBackground": "#354b59",
+      "monotonicChannelSegments": true,
+      "modes": {
+        "light": {
+          "on-dark": {
+            "foreground": "#edf1f4",
+            "background": "#354b59",
+            "nominalRatio": 8.031651,
+            "conservativeRatio": 7.270595,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "minimumSampledSrgbRatio": 7.270595
+          },
+          "on-dark-muted": {
+            "foreground": "#c2cdd5",
+            "background": "#354b59",
+            "nominalRatio": 5.641559,
+            "conservativeRatio": 5.106981,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "minimumSampledSrgbRatio": 5.106981
+          },
+          "on-dark-gold": {
+            "foreground": "#ddc89e",
+            "background": "#354b59",
+            "nominalRatio": 5.573207,
+            "conservativeRatio": 5.045106,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "minimumSampledSrgbRatio": 5.045106
+          },
+          "focusOnDark": {
+            "foreground": "#d8c5a0",
+            "background": "#354b59",
+            "nominalRatio": 5.392515,
+            "conservativeRatio": 4.881535,
+            "worstBackground": "white-3.5pct",
+            "threshold": 3,
+            "passes": true
+          }
+        },
+        "dark": {
+          "on-dark": {
+            "foreground": "#edf1f4",
+            "background": "#354b59",
+            "nominalRatio": 8.031651,
+            "conservativeRatio": 7.270595,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "minimumSampledSrgbRatio": 7.270595
+          },
+          "on-dark-muted": {
+            "foreground": "#c2cdd5",
+            "background": "#354b59",
+            "nominalRatio": 5.641559,
+            "conservativeRatio": 5.106981,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "minimumSampledSrgbRatio": 5.106981
+          },
+          "on-dark-gold": {
+            "foreground": "#ddc89e",
+            "background": "#354b59",
+            "nominalRatio": 5.573207,
+            "conservativeRatio": 5.045106,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "minimumSampledSrgbRatio": 5.045106
+          },
+          "focusOnDark": {
+            "foreground": "#d8c5a0",
+            "background": "#354b59",
+            "nominalRatio": 5.392515,
+            "conservativeRatio": 4.881535,
+            "worstBackground": "white-3.5pct",
+            "threshold": 3,
+            "passes": true
+          }
+        }
+      }
+    },
+    "login-vision": {
+      "declaration": "linear-gradient(145deg,#223541,#354d5b)",
+      "stops": [
+        "#223541",
+        "#354d5b"
+      ],
+      "minChannelBackground": "#223541",
+      "maxChannelBackground": "#354d5b",
+      "monotonicChannelSegments": true,
+      "modes": {
+        "light": {
+          "on-dark": {
+            "foreground": "#edf1f4",
+            "background": "#354d5b",
+            "nominalRatio": 7.821236,
+            "conservativeRatio": 7.087936,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "minimumSampledSrgbRatio": 7.087936
+          },
+          "on-dark-muted": {
+            "foreground": "#c2cdd5",
+            "background": "#354d5b",
+            "nominalRatio": 5.49376,
+            "conservativeRatio": 4.978679,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "minimumSampledSrgbRatio": 4.978679
+          },
+          "on-dark-gold": {
+            "foreground": "#ddc89e",
+            "background": "#354d5b",
+            "nominalRatio": 5.427199,
+            "conservativeRatio": 4.918358,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "minimumSampledSrgbRatio": 4.918358
+          },
+          "focusOnDark": {
+            "foreground": "#d8c5a0",
+            "background": "#354d5b",
+            "nominalRatio": 5.25124,
+            "conservativeRatio": 4.758897,
+            "worstBackground": "white-3.5pct",
+            "threshold": 3,
+            "passes": true
+          }
+        },
+        "dark": {
+          "on-dark": {
+            "foreground": "#edf1f4",
+            "background": "#354d5b",
+            "nominalRatio": 7.821236,
+            "conservativeRatio": 7.087936,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "minimumSampledSrgbRatio": 7.087936
+          },
+          "on-dark-muted": {
+            "foreground": "#c2cdd5",
+            "background": "#354d5b",
+            "nominalRatio": 5.49376,
+            "conservativeRatio": 4.978679,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "minimumSampledSrgbRatio": 4.978679
+          },
+          "on-dark-gold": {
+            "foreground": "#ddc89e",
+            "background": "#354d5b",
+            "nominalRatio": 5.427199,
+            "conservativeRatio": 4.918358,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "minimumSampledSrgbRatio": 4.918358
+          },
+          "focusOnDark": {
+            "foreground": "#d8c5a0",
+            "background": "#354d5b",
+            "nominalRatio": 5.25124,
+            "conservativeRatio": 4.758897,
+            "worstBackground": "white-3.5pct",
+            "threshold": 3,
+            "passes": true
+          }
+        }
+      }
+    },
+    "sidebar": {
+      "declaration": "linear-gradient(175deg,#21313e,#293d4b 70%,#21313e)",
+      "stops": [
+        "#21313e",
+        "#293d4b",
+        "#21313e"
+      ],
+      "minChannelBackground": "#21313e",
+      "maxChannelBackground": "#293d4b",
+      "monotonicChannelSegments": true,
+      "modes": {
+        "light": {
+          "on-dark": {
+            "foreground": "#edf1f4",
+            "background": "#293d4b",
+            "nominalRatio": 9.922478,
+            "conservativeRatio": 8.933922,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "minimumSampledSrgbRatio": 8.933922
+          },
+          "on-dark-muted": {
+            "foreground": "#c2cdd5",
+            "background": "#293d4b",
+            "nominalRatio": 6.969705,
+            "conservativeRatio": 6.275328,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "minimumSampledSrgbRatio": 6.275328
+          },
+          "on-dark-gold": {
+            "foreground": "#ddc89e",
+            "background": "#293d4b",
+            "nominalRatio": 6.885262,
+            "conservativeRatio": 6.199298,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "minimumSampledSrgbRatio": 6.199298
+          },
+          "focusOnDark": {
+            "foreground": "#d8c5a0",
+            "background": "#293d4b",
+            "nominalRatio": 6.662031,
+            "conservativeRatio": 5.998306,
+            "worstBackground": "white-3.5pct",
+            "threshold": 3,
+            "passes": true
+          }
+        },
+        "dark": {
+          "on-dark": {
+            "foreground": "#edf1f4",
+            "background": "#293d4b",
+            "nominalRatio": 9.922478,
+            "conservativeRatio": 8.933922,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "minimumSampledSrgbRatio": 8.933922
+          },
+          "on-dark-muted": {
+            "foreground": "#c2cdd5",
+            "background": "#293d4b",
+            "nominalRatio": 6.969705,
+            "conservativeRatio": 6.275328,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "minimumSampledSrgbRatio": 6.275328
+          },
+          "on-dark-gold": {
+            "foreground": "#ddc89e",
+            "background": "#293d4b",
+            "nominalRatio": 6.885262,
+            "conservativeRatio": 6.199298,
+            "worstBackground": "white-3.5pct",
+            "threshold": 4.5,
+            "passes": true,
+            "minimumSampledSrgbRatio": 6.199298
+          },
+          "focusOnDark": {
+            "foreground": "#d8c5a0",
+            "background": "#293d4b",
+            "nominalRatio": 6.662031,
+            "conservativeRatio": 5.998306,
+            "worstBackground": "white-3.5pct",
+            "threshold": 3,
+            "passes": true
+          }
+        }
+      }
+    }
+  },
+  "graphics": {
+    "light": {
+      "barAgainstTrack": {
+        "one": {
+          "foreground": "#4e7188",
+          "background": "#dce2e6",
+          "nominalRatio": 3.974832,
+          "conservativeRatio": 3.686865,
+          "worstBackground": "black-3.5pct",
+          "threshold": 3,
+          "passes": true
+        },
+        "two": {
+          "foreground": "#8b713e",
+          "background": "#dce2e6",
+          "nominalRatio": 3.546671,
+          "conservativeRatio": 3.289723,
+          "worstBackground": "black-3.5pct",
+          "threshold": 3,
+          "passes": true
+        },
+        "three": {
+          "foreground": "#587e6d",
+          "background": "#dce2e6",
+          "nominalRatio": 3.477041,
+          "conservativeRatio": 3.225137,
+          "worstBackground": "black-3.5pct",
+          "threshold": 3,
+          "passes": true
+        },
+        "four": {
+          "foreground": "#716887",
+          "background": "#dce2e6",
+          "nominalRatio": 3.984082,
+          "conservativeRatio": 3.695445,
+          "worstBackground": "black-3.5pct",
+          "threshold": 3,
+          "passes": true
+        }
+      },
+      "barAgainstPanel": {
+        "one": {
+          "foreground": "#4e7188",
+          "background": "#f1f3f4",
+          "nominalRatio": 4.668241,
+          "conservativeRatio": 4.325278,
+          "worstBackground": "black-3.5pct",
+          "threshold": 3,
+          "passes": true
+        },
+        "two": {
+          "foreground": "#8b713e",
+          "background": "#f1f3f4",
+          "nominalRatio": 4.165387,
+          "conservativeRatio": 3.859368,
+          "worstBackground": "black-3.5pct",
+          "threshold": 3,
+          "passes": true
+        },
+        "three": {
+          "foreground": "#587e6d",
+          "background": "#f1f3f4",
+          "nominalRatio": 4.08361,
+          "conservativeRatio": 3.783599,
+          "worstBackground": "black-3.5pct",
+          "threshold": 3,
+          "passes": true
+        },
+        "four": {
+          "foreground": "#716887",
+          "background": "#f1f3f4",
+          "nominalRatio": 4.679105,
+          "conservativeRatio": 4.335345,
+          "worstBackground": "black-3.5pct",
+          "threshold": 3,
+          "passes": true
+        }
+      },
+      "trackAgainstPanel": {
+        "foreground": "#dce2e6",
+        "background": "#f1f3f4",
+        "nominalRatio": 1.17445,
+        "conservativeRatio": 1.088166,
+        "worstBackground": "black-3.5pct",
+        "threshold": 3,
+        "passes": false,
+        "required": false,
+        "classification": "Decorative residual track; exact quantities are textually available. If the track boundary itself becomes indispensable, supply an adequately contrasting outline."
+      }
+    },
+    "dark": {
+      "barAgainstTrack": {
+        "one": {
+          "foreground": "#9ab8cc",
+          "background": "#405261",
+          "nominalRatio": 3.88913,
+          "conservativeRatio": 3.535661,
+          "worstBackground": "white-3.5pct",
+          "threshold": 3,
+          "passes": true
+        },
+        "two": {
+          "foreground": "#d0b780",
+          "background": "#405261",
+          "nominalRatio": 4.145123,
+          "conservativeRatio": 3.768387,
+          "worstBackground": "white-3.5pct",
+          "threshold": 3,
+          "passes": true
+        },
+        "three": {
+          "foreground": "#a3c3b2",
+          "background": "#405261",
+          "nominalRatio": 4.237189,
+          "conservativeRatio": 3.852085,
+          "worstBackground": "white-3.5pct",
+          "threshold": 3,
+          "passes": true
+        },
+        "four": {
+          "foreground": "#beb0d0",
+          "background": "#405261",
+          "nominalRatio": 3.969303,
+          "conservativeRatio": 3.608546,
+          "worstBackground": "white-3.5pct",
+          "threshold": 3,
+          "passes": true
+        }
+      },
+      "barAgainstPanel": {
+        "one": {
+          "foreground": "#9ab8cc",
+          "background": "#222d36",
+          "nominalRatio": 6.749876,
+          "conservativeRatio": 6.077334,
+          "worstBackground": "white-3.5pct",
+          "threshold": 3,
+          "passes": true
+        },
+        "two": {
+          "foreground": "#d0b780",
+          "background": "#222d36",
+          "nominalRatio": 7.19417,
+          "conservativeRatio": 6.47736,
+          "worstBackground": "white-3.5pct",
+          "threshold": 3,
+          "passes": true
+        },
+        "three": {
+          "foreground": "#a3c3b2",
+          "background": "#222d36",
+          "nominalRatio": 7.353957,
+          "conservativeRatio": 6.621226,
+          "worstBackground": "white-3.5pct",
+          "threshold": 3,
+          "passes": true
+        },
+        "four": {
+          "foreground": "#beb0d0",
+          "background": "#222d36",
+          "nominalRatio": 6.88902,
+          "conservativeRatio": 6.202614,
+          "worstBackground": "white-3.5pct",
+          "threshold": 3,
+          "passes": true
+        }
+      },
+      "trackAgainstPanel": {
+        "foreground": "#405261",
+        "background": "#222d36",
+        "nominalRatio": 1.735574,
+        "conservativeRatio": 1.562646,
+        "worstBackground": "white-3.5pct",
+        "threshold": 3,
+        "passes": false,
+        "required": false,
+        "classification": "Decorative residual track; exact quantities are textually available. If the track boundary itself becomes indispensable, supply an adequately contrasting outline."
+      }
+    }
+  },
+  "checks": {
+    "requiredContextCount": 110,
+    "failedRequiredContextCount": 0,
+    "failedRequiredContexts": [],
+    "correctedHoverRulesPresent": true,
+    "requiredScopesPass": true,
+    "baseContextCount": 104,
+    "transientEffectContextCount": 6,
+    "failedTransientEffectContextCount": 0,
+    "failedTransientEffectContexts": []
+  },
+  "limitations": [
+    "Calculations cover the recorded stylesheet snapshot and explicit usage constraints; CSS specificity and actual painted colors remain subject to the parent browser/axe checks.",
+    "Background mixing is a conservative black/white envelope requested for the watermark, not a measured image-pixel distribution. The actual multiply/screen treatment and 96% panels may reduce its influence further.",
+    "Gradient bounds and samples assume interpolation remains within componentwise endpoint bounds; browser interpolation, color management, screenshots and antialiasing are not certified by this file.",
+    "Residual chart-track contrast against a panel is recorded separately as decorative, not counted as an informative foreground. Existing exact values and legend labels remain necessary; add a contrasting outline if a track boundary becomes essential.",
+    "The transientEffects section extends the proof only to its stated enabled-primary-button scope, with independent peak bounds; it is not a blanket certification of all rendered effects.",
+    "Native/system forced colors are outside the RGB-token and transient-primary calculation; they depend on browser/system rendering and the separate browser checks."
+  ],
+  "result": "passed within declared scopes",
+  "updatedAtUtc": "2026-12-03T22:54:25.290Z",
+  "transientEffects": {
+    "scope": "Enabled .primary and .login-enter buttons using --on-primary, opacity 1, ordinary sRGB colors. No global certification of all button families or interaction states.",
+    "sourceEvidence": {
+      "gloss": {
+        "selector": ".primary::after,.login-enter::after,.hero-button::after,.pwa-install-button::after,.presentation-download::after",
+        "body": "content:'';position:absolute;inset:-50% -30%;background:linear-gradient(105deg,transparent 30%,#ffffff0c 47%,#ffffff04 55%,transparent 70%);transform:translateX(-130%);pointer-events:none;transition:transform .7s var(--action-ease);z-index:-1"
+      },
+      "wave": {
+        "selector": ".action-effect-bright .action-effect-wave",
+        "body": "background:radial-gradient(circle,#fff3cc0c 0,#fff3cc08 42%,#fff3cc03 62%,transparent 72%)"
+      },
+      "inset": {
+        "selector": ".action-effect-bright::after",
+        "body": "box-shadow:inset 0 0 16px #e4c67c1c"
+      },
+      "brightPrimarySelector": "control.matches('.primary, .login-enter, .hero-button')",
+      "portalOverlay": true
+    },
+    "parameters": {
+      "glossStopColors": [
+        "#ffffff0c",
+        "#ffffff04"
+      ],
+      "glossPeakAlpha": 0.047058823529411764,
+      "brightWaveStopColors": [
+        "#fff3cc0c",
+        "#fff3cc08",
+        "#fff3cc03"
+      ],
+      "waveKeyframePeakOpacity": 1,
+      "brightWavePeakAlpha": 0.047058823529411764,
+      "insetShadowColor": "#e4c67c1c",
+      "ringKeyframePeakOpacity": 0.4,
+      "conservativeInsetAlpha": 0.04392156862745098,
+      "totalBackgroundOverlayAlphaCeiling": 0.131788153877468
+    },
+    "states": {
+      "light": {
+        "base": {
+          "background": "#304b5e",
+          "foreground": "#f5f7f9",
+          "nominalRatio": 8.525264,
+          "glossOnlyRatio": 7.462776,
+          "glossAndWaveRatio": 6.630608,
+          "conservativeAllLayersRatio": 6.053802,
+          "conservativeBackgroundSrgb": [
+            0.290566,
+            0.37521,
+            0.420273
+          ],
+          "conservativeForegroundSrgb": [
+            0.959621,
+            0.959482,
+            0.947001
+          ],
+          "approximateBackgroundHex": "#4a606b",
+          "approximateForegroundHex": "#f5f5f1",
+          "threshold": 4.5,
+          "passes": true
+        },
+        "hover": {
+          "background": "#3b586c",
+          "foreground": "#f5f7f9",
+          "nominalRatio": 6.987837,
+          "glossOnlyRatio": 6.183148,
+          "glossAndWaveRatio": 5.555509,
+          "conservativeAllLayersRatio": 5.120832,
+          "conservativeBackgroundSrgb": [
+            0.328018,
+            0.419471,
+            0.467939
+          ],
+          "conservativeForegroundSrgb": [
+            0.959621,
+            0.959482,
+            0.947001
+          ],
+          "approximateBackgroundHex": "#546b77",
+          "approximateForegroundHex": "#f5f5f1",
+          "threshold": 4.5,
+          "passes": true
+        },
+        "active": {
+          "background": "#263e50",
+          "foreground": "#f5f7f9",
+          "nominalRatio": 10.361205,
+          "glossOnlyRatio": 9.003931,
+          "glossAndWaveRatio": 7.924837,
+          "conservativeAllLayersRatio": 7.170638,
+          "conservativeBackgroundSrgb": [
+            0.256518,
+            0.330948,
+            0.372606
+          ],
+          "conservativeForegroundSrgb": [
+            0.959621,
+            0.959482,
+            0.947001
+          ],
+          "approximateBackgroundHex": "#41545f",
+          "approximateForegroundHex": "#f5f5f1",
+          "threshold": 4.5,
+          "passes": true
+        }
+      },
+      "dark": {
+        "base": {
+          "background": "#3b596c",
+          "foreground": "#f5f7f9",
+          "nominalRatio": 6.906242,
+          "glossOnlyRatio": 6.115607,
+          "glossAndWaveRatio": 5.49881,
+          "conservativeAllLayersRatio": 5.071547,
+          "conservativeBackgroundSrgb": [
+            0.328018,
+            0.422876,
+            0.467939
+          ],
+          "conservativeForegroundSrgb": [
+            0.959621,
+            0.959482,
+            0.947001
+          ],
+          "approximateBackgroundHex": "#546c77",
+          "approximateForegroundHex": "#f5f5f1",
+          "threshold": 4.5,
+          "passes": true
+        },
+        "hover": {
+          "background": "#3f5d71",
+          "foreground": "#f5f7f9",
+          "nominalRatio": 6.484639,
+          "glossOnlyRatio": 5.764319,
+          "glossAndWaveRatio": 5.202329,
+          "conservativeAllLayersRatio": 4.812726,
+          "conservativeBackgroundSrgb": [
+            0.341637,
+            0.436495,
+            0.484963
+          ],
+          "conservativeForegroundSrgb": [
+            0.959621,
+            0.959482,
+            0.947001
+          ],
+          "approximateBackgroundHex": "#576f7c",
+          "approximateForegroundHex": "#f5f5f1",
+          "threshold": 4.5,
+          "passes": true
+        },
+        "active": {
+          "background": "#334d60",
+          "foreground": "#f5f7f9",
+          "nominalRatio": 8.246695,
+          "glossOnlyRatio": 7.229164,
+          "glossAndWaveRatio": 6.433434,
+          "conservativeAllLayersRatio": 5.882237,
+          "conservativeBackgroundSrgb": [
+            0.30078,
+            0.382019,
+            0.427082
+          ],
+          "conservativeForegroundSrgb": [
+            0.959621,
+            0.959482,
+            0.947001
+          ],
+          "approximateBackgroundHex": "#4d616d",
+          "approximateForegroundHex": "#f5f5f1",
+          "threshold": 4.5,
+          "passes": true
+        }
+      }
+    },
+    "minimumRatio": 4.812726,
+    "maximumSafeBrightWavePeakAlphaForDarkHoverUnderThisBudget": 0.079938,
+    "maximumSafeByteAlpha": 20,
+    "modelLimits": [
+      "The inset bound uses its full unblurred alpha at text positions. Blur and glyph padding normally reduce the true local alpha, so this is an upper bound rather than a measured pixel.",
+      "Independent animation maxima are combined even though wave/ring durations differ; hover timing and pointer placement can align gloss and wave. The bound deliberately does not rely on favorable timing.",
+      "The 1px portal border is outside button text under the existing padding and is not treated as a layer over glyphs.",
+      "Transitions remain bounded by the recorded state colors. Native color management, antialiasing and screenshot pixels are not calibrated here.",
+      "Disabled/pending opacity, different control families, hero-link foregrounds and unrelated overlays remain outside this transient model."
+    ]
+  }
+}

@@ -1,6 +1,6 @@
-# Dépendances et licences — pilote 0.6.0
+# Dépendances et licences — pilote 0.7.0
 
-Inventaire des manifests et du verrou au 30 novembre 2026. Les licences et notices distribuées avec les paquets restent applicables.
+Inventaire des manifests et du verrou au 3 décembre 2026. Les licences et notices distribuées avec les paquets restent applicables.
 
 ## Dépendances directes
 
@@ -9,6 +9,7 @@ Inventaire des manifests et du verrou au 30 novembre 2026. Les licences et notic
 | lucide-react | 0.468.0 | Interface du pilote | ISC |
 | react | 19.2.0 | Interface du pilote | MIT |
 | react-dom | 19.2.0 | Interface du pilote | MIT |
+| @axe-core/playwright | 4.14.1 | Développement / analyse WCAG automatisée | MPL-2.0 |
 | @playwright/test | 1.65.1 | Développement / contrôle | Apache-2.0 |
 | @types/react | 19.2.2 | Développement / contrôle | MIT |
 | @types/react-dom | 19.2.2 | Développement / contrôle | MIT |
@@ -16,6 +17,8 @@ Inventaire des manifests et du verrou au 30 novembre 2026. Les licences et notic
 | vite | 6.4.6 | Développement / contrôle | MIT |
 
 Aucun nouveau paquet npm n’est introduit par les changements 0.6 examinés : téléchargement, effets et règles PWA utilisent les API existantes. L’audit CI 0.6 du [run PR 46393395763](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46393395763) signale 0 vulnérabilité ; l’audit du [run main 46394172025](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46394172025) de publication confirme aussi 0 vulnérabilité. Aucun résultat de sécurité de l’infrastructure cible n’en est déduit. Le retrait de DM Sans/Manrope et les audits sans vulnérabilité de la 0.5 sont historiques.
+
+La version 0.7 ajoute uniquement `@axe-core/playwright` et sa dépendance `axe-core`, toutes deux en développement, verrouillées en 4.14.1 et déclarées MPL-2.0. Elles servent à la recette et ne sont pas importées par l’application publiée. Le tableau et l’audit 0.6 ci-dessus restent attribués à cette édition historique. Le résultat de l’audit 0.7 est consigné dans le rapport de validation.
 
 ## Police intégrée au dépôt
 
@@ -42,6 +45,8 @@ Les dépendances optionnelles par plateforme sont incluses. `npm ci` utilise ver
 
 | Chemin dans le verrou | Version | Licence déclarée |
 | --- | --- | --- |
+| node_modules/@axe-core/playwright | 4.14.1 | MPL-2.0 |
+| node_modules/axe-core | 4.14.1 | MPL-2.0 |
 | node_modules/@esbuild/aix-ppc64 | 0.25.12 | MIT |
 | node_modules/@esbuild/android-arm | 0.25.12 | MIT |
 | node_modules/@esbuild/android-arm64 | 0.25.12 | MIT |

@@ -1,6 +1,6 @@
 # IMPERIUM RDC · SIGCP
 
-**Système Intégré de Gestion des Courriers Présidentiels — démonstration 0.6.1 publiée**
+**Système Intégré de Gestion des Courriers Présidentiels — démonstration 0.7 publiée**
 
 Une information maîtrisée. Une action mieux coordonnée.
 
@@ -10,11 +10,25 @@ Proposition technique non homologuée. Institutions, services, agents, référen
 
 ## Accéder à la démonstration
 
-[Ouvrir IMPERIUM RDC](https://propheticpowerfulman.github.io/SIGCP/). Au 3 décembre 2026, la mise à jour 0.6.1 est publiée et vérifiée : 47 états visuels, 62 tests Node et 34 parcours Chromium réussis dans la CI principale, puis contrôle des filigranes sur le site public et hors connexion. Les preuves de publication 0.6.0 ci-dessous conservent leur attribution historique. [Télécharger le dossier illustré de 35 pages](https://propheticpowerfulman.github.io/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf).
+[Ouvrir IMPERIUM RDC](https://propheticpowerfulman.github.io/SIGCP/). La version 0.7 est publiée et contrôlée : 62 tests Node, 38 parcours Chromium réussis sans reprise, un test de captures facultatif ignoré. [Télécharger le dossier fonctionnel illustré 0.6 de 35 pages](https://propheticpowerfulman.github.io/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf).
 
 L’entrée propose **Agent pilote**, **Responsable du courrier** et **Autorité de validation**. Choisir un profil puis « Ouvrir la démonstration ». Aucun mot de passe réel n’est demandé. Ces profils illustrent des usages et n’attribuent aucun droit de sécurité. La session de présentation résiste au rechargement et se ferme depuis le profil.
 
-## Évolution 0.6.1 · filigranes RDC
+## Évolution 0.7 · confort quotidien et accessibilité
+
+Version 0.7 publiée et vérifiée : palette mate pour le travail quotidien, contrastes contrôlés, noms accessibles cohérents et navigation au clavier consolidée. Le [run principal](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47223912772) réussit 62 tests Node et 38 parcours Chromium sans reprise ; une capture facultative est ignorée. Audit npm : 0 vulnérabilité signalée. Les quatre parcours axe analysent 30 états dans les deux thèmes, à 1440/390 pixels et jusqu’à 320 pixels CSS.
+
+- Gris doux, bleu ardoise et états désaturés dans les deux thèmes ; bordures fonctionnelles distinctes des séparateurs décoratifs.
+- Texte secondaire contrasté, commandes tactiles principales de 44 pixels, focus visible et retrouvé après la fermeture des fenêtres.
+- Filigranes plus discrets, surfaces à 96 %, survols cohérents, animations de pression atténuées et mouvements réduits respectés.
+- Graphiques avec valeurs et légendes cohérentes, motif pour les sorties et contraste barres/piste contrôlé.
+- Couleurs du navigateur et de la PWA harmonisées ; identité installée et données locales conservées.
+
+110 contextes de contraste calculés passent les seuils retenus ; 26 états visuels et dix captures ont été relus. Les résultats incomplets d’axe restent soumis à la revue humaine. Ces contrôles ciblés ne constituent ni une certification WCAG complète ni une certification ISO. Voir [le périmètre et les preuves](docs/ACCESSIBILITY.md).
+
+[Publication vérifiée](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47223912772) · [Validation](docs/VALIDATION_REPORT.md). Le PDF reste le dossier fonctionnel 0.6 et ne présente pas la nouvelle palette. Les éléments ci-dessous décrivent l’historique vérifié des éditions précédentes.
+
+## Historique 0.6.1 · filigranes RDC
 
 Le traitement de l'emblème reprend l'approche de SIGA, adaptée aux surfaces bleu nuit et perle du pilote. Le JPG original demeure intact ; aucun nouvel emblème n'est dessiné.
 

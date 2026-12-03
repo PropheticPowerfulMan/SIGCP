@@ -1,8 +1,8 @@
-# Identité visuelle du pilote 0.6.1
+# Identité visuelle du pilote 0.7
 
-État au 3 décembre 2026 : le traitement des filigranes est publié et vérifié. La recette visuelle couvre 47 états ; la CI principale réussit 62 tests Node et 34 parcours Chromium. Les fichiers publics et le fonctionnement mobile hors connexion sont vérifiés. Les preuves 0.6.0 et antérieures ci-dessous sont historiques.
+Palette 0.7 publiée : surfaces mates, bleu ardoise, couleurs sémantiques désaturées et filigranes atténués. La [méthode et les contrastes](ACCESSIBILITY.md) précisent les critères contrôlés. Les preuves 0.6.1 et antérieures conservées dans ce document restent historiques.
 
-## Filigranes RDC · évolution 0.6.1
+## Filigranes RDC · traitement ajusté en 0.7
 
 Le traitement reprend l'approche de SIGA pour les surfaces d'écran et l'adapte à la charte bleu nuit, or et perle d'IMPERIUM RDC. Le fichier de référence est le même JPG fourni, dont l'empreinte est indiquée plus bas ; aucune copie graphique redessinée n'est créée.
 
@@ -12,12 +12,12 @@ Chaque fenêtre native et le panneau de notifications disposent d'un sceau dédi
 
 | Surface ou mode | Opacité | Traitement de la décoration |
 | --- | --- | --- |
-| Espace de travail et fenêtres, clair | 6 % | `grayscale(.65)`, mélange `multiply` |
-| Espace de travail et fenêtres, sombre | 5 % | `invert(1) grayscale(1)`, mélange `screen` |
-| Formulaire de connexion, clair / sombre | 5,2 % / 4,5 % | Traitement du thème concerné |
-| Panneau de présentation sur fond bleu nuit | 4,5 % | Gris inversé, mélange `screen` |
+| Espace de travail et fenêtres, clair | 3,5 % | `grayscale(.65)`, mélange `multiply` |
+| Espace de travail et fenêtres, sombre | 3,2 % | `invert(1) grayscale(1)`, mélange `screen` |
+| Formulaire de connexion, clair / sombre | 3,5 % / 3 % | Traitement du thème concerné |
+| Panneau de présentation sur fond bleu nuit | 3 % | Gris inversé, mélange `screen` |
 
-Les grandes surfaces laissent légèrement apparaître le sceau : 82 % de la couleur du panneau en clair, 88 % en sombre. Les champs, en-têtes et états colorés conservent leur opacité. Les filigranes restent statiques ; leurs filtres et mélanges ne s'appliquent jamais au texte.
+Les grandes surfaces laissent légèrement apparaître le sceau : 96 % de la couleur du panneau dans les deux thèmes. Les champs, en-têtes et états colorés conservent leur opacité. Les filigranes restent statiques ; leurs filtres et mélanges ne s'appliquent jamais au texte.
 
 Le positionnement repose sur des contextes isolés et une couche `z-index: -1` sous le contenu. Les éléments décoratifs explicites portent `aria-hidden` ; tous refusent les événements de pointeur et la sélection. Aucun filtre ni transformation n'est ajouté à l'hôte du dialogue, afin de conserver les coordonnées des retours au clic des boutons. Les filigranes sont masqués en impression et en couleurs forcées ; les surfaces retrouvent alors un fond opaque.
 

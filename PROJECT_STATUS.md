@@ -1,6 +1,23 @@
-# État de livraison · IMPERIUM RDC 0.6.1
+# État de livraison · IMPERIUM RDC 0.7
 
-Date : 3 décembre 2026. Pilote frontend à données exclusivement fictives, non homologué. La version 0.6.1 est publiée et vérifiée : filigranes, recette locale, CI principale et fonctionnement public hors connexion validés. Les preuves 0.6.0 du 30 novembre 2026 sont conservées ci-dessous comme historique.
+Version 0.7 publiée et vérifiée : palette mate pour le travail quotidien, contrastes contrôlés, noms accessibles cohérents et navigation au clavier consolidée. Le [run principal](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47223912772) réussit 62 tests Node et 38 parcours Chromium sans reprise ; une capture facultative est ignorée. Audit npm : 0 vulnérabilité signalée. Les quatre parcours axe analysent 30 états dans les deux thèmes, à 1440/390 pixels et jusqu’à 320 pixels CSS.
+
+## Livraison actuelle
+
+| Contrôle | Résultat |
+| --- | --- |
+| Source déployée | `e74c5c223b8e838f742571114c73967e9c3417ff`, PR 8 et correctif ARIA |
+| CI PR finale | [run 47222079193](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47222079193), réussi |
+| CI principale et Pages | [run 47223912772](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47223912772), build 144673044973 et deploy 144674141881 réussis |
+| Contrastes calculés | 110 contextes requis, aucun échec dans le périmètre déclaré |
+| Revue visuelle locale | 26 états, quatre configurations, dix captures relues ; texte espacé à 320 px et couleurs forcées contrôlés |
+| Analyse axe | Quatre parcours / 30 états ; zéro violation automatisée sur les critères A/AA ciblés, incomplets conservés pour revue humaine |
+| Bundles et cache | index-D513YeMT.js / index-CUUsjZVW.css ; 48a969d4c99820384c5e, 16 ressources |
+| Site public | 19 URL HTTP 200, MIME et SHA-256 identiques au dist ; thèmes, PWA, rechargement hors connexion et emblème original vérifiés |
+
+[Référentiel](docs/ACCESSIBILITY.md) · [Validation et limites](docs/VALIDATION_REPORT.md). Les profils restent fictifs, sans habilitation serveur. Le PDF illustré reste une référence fonctionnelle 0.6.
+
+## Historique des éditions précédentes
 
 ## Évolution 0.6.1 · filigranes d'écran
 

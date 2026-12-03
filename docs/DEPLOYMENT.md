@@ -1,5 +1,14 @@
 # Publication GitHub Pages · IMPERIUM RDC
 
+## Publication 0.7 vérifiée
+
+Source `e74c5c223b8e838f742571114c73967e9c3417ff` publiée par le [run 47223912772](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47223912772). Build 144673044973 et déploiement 144674141881 réussis. Les 19 URL contrôlées correspondent au dist ; cache `48a969d4c99820384c5e`, 16 ressources. Le rechargement PWA mobile hors connexion réussit après activation du service worker.
+
+La concurrence CI est isolée par référence ; un verrou distinct protège Pages. Les rapports de test sont conservés 14 jours, y compris sur les exécutions réussies. L’application installée présente sa mise à jour explicite ; elle reste bloquée pendant l’édition d’un formulaire.
+
+[Preuves de publication](proofs/v07-public-assets-proof.json) · [Recette publique](proofs/v07-public-browser-proof.json) · [Validation](VALIDATION_REPORT.md). Les informations des éditions précédentes ci-dessous restent historiques.
+
+
 ## Mise à jour 0.6.1 — 3 décembre 2026
 
 Filigranes RDC adaptés du traitement SIGA, avec le JPG original déjà intégré. La recette locale réussit sur 47 états et cinq configurations : ordinateur/téléphone en clair et sombre, tablette en sombre. Six captures ont été relues ; leurs métadonnées sont archivées et les fichiers de recette sont conservés dans l’espace local. Les commandes, le focus, les champs opaques, l’absence de débordement et le masquage impression/couleurs forcées sont contrôlés.

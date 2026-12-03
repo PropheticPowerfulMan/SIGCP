@@ -1,0 +1,818 @@
+{
+  "schemaVersion": 2,
+  "checkedAtUtc": "2026-12-03T23:09:37.2892233Z",
+  "source": {
+    "repository": "PropheticPowerfulMan/SIGCP",
+    "branch": "main",
+    "event": "push",
+    "head": "e74c5c223b8e838f742571114c73967e9c3417ff",
+    "parent": "87776c96fca1cb80309f8a403caa88b322fc16fd",
+    "runId": 47223912772,
+    "runUrl": "https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47223912772",
+    "conclusion": "success",
+    "buildJobId": 144673044973,
+    "deployJobId": 144674141881,
+    "deployConclusion": "success",
+    "reportArtifactId": 15783496121,
+    "reportArtifactUrl": "https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47223912772/artifacts/15783496121",
+    "reportArtifactBytes": 285369,
+    "reportArtifactSha256": "659f25ffdb8eb4e07ee36df6d2afc83b57d002f4df6f2feea9e78bc6916e9240",
+    "downloadedBytes": 285369,
+    "downloadedSha256": "659f25ffdb8eb4e07ee36df6d2afc83b57d002f4df6f2feea9e78bc6916e9240",
+    "artifactDigestMatches": true,
+    "sourceEntries": [
+      {
+        "path": "test-results/accessibility-accessibilit-1316d-s-de-travail-·-light-·-1440/accessibility.json",
+        "bytes": 48438
+      },
+      {
+        "path": "test-results/accessibility-accessibilit-88694-urs-de-travail-·-dark-·-390/accessibility.json",
+        "bytes": 29624
+      },
+      {
+        "path": "test-results/accessibility-accessibilit-903c9-rs-de-travail-·-dark-·-1440/accessibility.json",
+        "bytes": 48224
+      },
+      {
+        "path": "test-results/accessibility-accessibilit-ba08b-rs-de-travail-·-light-·-390/accessibility.json",
+        "bytes": 29839
+      }
+    ]
+  },
+  "ci": {
+    "npmAuditVulnerabilities": 0,
+    "node": {
+      "failed": 0,
+      "total": 62,
+      "passed": 62,
+      "skipped": 0
+    },
+    "chromium": {
+      "passed": 38,
+      "flaky": 0,
+      "total": 39,
+      "skipped": 1,
+      "retries": 0,
+      "failed": 0,
+      "skippedTest": "Captures de livraison facultatives",
+      "seconds": 54.5
+    },
+    "bundles": [
+      {
+        "name": "index-D513YeMT.js",
+        "gzipKB": 105.04,
+        "kB": 353.54
+      },
+      {
+        "name": "index-CUUsjZVW.css",
+        "gzipKB": 27.07,
+        "kB": 132.61
+      }
+    ],
+    "cacheVersion": "48a969d4c99820384c5e",
+    "precacheResources": 16
+  },
+  "summary": {
+    "states": 30,
+    "violationRuleOccurrences": 0,
+    "statesWithIncomplete": 30,
+    "incompleteRuleOccurrences": 30,
+    "uniqueIncompleteRuleTypes": 1,
+    "incompleteNodeOccurrences": 574,
+    "nonContrastIncompleteRuleOccurrences": 0,
+    "ariaProhibitedAttrIncompleteOccurrences": 0
+  },
+  "incompleteRules": [
+    {
+      "id": "color-contrast",
+      "stateOccurrences": 30,
+      "nodeOccurrences": 574,
+      "uniqueTargets": [
+        ".active > b",
+        ".active > span",
+        ".brand-word > small",
+        ".brand-word > strong",
+        ".brand-word > strong > span",
+        ".detail-badges > .blue.badge",
+        ".detail-badges > .slate.priority",
+        ".detail-badges > .subtle-chip",
+        ".detail-footer > div:nth-child(2) > .primary",
+        ".detail-tabs > button:nth-child(1)",
+        ".detail-tabs > button:nth-child(2)",
+        ".detail-tabs > button:nth-child(3)",
+        ".detail-title > h2",
+        ".footer-mark",
+        ".form-errors > strong",
+        ".form-kind > button[type=\"button\"]:nth-child(2) > span",
+        ".form-section-heading:nth-child(2) > small",
+        ".form-section-heading:nth-child(2) > span",
+        ".form-section-heading:nth-child(4) > span",
+        ".global-search-footer > span:nth-child(1)",
+        ".global-search-label",
+        ".global-search-result-meta > .blue.badge",
+        ".global-search-result-meta > .green.badge",
+        ".guide-link > span",
+        ".hero-button",
+        ".hero-copy > p",
+        ".hero-eyebrow",
+        ".hero-title-mobile",
+        ".hero-title-mobile > em",
+        ".hero-title-wide",
+        ".hero-title-wide > em",
+        ".institution-switch > div:nth-child(2) > small",
+        ".institution-switch > div:nth-child(2) > span",
+        ".institution-switch > div:nth-child(2) > strong",
+        ".login-capabilities > div:nth-child(1) > span",
+        ".login-capabilities > div:nth-child(1) > span > small",
+        ".login-capabilities > div:nth-child(2) > span",
+        ".login-capabilities > div:nth-child(3) > span",
+        ".login-editorial > p",
+        ".login-enter",
+        ".login-institution > small",
+        ".login-institution > span",
+        ".login-institution > strong",
+        ".login-intro",
+        ".login-no-credentials",
+        ".login-overline",
+        ".login-paper-heading > span",
+        ".login-paper-heading > span > small",
+        ".login-paper-state > span:nth-child(2)",
+        ".login-profile-avatar",
+        ".login-trace-card > div > small",
+        ".login-trace-card > div > strong",
+        ".login-vision-footer > span:nth-child(2)",
+        ".notice > div",
+        ".observations > p",
+        ".presentation-download-sidebar > .presentation-label > strong",
+        ".presentation-format",
+        ".presentation-label > small",
+        ".presentation-label > strong",
+        ".primary > span",
+        ".profile > span:nth-child(2) > small",
+        ".profile > span:nth-child(2) > strong",
+        ".pwa-install-button > span",
+        ".selected > span",
+        ".sidebar-status > span:nth-child(2)",
+        ".trend-day[role=\"group\"]:nth-child(1) > span[aria-hidden=\"true\"]",
+        ".trend-day[role=\"group\"]:nth-child(2) > span[aria-hidden=\"true\"]",
+        ".trend-day[role=\"group\"]:nth-child(3) > span[aria-hidden=\"true\"]",
+        ".trend-day[role=\"group\"]:nth-child(4) > span[aria-hidden=\"true\"]",
+        ".trend-day[role=\"group\"]:nth-child(5) > span[aria-hidden=\"true\"]",
+        ".trend-day[role=\"group\"]:nth-child(6) > span[aria-hidden=\"true\"]",
+        ".trend-day[role=\"group\"]:nth-child(7) > span[aria-hidden=\"true\"]",
+        ".visual-caption",
+        "#_r_0_",
+        "#_r_1_ > div > p",
+        "#_r_1_ > div > strong",
+        "#_r_3_-assignee",
+        "#_r_3_-channel",
+        "#_r_3_-institutionId",
+        "#_r_3_-owner-help",
+        "#_r_3_-recipient",
+        "#_r_3_-sender",
+        "#_r_3_-sender-error",
+        "#_r_3_-service",
+        "#_r_3_-subject",
+        "#_r_3_-subject-error",
+        "#_r_5_-count > strong",
+        "#_r_5_-hint",
+        "#_r_5_-input",
+        "#login-vision-title",
+        "a[href$=\"#_r_3_-sender\"]",
+        "a[href$=\"#_r_3_-subject\"]",
+        "a[href$=\"#/analytics\"] > span",
+        "a[href$=\"#/audit\"] > span",
+        "a[href$=\"#/dashboard\"] > span",
+        "a[href$=\"#/documents\"] > span",
+        "a[href$=\"#/entrant\"] > b",
+        "a[href$=\"#/entrant\"] > span",
+        "a[href$=\"#/institutions\"] > span",
+        "a[href$=\"#/settings\"] > span",
+        "a[href$=\"#/sortant\"] > span",
+        "a[href$=\"#/validation\"] > i",
+        "a[href$=\"#/validation\"] > span",
+        "a[href$=\"#/workflow\"] > span",
+        "b",
+        "button[type=\"button\"]:nth-child(3) > b",
+        "button[type=\"submit\"]",
+        "div:nth-child(1) > .nav-label",
+        "div:nth-child(1) > dd",
+        "div:nth-child(2) > dd",
+        "div:nth-child(2) > dt",
+        "div:nth-child(2) > span > small",
+        "div:nth-child(3) > dd",
+        "div:nth-child(3) > dt",
+        "div:nth-child(3) > span > small",
+        "div:nth-child(4) > dd",
+        "div:nth-child(4) > dt",
+        "div:nth-child(5) > dd",
+        "div:nth-child(5) > dt",
+        "div:nth-child(6) > dd",
+        "div:nth-child(6) > dt",
+        "div:nth-child(8) > .nav-label",
+        "div:nth-child(8) > dd",
+        "div:nth-child(8) > dt",
+        "em",
+        "label",
+        "label[for=\"_r_3_-channel\"]",
+        "label[for=\"_r_3_-institutionId\"]",
+        "label[for=\"_r_3_-recipient\"]",
+        "label[for=\"_r_3_-sender\"]",
+        "label[for=\"_r_3_-subject\"]",
+        "li:nth-child(1) > .global-search-result[type=\"button\"] > .global-search-result-content > .global-search-result-heading > .global-search-kind",
+        "li:nth-child(1) > .global-search-result[type=\"button\"] > .global-search-result-content > .global-search-result-heading > .global-search-reference",
+        "li:nth-child(1) > .global-search-result[type=\"button\"] > .global-search-result-content > .global-search-result-meta > .global-search-date",
+        "li:nth-child(1) > .global-search-result[type=\"button\"] > .global-search-result-content > .global-search-result-meta > .slate.priority",
+        "li:nth-child(1) > .global-search-result[type=\"button\"] > .global-search-result-content > .global-search-service > span",
+        "li:nth-child(1) > .global-search-result[type=\"button\"] > .global-search-result-content > .global-search-subject",
+        "li:nth-child(2) > .global-search-result[type=\"button\"] > .global-search-result-content > .global-search-result-heading > .global-search-kind",
+        "li:nth-child(2) > .global-search-result[type=\"button\"] > .global-search-result-content > .global-search-result-heading > .global-search-reference",
+        "li:nth-child(2) > .global-search-result[type=\"button\"] > .global-search-result-content > .global-search-result-meta > .global-search-date",
+        "li:nth-child(2) > .global-search-result[type=\"button\"] > .global-search-result-content > .global-search-result-meta > .slate.priority",
+        "li:nth-child(2) > .global-search-result[type=\"button\"] > .global-search-result-content > .global-search-service > span",
+        "li:nth-child(2) > .global-search-result[type=\"button\"] > .global-search-result-content > .global-search-subject",
+        "select",
+        "span:nth-child(2) > small",
+        "strong > span"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "name": "connexion et action survolée",
+      "theme": "light",
+      "width": 1440,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 24,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 31
+        }
+      ]
+    },
+    {
+      "name": "tableau de bord",
+      "theme": "light",
+      "width": 1440,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 26,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 41
+        }
+      ]
+    },
+    {
+      "name": "registre et états",
+      "theme": "light",
+      "width": 1440,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 28,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 29
+        }
+      ]
+    },
+    {
+      "name": "formulaire et erreurs",
+      "theme": "light",
+      "width": 1440,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 23,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 20
+        }
+      ]
+    },
+    {
+      "name": "recherche",
+      "theme": "light",
+      "width": 1440,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 21,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 13
+        }
+      ]
+    },
+    {
+      "name": "fiche après recherche",
+      "theme": "light",
+      "width": 1440,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 19,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 15
+        }
+      ]
+    },
+    {
+      "name": "statistiques et graphiques",
+      "theme": "light",
+      "width": 1440,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 28,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 35
+        }
+      ]
+    },
+    {
+      "name": "connexion et action survolée",
+      "theme": "dark",
+      "width": 390,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 24,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 17
+        }
+      ]
+    },
+    {
+      "name": "tableau de bord",
+      "theme": "dark",
+      "width": 390,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 24,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 14
+        }
+      ]
+    },
+    {
+      "name": "registre et états",
+      "theme": "dark",
+      "width": 390,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 23,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 3
+        }
+      ]
+    },
+    {
+      "name": "formulaire et erreurs",
+      "theme": "dark",
+      "width": 390,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 23,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 17
+        }
+      ]
+    },
+    {
+      "name": "recherche",
+      "theme": "dark",
+      "width": 390,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 22,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 18
+        }
+      ]
+    },
+    {
+      "name": "fiche après recherche",
+      "theme": "dark",
+      "width": 390,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 19,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 17
+        }
+      ]
+    },
+    {
+      "name": "statistiques et graphiques",
+      "theme": "dark",
+      "width": 390,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 26,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 9
+        }
+      ]
+    },
+    {
+      "name": "redistribution à 320 pixels CSS",
+      "theme": "dark",
+      "width": 390,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 26,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 8
+        }
+      ]
+    },
+    {
+      "name": "connexion et action survolée",
+      "theme": "dark",
+      "width": 1440,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 24,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 30
+        }
+      ]
+    },
+    {
+      "name": "tableau de bord",
+      "theme": "dark",
+      "width": 1440,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 26,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 41
+        }
+      ]
+    },
+    {
+      "name": "registre et états",
+      "theme": "dark",
+      "width": 1440,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 28,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 29
+        }
+      ]
+    },
+    {
+      "name": "formulaire et erreurs",
+      "theme": "dark",
+      "width": 1440,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 23,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 20
+        }
+      ]
+    },
+    {
+      "name": "recherche",
+      "theme": "dark",
+      "width": 1440,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 21,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 13
+        }
+      ]
+    },
+    {
+      "name": "fiche après recherche",
+      "theme": "dark",
+      "width": 1440,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 19,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 15
+        }
+      ]
+    },
+    {
+      "name": "statistiques et graphiques",
+      "theme": "dark",
+      "width": 1440,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 28,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 35
+        }
+      ]
+    },
+    {
+      "name": "connexion et action survolée",
+      "theme": "light",
+      "width": 390,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 24,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 18
+        }
+      ]
+    },
+    {
+      "name": "tableau de bord",
+      "theme": "light",
+      "width": 390,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 24,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 14
+        }
+      ]
+    },
+    {
+      "name": "registre et états",
+      "theme": "light",
+      "width": 390,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 23,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 3
+        }
+      ]
+    },
+    {
+      "name": "formulaire et erreurs",
+      "theme": "light",
+      "width": 390,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 23,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 17
+        }
+      ]
+    },
+    {
+      "name": "recherche",
+      "theme": "light",
+      "width": 390,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 22,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 18
+        }
+      ]
+    },
+    {
+      "name": "fiche après recherche",
+      "theme": "light",
+      "width": 390,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 19,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 17
+        }
+      ]
+    },
+    {
+      "name": "statistiques et graphiques",
+      "theme": "light",
+      "width": 390,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 26,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 9
+        }
+      ]
+    },
+    {
+      "name": "redistribution à 320 pixels CSS",
+      "theme": "light",
+      "width": 390,
+      "axeVersion": "4.14.1",
+      "violationRules": 0,
+      "passedRules": 26,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 8
+        }
+      ]
+    }
+  ],
+  "interpretation": "Automated axe WCAG tag checks report zero violations. Only color-contrast remains incomplete and requires manual review. No incomplete ARIA rules remain.",
+  "publication": {
+    "verifiedAtUtc": "2026-12-03T23:09:37.5825635Z",
+    "commit": "e74c5c223b8e838f742571114c73967e9c3417ff",
+    "runId": 47223912772,
+    "runUrl": "https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47223912772",
+    "event": "push",
+    "conclusion": "success",
+    "buildJobId": 144673044973,
+    "buildConclusion": "success",
+    "deployJobId": 144674141881,
+    "deployConclusion": "success",
+    "deploymentSucceededAtUtc": "2026-12-03T23:07:01.2607932Z",
+    "publicUrl": "https://propheticpowerfulman.github.io/SIGCP/",
+    "pagesBuildVersion": "e74c5c223b8e838f742571114c73967e9c3417ff",
+    "nodePassed": 62,
+    "chromiumPassed": 38,
+    "chromiumSkipped": 1,
+    "chromiumFlaky": 0,
+    "chromiumRetries": 0,
+    "auditVulnerabilities": 0,
+    "pagesArtifactId": 15781269922,
+    "pagesArtifactBytes": 4723360,
+    "pagesArtifactDigest": "sha256:2737bf3e1ec6da9c919d858652ede060fca4cc50c197f55aa0c34c11e7dac015",
+    "reportArtifactId": 15783496121,
+    "reportArtifactBytes": 285369,
+    "reportArtifactDigest": "sha256:659f25ffdb8eb4e07ee36df6d2afc83b57d002f4df6f2feea9e78bc6916e9240",
+    "publicHttpAndBrowserVerification": "Handled separately by parent agent"
+  },
+  "countingNote": "Incomplete counts are occurrences across audited states, not a count of distinct controls. Per-rule unique targets are retained in incompleteRules.",
+  "history": [
+    {
+      "label": "Historical PR 8 evidence before semantic correction",
+      "source": {
+        "repository": "PropheticPowerfulMan/SIGCP",
+        "pullRequest": 8,
+        "head": "9ac334f61d5f65ae79b32be0410364cc40338fe4",
+        "runId": 47222079193,
+        "runUrl": "https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47222079193",
+        "conclusion": "success",
+        "buildJobId": 144666833404,
+        "deployJobId": 144668176155,
+        "deployConclusion": "skipped",
+        "reportArtifactId": 15782708503,
+        "reportArtifactUrl": "https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47222079193/artifacts/15782708503",
+        "reportArtifactBytes": 311222,
+        "reportArtifactSha256": "f8e52911d9e5862beb13065c87f0a58ad8959e03e9e84cb505ea11e6066973c0",
+        "downloadedBytes": 311222,
+        "downloadedSha256": "f8e52911d9e5862beb13065c87f0a58ad8959e03e9e84cb505ea11e6066973c0",
+        "artifactDigestMatches": true,
+        "sourceEntries": [
+          {
+            "path": "test-results/accessibility-accessibilit-1316d-s-de-travail-·-light-·-1440/accessibility.json",
+            "bytes": 48761
+          },
+          {
+            "path": "test-results/accessibility-accessibilit-903c9-rs-de-travail-·-dark-·-1440/accessibility.json",
+            "bytes": 48547
+          },
+          {
+            "path": "test-results/accessibility-accessibilit-88694-urs-de-travail-·-dark-·-390/accessibility.json",
+            "bytes": 29947
+          },
+          {
+            "path": "test-results/accessibility-accessibilit-ba08b-rs-de-travail-·-light-·-390/accessibility.json",
+            "bytes": 30162
+          }
+        ]
+      },
+      "ci": {
+        "npmAuditVulnerabilities": 0,
+        "node": {
+          "passed": 62,
+          "total": 62,
+          "skipped": 0,
+          "failed": 0
+        },
+        "chromium": {
+          "skipped": 1,
+          "total": 39,
+          "skippedTest": "Captures de livraison facultatives",
+          "flaky": 0,
+          "failed": 0,
+          "passed": 38
+        },
+        "bundles": [
+          {
+            "name": "index-B8VhDZkq.js",
+            "kB": 353.52,
+            "gzipKB": 105.04
+          },
+          {
+            "name": "index-CUUsjZVW.css",
+            "kB": 132.61,
+            "gzipKB": 27.07
+          }
+        ],
+        "cacheVersion": "15c2df7da2eb28220da4",
+        "precacheResources": 16
+      },
+      "summary": {
+        "states": 30,
+        "violationRuleOccurrences": 0,
+        "statesWithIncomplete": 30,
+        "incompleteRuleOccurrences": 34,
+        "uniqueIncompleteRuleTypes": 2,
+        "incompleteNodeOccurrences": 578
+      },
+      "incompleteRules": [
+        {
+          "id": "aria-prohibited-attr",
+          "stateOccurrences": 4,
+          "nodeOccurrences": 4.0
+        },
+        {
+          "id": "color-contrast",
+          "stateOccurrences": 30,
+          "nodeOccurrences": 574.0
+        }
+      ],
+      "relatedPublication": {
+        "verifiedAtUtc": "2026-12-03T23:03:32.6548008Z",
+        "mergeSha": "87776c96fca1cb80309f8a403caa88b322fc16fd",
+        "runId": 47223001313,
+        "runUrl": "https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47223001313",
+        "event": "push",
+        "conclusion": "success",
+        "buildJobId": 144669902604,
+        "buildConclusion": "success",
+        "deployJobId": 144671333511,
+        "deployConclusion": "success",
+        "deploymentSucceededAtUtc": "2026-12-03T23:02:05.5324102Z",
+        "publicUrl": "https://propheticpowerfulman.github.io/SIGCP/",
+        "nodePassed": 62,
+        "chromiumPassed": 38,
+        "chromiumSkipped": 1,
+        "chromiumFlaky": 0,
+        "chromiumRetries": 0,
+        "auditVulnerabilities": 0,
+        "pagesArtifactId": 15781124743,
+        "pagesArtifactBytes": 4723355,
+        "pagesArtifactDigest": "sha256:8c671e7852b937f3afea1960c991de0d979bacb242237e8083d68eec5c68bfd5",
+        "reportArtifactId": 15782864168,
+        "reportArtifactBytes": 286385,
+        "reportArtifactDigest": "sha256:72d03a48ca930538a5cf4eed2c57e8dac9edd8254a4734a64cfa8fb0f33ad9dc",
+        "publicHttpAndBrowserVerification": "Handled separately by parent agent"
+      }
+    }
+  ],
+  "semanticCorrection": {
+    "selector": ".detail-tabs",
+    "role": "group",
+    "nonContrastIncompleteGate": "passed",
+    "priorAriaProhibitedAttrIncompleteOccurrences": 4,
+    "finalAriaProhibitedAttrIncompleteOccurrences": 0
+  }
+}

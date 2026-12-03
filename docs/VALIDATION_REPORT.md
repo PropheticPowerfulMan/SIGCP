@@ -1,6 +1,30 @@
 # Rapport de validation · IMPERIUM RDC
 
-## Mise à jour 0.6.1 — 3 décembre 2026
+## Livraison 0.7 · confort quotidien et accessibilité
+
+Version 0.7 publiée et vérifiée : palette mate pour le travail quotidien, contrastes contrôlés, noms accessibles cohérents et navigation au clavier consolidée. Le [run principal](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47223912772) réussit 62 tests Node et 38 parcours Chromium sans reprise ; une capture facultative est ignorée. Audit npm : 0 vulnérabilité signalée. Les quatre parcours axe analysent 30 états dans les deux thèmes, à 1440/390 pixels et jusqu’à 320 pixels CSS.
+
+La source finale `e74c5c223b8e838f742571114c73967e9c3417ff` réunit la PR 8 et un correctif du groupe ARIA de la fiche, tête de PR `9ac334f61d5f65ae79b32be0410364cc40338fe4`. Le [run PR final](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47222079193) et le [run principal](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47223912772) réussissent. Les premières exécutions de revue ont servi à corriger les noms accessibles, la taille des liens d’erreur et une assertion du profil ; elles ne sont pas présentées comme validations réussies.
+
+| Contrôle actuel | Résultat |
+| --- | --- |
+| Node / audit / build strict | 62 réussis, audit 0 vulnérabilité, build réussi |
+| Chromium complet | 38 réussis sans reprise, zéro échec/flaky, une capture optionnelle ignorée |
+| Axe 4.14.1 | Quatre parcours, 30 états ; zéro violation sur les tags WCAG A/AA contrôlés ; aucune incertitude structurelle restante ; seuls les contrastes incomplets sont conservés pour revue humaine |
+| Contrastes | 110 contextes calculés, zéro échec requis ; minima texte courant secondaire clair 4,92 / sombre 5,55 ; graphiques barres/piste clair au moins 3,23, sombre 3,54 |
+| Revue locale | 26 états, dix captures, ordinateur clair/sombre, téléphone clair et tablette sombre ; focus, redistribution, texte espacé et couleurs forcées |
+| Public | 19 URL HTTP 200/MIME et SHA-256 conformes au dist ; coque PWA, thèmes, meta theme-color, emblème original et recherche hors connexion contrôlés |
+| Cache / bundles | 48a969d4c99820384c5e, 16 ressources ; index-D513YeMT.js / index-CUUsjZVW.css |
+
+La revue visuelle générale est attribuée au build `5cda2f1`. Les modifications suivantes concernent les noms accessibles, la protection du focus et le texte du rail pour les lecteurs d’écran ; elles sont validées par la CI finale. Deux captures complémentaires et trois états de bouton contrôlent également les couleurs sombres finales et les effets atténués. Le test ciblé local du profil Autorité réussit également sans reprise (29,1 s de scénario, 1,1 min d’exécution). Les résultats locaux ne sont pas additionnés aux comptes CI.
+
+Les filigranes, pseudo-éléments et dégradés provoquent des résultats incomplets de contraste dans axe. Ils ne sont pas supprimés du rapport ni assimilés à des réussites ; la revue humaine et le calcul des couples documentés les complètent. Les limites détaillées figurent dans le référentiel. Aucun audit complet avec lecteurs d’écran, aucune installation physique universelle, aucune certification ISO/WCAG globale ni homologation de production n’en sont déduits.
+
+[Référentiel et méthode](ACCESSIBILITY.md) · [Contrastes](proofs/v07-contrast-proof.json) · [Analyse axe CI](proofs/v07-ci-accessibility-proof.json) · [Revue visuelle](proofs/v07-visual-proof.json) · [Fichiers publics](proofs/v07-public-assets-proof.json) · [PWA publique](proofs/v07-public-browser-proof.json).
+
+Le PDF public 0.6 de 35 pages est conservé à l’identique (4 420 731 octets, SHA-256 `a2dc0448b6d2d13a7df712210343aa53a7987b2d126fa64f5845a35eab5b0a69`). Il ne constitue pas une capture de la palette actuelle.
+
+## Historique 0.6.1 — 3 décembre 2026
 
 Filigranes RDC adaptés du traitement SIGA, avec le JPG original déjà intégré. La recette locale réussit sur 47 états et cinq configurations : ordinateur/téléphone en clair et sombre, tablette en sombre. Six captures ont été relues ; leurs métadonnées sont archivées et les fichiers de recette sont conservés dans l’espace local. Les commandes, le focus, les champs opaques, l’absence de débordement et le masquage impression/couleurs forcées sont contrôlés.
 
