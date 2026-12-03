@@ -1,0 +1,111 @@
+/* SIGA's institutional watermark treatment, using the identical original seal.
+   Only decorative layers are blended; text, inputs and status colours stay opaque. */
+@media screen {
+  :root{
+    --rdc-watermark-image:url('/brand/emblem-presidence.jpg');
+    --rdc-watermark-opacity:.06;
+    --rdc-watermark-filter:grayscale(.65);
+    --rdc-watermark-blend:multiply;
+    --rdc-surface-opacity:82%;
+  }
+  [data-theme=dark]{
+    --rdc-watermark-opacity:.05;
+    --rdc-watermark-filter:invert(1) grayscale(1);
+    --rdc-watermark-blend:screen;
+    --rdc-surface-opacity:88%;
+  }
+  .app{--rdc-watermark-rail:268px}
+  .app.is-collapsed{--rdc-watermark-rail:78px}
+  .workspace{position:relative;isolation:isolate}
+  .workspace::before,.rdc-watermark{
+    background-image:var(--rdc-watermark-image);
+    background-repeat:no-repeat;
+    background-position:center;
+    background-size:contain;
+    border-radius:50%;
+    opacity:var(--rdc-watermark-opacity);
+    filter:var(--rdc-watermark-filter);
+    mix-blend-mode:var(--rdc-watermark-blend);
+    pointer-events:none;
+    user-select:none;
+    -webkit-user-select:none;
+    z-index:-1;
+  }
+  .workspace::before{
+    content:'';
+    position:fixed;
+    left:calc((100vw + var(--rdc-watermark-rail))/2);
+    top:calc(50dvh + 36px);
+    width:min(660px,calc(100vw - var(--rdc-watermark-rail) - 64px),calc(100dvh - 136px));
+    aspect-ratio:1;
+    transform:translate(-50%,-50%);
+  }
+  .workspace :where(.panel,.filter-panel,.metric){
+    background-color:color-mix(in srgb,var(--panel) var(--rdc-surface-opacity),transparent);
+  }
+  .workspace .mail-card:where(:not(:hover)){
+    background-color:color-mix(in srgb,var(--panel) var(--rdc-surface-opacity),transparent);
+  }
+
+  /* Every native dialog has its own decoration inside the top layer.
+     The dialog itself has no transform/filter: button-feedback portals stay fixed. */
+  .modal,.notification-panel{isolation:isolate}
+  .rdc-window-watermark{
+    position:absolute;
+    inset:82px 12% 24px;
+    max-width:460px;
+    max-height:460px;
+    margin:auto;
+  }
+  .modal-wide>.rdc-window-watermark{
+    inset-inline:14%;
+    max-width:620px;
+    max-height:620px;
+  }
+  .notification-panel>.rdc-window-watermark{
+    inset:60px 14% 18px;
+    max-width:170px;
+    max-height:170px;
+  }
+
+  :where(.login-access-inner,.login-vision-content){position:relative;isolation:isolate}
+  .rdc-login-watermark{
+    position:absolute;
+    left:50%;
+    top:16%;
+    width:min(460px,86%);
+    aspect-ratio:1;
+    transform:translateX(-50%);
+    opacity:.052;
+  }
+  [data-theme=dark] .rdc-login-watermark{opacity:.045}
+  .rdc-vision-watermark{
+    position:absolute;
+    left:-40px;
+    top:14%;
+    width:min(480px,90%);
+    aspect-ratio:1;
+    opacity:.045;
+    filter:invert(1) grayscale(1);
+    mix-blend-mode:screen;
+  }
+  @media(min-width:761px) and (max-width:1180px){
+    .app:not(.is-collapsed){--rdc-watermark-rail:245px}
+  }
+  @media(max-width:760px){
+    .app,.app.is-collapsed{--rdc-watermark-rail:0px}
+    .workspace::before{width:min(460px,calc(100vw - 28px),calc(100dvh - 120px))}
+    .rdc-login-watermark{width:min(330px,86%);top:15%}
+    .rdc-vision-watermark{width:min(330px,88%);left:-28px;top:18%}
+    .rdc-window-watermark{inset-block:78px 20px}
+  }
+}
+@media print{
+  .rdc-watermark{display:none!important}
+  .workspace::before{content:none!important}
+}
+@media(forced-colors:active){
+  .rdc-watermark{display:none!important}
+  .workspace::before{content:none!important}
+  .workspace :where(.panel,.filter-panel,.metric),.workspace .mail-card:where(:not(:hover)){background-color:var(--panel)}
+}
