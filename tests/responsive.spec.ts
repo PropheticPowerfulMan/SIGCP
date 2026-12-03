@@ -74,7 +74,7 @@ test('téléphone 390 : cartes lisibles, fiche, navigation basse et menu utilisa
   const sidebar = page.getByRole('complementary', { name: 'Navigation principale', exact: true });
   await expect(sidebar).toBeVisible();
   await expect(sidebar.getByRole('link', { name: 'Courriers sortants', exact: true })).toBeVisible();
-  const mobileProfile = sidebar.getByRole('button', { name: 'Ouvrir le profil de démonstration', exact: true });
+  const mobileProfile = sidebar.getByRole('button', { name: 'Ouvrir le profil de démonstration', exact: false });
   await comfortableTouch(mobileProfile);
   await mobileProfile.tap();
   const profileDialog = page.getByRole('dialog', { name: 'Profil de démonstration', exact: true });

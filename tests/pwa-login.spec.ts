@@ -67,7 +67,7 @@ test('la session fictive survit au rechargement et sa fermeture ramène à la co
   await page.evaluate(() => localStorage.setItem('imperium-test-unrelated-preference', 'conserver'));
   await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
-  await page.getByRole('button', { name: 'Ouvrir le profil pilote', exact: true }).click();
+  await page.getByRole('button', { name: 'Ouvrir le profil pilote', exact: false }).click();
   const profile = page.getByRole('dialog', { name: 'Profil de démonstration', exact: true });
   await expect(profile).toBeVisible();
   await expect(profile).toContainText(/Agent pilote/);

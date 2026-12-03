@@ -20,10 +20,10 @@ for (const theme of ['light', 'dark'] as const) {
         summaries.push(summary);
         await writeFile(info.outputPath('accessibility.json'), JSON.stringify(summaries, null, 2));
         await info.attach('accessibilité — ' + name, { body: JSON.stringify(summary, null, 2), contentType: 'application/json' });
-        expect.soft(result.violations, JSON.stringify(summary.violations, null, 2)).toEqual([]);
+        expect.soft(summary.violations, JSON.stringify(summary.violations, null, 2)).toEqual([]);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
       }
-      await page.goto('./#/login');
+      await page.goto('./#/login', { waitUntil: 'domcontentloaded' });
       const enter = page.getByRole('button', { name: 'Ouvrir la démonstration', exact: true });
       await enter.hover();
       await audit('connexion et action survolée');
@@ -42,6 +42,7 @@ for (const theme of ['light', 'dark'] as const) {
       await audit('formulaire et erreurs');
       await form.getByRole('button', { name: 'Fermer la fenêtre', exact: true }).click();
       await expect(create).toBeFocused();
+      await expect(create).toBeInViewport({ ratio: 1 });
       const searchTrigger = page.getByRole('button', { name: 'Ouvrir la recherche globale', exact: true });
       await searchTrigger.click();
       const search = page.getByRole('dialog', { name: 'Recherche globale', exact: true });
@@ -54,6 +55,7 @@ for (const theme of ['light', 'dark'] as const) {
       await audit('fiche après recherche');
       await detail.getByRole('button', { name: 'Fermer la fenêtre', exact: true }).click();
       await expect(searchTrigger).toBeFocused();
+      await expect(searchTrigger).toBeInViewport({ ratio: 1 });
       await page.evaluate(() => { location.hash = '/analytics'; });
       await expect(page.getByRole('heading', { level: 1 })).toContainText('Synthèses');
       await audit('statistiques et graphiques');

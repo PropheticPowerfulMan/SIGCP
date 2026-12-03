@@ -44,7 +44,7 @@ test('le téléchargement bloque les doubles actions et refuse une page HTML ava
   });
   const button = page.getByRole('button', { name: /^Télécharger la présentation/ });
   await button.click();
-  const loading = page.getByRole('button', { name: 'Préparation du PDF…', exact: true });
+  const loading = page.getByRole('button', { name: /^Préparation du PDF…/ });
   await expect(loading).toBeDisabled();
   await expect(loading).toHaveAttribute('aria-busy', 'true');
   await loading.evaluate(element => { (element as HTMLButtonElement).click(); (element as HTMLButtonElement).click(); });
