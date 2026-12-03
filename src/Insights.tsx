@@ -132,7 +132,7 @@ export function Analytics({ items, onService }: AnalyticsProps) {
       <section className="panel" aria-labelledby="completion-title">
         <div className="panel-heading"><div><span className="section-overline">AVANCEMENT DES DOSSIERS</span><h3 id="completion-title">Du courrier à l’aboutissement</h3><p>Une mesure calculée sur le registre courant</p></div><CheckCheck size={22} aria-hidden="true" /></div>
         <div className="completion-visual">
-          <div className="completion-ring" role="img" aria-label={`${stats.completionRate} pour cent des dossiers ont terminé leur traitement : ${stats.completed} sur ${stats.total}.`} style={{ background: `conic-gradient(var(--gold, #c5a761) 0% ${stats.completionRate}%, var(--line, #e8edf2) ${stats.completionRate}% 100%)` }}>
+          <div className="completion-ring" role="img" aria-label={`${stats.completionRate} pour cent des dossiers ont terminé leur traitement : ${stats.completed} sur ${stats.total}.`} style={{ background: `conic-gradient(var(--chart-three) 0% ${stats.completionRate}%, var(--chart-track) ${stats.completionRate}% 100%)` }}>
             <div><strong>{stats.completionRate}<span>%</span></strong><small>de traitement terminé</small></div>
           </div>
           <div className="completion-legend"><span><i className="legend-gold" /><strong>{stats.completed}</strong> terminés</span><span><i className="legend-blue" /><strong>{stats.inProgress}</strong> en cours</span></div>

@@ -43,7 +43,7 @@ test('téléphone 390 : cartes lisibles, fiche, navigation basse et menu utilisa
   await enterDemo(page);
   const quick = page.getByRole('navigation', { name: 'Accès rapides', exact: true });
   await expect(quick).toBeVisible();
-  for (const name of ['Aller à Accueil', 'Aller à Courriers', 'Aller à Validation', 'Afficher toutes les rubriques']) {
+  for (const name of ['Aller à Accueil', 'Aller à Courriers', 'Aller à Validation', 'Menu — afficher toutes les rubriques']) {
     await comfortableTouch(quick.getByRole('button', { name, exact: true }));
   }
   for (const name of ['Nouveau courrier', 'Ouvrir le menu', 'Ouvrir les notifications']) {
@@ -70,7 +70,7 @@ test('téléphone 390 : cartes lisibles, fiche, navigation basse et menu utilisa
   await expect(detail).toHaveCount(0);
   await quick.getByRole('button', { name: 'Aller à Validation', exact: true }).tap();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Centre de validation');
-  await quick.getByRole('button', { name: 'Afficher toutes les rubriques', exact: true }).tap();
+  await quick.getByRole('button', { name: 'Menu — afficher toutes les rubriques', exact: true }).tap();
   const sidebar = page.getByRole('complementary', { name: 'Navigation principale', exact: true });
   await expect(sidebar).toBeVisible();
   await expect(sidebar.getByRole('link', { name: 'Courriers sortants', exact: true })).toBeVisible();

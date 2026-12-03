@@ -53,7 +53,7 @@ export function PresentationDownload({ variant = 'card' }: { variant?: 'card' | 
   const label = state === 'loading' ? 'Préparation du PDF…' : 'Télécharger la présentation';
   const Icon = state === 'loading' ? LoaderCircle : state === 'error' ? TriangleAlert : state === 'ready' ? CheckCircle2 : compact ? FileText : Download;
   return <div className={'presentation-download-group presentation-' + variant} data-download-state={state}>
-    <button className={'presentation-download presentation-download-' + variant} type="button" disabled={state === 'loading'} aria-busy={state === 'loading'} aria-label={label} title={state === 'error' ? 'Le PDF n’a pas pu être chargé. Réessayez.' : compact || variant === 'sidebar' ? label : undefined} onClick={() => { void prepareDownload(); }}>
+    <button className={'presentation-download presentation-download-' + variant} type="button" disabled={state === 'loading'} aria-busy={state === 'loading'} aria-label={variant === 'card' ? undefined : label} title={state === 'error' ? 'Le PDF n’a pas pu être chargé. Réessayez.' : compact || variant === 'sidebar' ? label : undefined} onClick={() => { void prepareDownload(); }}>
       <span className="presentation-download-icon"><Icon size={compact ? 19 : 21} className={state === 'loading' ? 'button-spinner' : undefined} aria-hidden="true" /></span>
       <span className="presentation-label"><strong>{label}</strong>{variant === 'card' && <small>Le projet en images · Dossier PDF illustré</small>}</span>
       {variant === 'card' && <span className="presentation-format" aria-hidden="true">PDF</span>}

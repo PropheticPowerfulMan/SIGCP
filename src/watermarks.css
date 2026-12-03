@@ -3,16 +3,16 @@
 @media screen {
   :root{
     --rdc-watermark-image:url('/brand/emblem-presidence.jpg');
-    --rdc-watermark-opacity:.06;
+    --rdc-watermark-opacity:.035;
     --rdc-watermark-filter:grayscale(.65);
     --rdc-watermark-blend:multiply;
-    --rdc-surface-opacity:82%;
+    --rdc-surface-opacity:96%;
   }
   [data-theme=dark]{
-    --rdc-watermark-opacity:.05;
+    --rdc-watermark-opacity:.032;
     --rdc-watermark-filter:invert(1) grayscale(1);
     --rdc-watermark-blend:screen;
-    --rdc-surface-opacity:88%;
+    --rdc-surface-opacity:96%;
   }
   .app{--rdc-watermark-rail:268px}
   .app.is-collapsed{--rdc-watermark-rail:78px}
@@ -76,16 +76,16 @@
     width:min(460px,86%);
     aspect-ratio:1;
     transform:translateX(-50%);
-    opacity:.052;
+    opacity:.035;
   }
-  [data-theme=dark] .rdc-login-watermark{opacity:.045}
+  [data-theme=dark] .rdc-login-watermark{opacity:.03}
   .rdc-vision-watermark{
     position:absolute;
     left:-40px;
     top:14%;
     width:min(480px,90%);
     aspect-ratio:1;
-    opacity:.045;
+    opacity:.03;
     filter:invert(1) grayscale(1);
     mix-blend-mode:screen;
   }

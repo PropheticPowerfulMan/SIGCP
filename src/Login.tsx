@@ -129,7 +129,7 @@ export function Login({ onEnter, onInstall }: LoginProps) {
               <div className="login-trace-card"><span className="login-trace-icon"><GitBranch size={19} /></span><div><strong>Un parcours, une trace.</strong><small>Réception · Traitement · Archivage</small></div><span className="login-trace-check"><Check size={13} /></span></div>
             </div>
 
-            <div className="login-capabilities" aria-label="Parcours du pilote">
+            <div className="login-capabilities" role="group" aria-label="Parcours du pilote">
               <div><Inbox size={20} /><span>Courriers<small>Un registre organisé</small></span></div>
               <div><GitBranch size={20} /><span>Circuits<small>Des étapes lisibles</small></span></div>
               <div><Archive size={20} /><span>Archives<small>Une mémoire préservée</small></span></div>

@@ -6,7 +6,7 @@ export function MailCards({rows,onOpen,dateKind='due'}:{rows:Mail[];onOpen:(mail
  return <div className="mobile-correspondences">{rows.length ? <ul className="mail-card-list">{rows.map(mail => {
   const overdue = dateKind === 'due' && isOverdue(mail);
   const date = dateKind === 'received' ? mail.date : mail.dueDate;
-  return <li className="mail-card-item" key={mail.id}><button className="mail-card" type="button" aria-label={`Consulter ${mail.ref} : ${mail.subject}`} onClick={()=>onOpen(mail)}>
+  return <li className="mail-card-item" key={mail.id}><button className="mail-card" type="button" onClick={()=>onOpen(mail)}><span className="sr-only">Consulter </span>
    <span className="mail-card-top"><span className="reference">{mail.ref}</span><Priority value={mail.priority}/><ChevronRight size={18} aria-hidden="true"/></span>
    <strong className="mail-card-title">{mail.subject}</strong>
    <span className="mail-card-correspondent"><span>{mail.kind==='entrant'?'Entrant · De':'Sortant · À'}</span> {mail.kind==='entrant'?mail.sender:mail.recipient}</span>
