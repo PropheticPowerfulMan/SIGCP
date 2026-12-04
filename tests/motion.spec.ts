@@ -337,7 +337,10 @@ test('les boutons montrent un survol net et une vraie pression sur ordinateur et
     await input.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 }] });
     try {
       await expect.poll(() => touchEnter.evaluate(element => new DOMMatrixReadOnly(getComputedStyle(element).transform).m11)).toBeLessThanOrEqual(.975);
-    } finally { await input.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
+    } finally { await input.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] }); }
+    await expect(touchEnter).not.toHaveAttribute('data-action-pressed');
+    await expect.poll(() => touchEnter.evaluate(element => new DOMMatrixReadOnly(getComputedStyle(element).transform).m11)).toBe(1);
+    await touchEnter.tap();
     await expect(touchPage.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
     expect(await touchPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     await input.detach();
