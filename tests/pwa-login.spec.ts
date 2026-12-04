@@ -374,6 +374,7 @@ test('une activation dans un autre onglet attend la fin de la saisie et retrouve
     await form.getByLabel('Expéditeur fictif', { exact: false }).fill('Institution de recette mise à jour');
     other = await context.newPage();
     await other.goto(origin.url, { waitUntil: 'domcontentloaded' });
+    await other.getByRole('button', { name: OPEN_DEMO, exact: true }).click();
     await expect(other.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
     origin.publishNext();
     await discoverUpdate(other);

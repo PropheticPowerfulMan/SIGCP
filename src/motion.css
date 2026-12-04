@@ -35,6 +35,8 @@ html[data-motion=full] button:enabled:not([aria-disabled=true]):not([aria-busy=t
  html[data-motion=full] .sidebar{transition:transform 200ms var(--motion-ease),visibility 200ms}
  html[data-motion=full] .mobile-backdrop{animation:imperium-mobile-veil 160ms ease-out}
 }
+/* Match the hover rule's specificity so a held press remains visible. */
+html[data-motion=full] :is(button,.primary,.login-enter,.secondary):enabled:not([aria-disabled=true]):not([aria-busy=true]):active{transform:translateY(1px) scale(.97)}
 @keyframes imperium-navigation-mark{from{transform:scale(.5)}to{transform:scale(1)}}
 @keyframes imperium-feedback-confirm{from{transform:scale(.82)}to{transform:scale(1)}}
 @keyframes imperium-pending-border{0%,100%{box-shadow:0 0 0 0 var(--action-ring)}50%{box-shadow:0 0 0 4px var(--action-ring)}}
