@@ -77,6 +77,7 @@ td>small,.correspondent small,.document-row p,.timeline p,.setting-row p{font-si
 .metric-top>span:first-child{font-size:14px;line-height:1.6;color:var(--muted)}
 .metric-icon.blue{background:var(--info-bg);color:var(--info-ink)}.metric-icon.amber{background:var(--warning-bg);color:var(--warning-ink)}.metric-icon.green{background:var(--success-bg);color:var(--success-ink)}.metric-icon.red{background:var(--danger-bg);color:var(--danger-ink)}
 .page-heading p{color:var(--muted);font-size:14px}.detail-content{color:var(--muted)}.detail-grid dd{color:var(--ink);line-height:1.7}
+.readiness-panel li small{font-size:13px;line-height:1.6;color:var(--muted)}
 .primary,.login-enter{background:var(--primary);color:var(--on-primary);border:1px solid var(--primary-border);box-shadow:0 2px 7px #14263212}
 .primary:enabled:hover,.login-enter:enabled:hover{background:var(--primary-hover);border-color:var(--primary-border);color:var(--on-primary);box-shadow:var(--action-shadow);transform:translateY(-1px)}
 .primary:enabled:active,.login-enter:enabled:active{background:var(--primary-active)}

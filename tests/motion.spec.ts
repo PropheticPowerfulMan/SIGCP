@@ -101,18 +101,27 @@ test('les transitions préservent le focus et les ondes restent alignées dans l
   await expect(search.getByRole('searchbox')).toBeFocused();
   await expect(search).toHaveCSS('transform', 'none');
   await expect(search).toHaveCSS('filter', 'none');
+  await search.getByRole('searchbox').fill('pilote');
+  const results = search.locator('.global-search-results');
+  await expect(results).toBeVisible();
+  await expect.poll(() => results.evaluate(element => element.scrollHeight > element.clientHeight)).toBe(true);
   const close = search.getByRole('button', { name: 'Fermer la fenêtre', exact: true });
   type FeedbackSnapshot = {
     dx: number; dy: number; dw: number; dh: number; hidden: string | null;
     display: string; visibility: string; width: number; height: number; directChild: boolean;
   };
-  type FeedbackProbe = { snapshot: FeedbackSnapshot | null; scrollSeen: boolean; scrollY: number; removedAfterScroll: boolean };
+  type FeedbackProbe = { snapshot: FeedbackSnapshot | null; scrollSeen: boolean; scrollOffset: number; removedAfterScroll: boolean };
   await search.evaluate(dialog => {
-    const state: FeedbackProbe = { snapshot: null, scrollSeen: false, scrollY: 0, removedAfterScroll: false };
+    const list = dialog.querySelector<HTMLElement>('.global-search-results')!;
+    const state: FeedbackProbe = { snapshot: null, scrollSeen: false, scrollOffset: 0, removedAfterScroll: false };
     (window as Window & { __sigcpDialogWaveProbe?: FeedbackProbe }).__sigcpDialogWaveProbe = state;
     let tracked: HTMLElement | null = null;
-    const scrolled = () => { state.scrollY = scrollY; state.scrollSeen = scrollY > 0; };
-    window.addEventListener('scroll', scrolled, { once: true, passive: true });
+    const scrolled = (event: Event) => {
+      if (event.target !== list) return;
+      state.scrollOffset = list.scrollTop;
+      state.scrollSeen = state.scrollOffset > 0;
+    };
+    window.addEventListener('scroll', scrolled, { capture: true, passive: true });
     const observer = new MutationObserver(() => {
       const effect = dialog.querySelector<HTMLElement>(':scope > [data-action-effect]');
       if (!state.snapshot && effect) {
@@ -127,12 +136,12 @@ test('les transitions préservent le focus et les ondes restent alignées dans l
         };
         tracked = effect;
         // Capture and real scrolling stay in the browser, before the short wave expires.
-        requestAnimationFrame(() => window.scrollBy(0, 120));
+        requestAnimationFrame(() => { list.scrollTop = 120; });
       }
       if (tracked && !tracked.isConnected) {
         state.removedAfterScroll = state.scrollSeen;
         observer.disconnect();
-        window.removeEventListener('scroll', scrolled);
+        window.removeEventListener('scroll', scrolled, true);
       }
     });
     observer.observe(dialog, { childList: true, subtree: true });
@@ -153,9 +162,8 @@ test('les transitions préservent le focus et les ondes restent alignées dans l
   expect(geometry.height).toBeGreaterThan(0);
   expect(geometry.directChild).toBe(true);
   await expect.poll(() => page.evaluate(() => Boolean((window as Window & { __sigcpDialogWaveProbe?: FeedbackProbe }).__sigcpDialogWaveProbe?.removedAfterScroll))).toBe(true);
-  expect(await page.evaluate(() => (window as Window & { __sigcpDialogWaveProbe?: FeedbackProbe }).__sigcpDialogWaveProbe?.scrollY ?? 0)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => (window as Window & { __sigcpDialogWaveProbe?: FeedbackProbe }).__sigcpDialogWaveProbe?.scrollOffset ?? 0)).toBeGreaterThan(0);
   await expect(page.locator('[data-action-effect]')).toHaveCount(0);
-  await page.evaluate(() => window.scrollTo(0, 0));
   await close.click();
   await expect(search).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Ouvrir la recherche globale', exact: true })).toBeFocused();
