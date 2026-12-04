@@ -1,6 +1,26 @@
 # Rapport de validation · IMPERIUM RDC
 
-## Livraison 0.8 · mouvements et interactions
+## Livraison 0.9 · mise à jour obligatoire et effets perceptibles
+
+La version **0.9** est publiée : [CI principale](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47321988074), 62 tests Node et 46 parcours Chromium réussis, une capture facultative ignorée. Audit npm : zéro vulnérabilité signalée. Les six parcours Motion et les deux nouveaux cycles réels de mise à jour sont inclus dans ces 46 parcours.
+
+Source publiée `0d307ced850876afd2a810938ca20e6b1c4b55c2`, tête PR `c8744104d513f5883dfe9f93d2dc6b7f56d06b6f`. Build 145003515911, déploiement 145005122542, bundles index-BptMxh3Y.js / index-C_Sk3fHw.css, cache f3a75184cfd7386da03f. Les contrôles PR et main ne sont pas additionnés.
+
+Les cycles de service worker utilisent un serveur local isolé avec de vraies révisions de worker et de cache : détection automatique, fenêtre déjà en attente au rechargement, absence de fermeture par Échap ou fond, erreur d’activation injectée une fois puis reprise, activation hors connexion, conservation des données. Un deuxième onglet active le worker pendant la création d’un courrier ; la saisie est terminée, enregistrée puis retrouvée après l’actualisation du premier onglet. Les sessions restent propres à chaque onglet.
+
+Les six parcours Motion couvrent aussi la pression native sur ordinateur et via de vrais événements tactiles CDP, l’annulation et la navigation suivante. Le diagnostic initial a confirmé que le bouton recevait pointerdown/touchstart sans état CSS :active ; un état décoratif de pression suit désormais les événements réels et est retiré au relâchement, à l’annulation, au défilement, au retrait du contrôle, à la perte de fenêtre ou à la réduction. Les seuils n’ont pas été abaissés pour faire réussir le test.
+
+L’analyse axe du dialogue ouvert ne signale aucune violation automatisée ; le relevé local à 390px conserve une règle color-contrast incomplète sur cinq nœuds. Les quatre autres parcours axe continuent de couvrir 38 états de l’application. Les dégradés, pseudo-éléments et filigranes restent sujets à une revue humaine ; aucune certification globale n’est revendiquée.
+
+Six états de connexion/tableau de bord/paramètres et quatre vues du dialogue ont été capturés puis relus, à 1440 et 390px dans les deux thèmes. Ces captures de la première compilation 0.9 précèdent la correction du maintien de pression ; le rendu statique reste identique. La validation finale des pressions est celle de la CI ci-dessus.
+
+La recette publique compare 19 URL au dist par statut HTTP, MIME et SHA-256. Elle vérifie le numéro 0.9, la vraie compression du bouton, les trames natives de la prévisualisation 18px/480ms et 900ms, la préférence réduite conservée hors connexion puis le retour au mode complet, le PDF Range 206 et l’emblème original, avec cache HTTP désactivé.
+
+Les premiers runs PR sont conservés comme historique : deux échecs initiaux (pression masquée par le survol et session du nouvel onglet non ouverte dans le test), puis un échec tactile permettant d’isoler l’absence de :active. Les résultats finaux ne remplacent pas ces essais dans l’historique. Le dossier PDF public de 35 pages reste l’édition fonctionnelle 0.6.
+
+[Preuve publique](proofs/v09-public-proof.json) · [Livraison, CI et captures](proofs/v09-release-proof.json).
+
+## Historique 0.8 · mouvements et interactions
 
 La version 0.8 est publiée et contrôlée : [CI principale](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47281443087) avec 62 tests Node et 42 parcours Chromium réussis sans reprise, une capture facultative ignorée, audit npm sans vulnérabilité signalée et build strict. Les quatre parcours axe couvrent 38 états, dont les paramètres en mode complet/réduit ; les quatre parcours Motion vérifient navigation, préférences, focus, géométrie des ondes et impression.
 

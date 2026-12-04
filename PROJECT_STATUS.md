@@ -1,4 +1,18 @@
-# État de livraison · IMPERIUM RDC 0.8
+# État de livraison · IMPERIUM RDC 0.9
+
+La version **0.9** est publiée : [CI principale](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47321988074), 62 tests Node et 46 parcours Chromium réussis, une capture facultative ignorée. Audit npm : zéro vulnérabilité signalée. Les six parcours Motion et les deux nouveaux cycles réels de mise à jour sont inclus dans ces 46 parcours.
+
+| Contrôle actuel | Résultat |
+| --- | --- |
+| Source publiée | `0d307ced850876afd2a810938ca20e6b1c4b55c2`, PR 10 |
+| Mise à jour | Fenêtre centrale obligatoire ; confirmation d’activation, vraie attente/erreur/reprise, création terminée avant rechargement, autre onglet et hors connexion vérifiés |
+| Effets | Entrées, graphiques, survol, ondes et pression réelle sur ordinateur et téléphone ; prévisualisation et mode effectif |
+| Public | 19 URL HTTP/MIME/SHA-256 identiques au build ; pression, prévisualisation, préférences et PDF partiel hors connexion contrôlés |
+| Bundles / cache | index-BptMxh3Y.js / index-C_Sk3fHw.css ; f3a75184cfd7386da03f, 16 ressources |
+
+[Rapport et limites](docs/VALIDATION_REPORT.md).
+
+## Historique 0.8
 
 La version 0.8 est publiée et contrôlée : [CI principale](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47281443087) avec 62 tests Node et 42 parcours Chromium réussis sans reprise, une capture facultative ignorée, audit npm sans vulnérabilité signalée et build strict. Les quatre parcours axe couvrent 38 états, dont les paramètres en mode complet/réduit ; les quatre parcours Motion vérifient navigation, préférences, focus, géométrie des ondes et impression.
 

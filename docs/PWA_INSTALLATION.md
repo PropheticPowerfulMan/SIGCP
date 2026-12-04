@@ -1,11 +1,19 @@
-# Installer et utiliser IMPERIUM RDC — pilote PWA v0.8 publiée
+# Installer et utiliser IMPERIUM RDC — pilote PWA v0.9 publiée
 
-## Animations dans la version 0.8
+## Mise à jour centrale · version 0.9
 
-Dans **Paramètres → Animations de l’interface**, choisir système, complètes ou réduites. La préférence est conservée dans ce navigateur, reste disponible après rechargement hors connexion et peut être changée sans interrompre un téléchargement. Le réglage de réduction de l’appareil et les couleurs forcées restent prioritaires. La mise à jour 0.8 conserve l’identité /SIGCP/, les icônes et les données locales du pilote.
+Quand une nouvelle version complète est prête, une fenêtre centrale **Mise à jour requise** s’ouvre automatiquement. Choisissez **Mettre à jour maintenant** ; les dossiers enregistrés et les préférences sont conservés. Une version déjà téléchargée peut être activée hors connexion. En cas d’erreur, le bouton est réactivé et une vérification peut être relancée.
+
+Si un formulaire de création est ouvert, choisissez **Terminer ma saisie**, enregistrez votre courrier puis appliquez la mise à jour qui revient automatiquement. Une activation depuis un autre onglet n’efface pas cette saisie. Échap et le fond ne ferment pas la demande de mise à jour.
+
+Une session ouverte sur une version antérieure à ce dispositif doit être rouverte ou actualisée une première fois en ligne pour recevoir le nouveau code. Vérifiez **Version 0.9** sur la connexion ou dans le menu. Aucun effacement des données ou réinstallation n’est nécessaire.
+
+## Animations dans la version 0.9
+
+Dans **Paramètres → Animations de l’interface**, choisir système, complètes ou réduites. La préférence est conservée dans ce navigateur, reste disponible après rechargement hors connexion et peut être changée sans interrompre un téléchargement. Le réglage de réduction de l’appareil et les couleurs forcées restent prioritaires. La mise à jour 0.9 conserve l’identité /SIGCP/, les icônes et les données locales du pilote.
 
 
-Guide actualisé le 4 décembre 2026. Édition **0.8 publiée**, avec préférence de mouvement persistante et recette de la PWA publique. Voir le [rapport de validation et ses limites](VALIDATION_REPORT.md). Les contrôles des éditions 0.6 et antérieures conservés plus bas sont historiques.
+Guide actualisé le 4 décembre 2026. Édition **0.9 publiée**, avec préférence de mouvement persistante et recette de la PWA publique. Voir le [rapport de validation et ses limites](VALIDATION_REPORT.md). Les contrôles des éditions 0.6 et antérieures conservés plus bas sont historiques.
 
 Adresse : [IMPERIUM RDC / SIGCP](https://propheticpowerfulman.github.io/SIGCP/).
 

@@ -1,4 +1,4 @@
-# Confort quotidien et accessibilité · pilote 0.8
+# Confort quotidien et accessibilité · pilote 0.9
 
 La version 0.7 remplace les blancs lumineux et les accents dispersés par des surfaces grises mates, un bleu ardoise et des couleurs d’état désaturées. Le choix cherche à limiter la distraction sans réduire la lisibilité. Il ne constitue pas une mesure clinique de fatigue visuelle.
 
@@ -28,7 +28,15 @@ Le JPG officiel fourni est conservé intact. Filigrane de travail/fenêtres : 3,
 
 Les boutons gardent un retour de pression discret, des ondes moins lumineuses et des déplacements limités à un pixel. Les chargements restent liés à l’opération réelle et bloquent les doubles actions. La préférence système de réduction des mouvements est respectée. Le calcul conservateur des effets superposés (reflet, onde et ombre interne) considère également leur action sur le texte : le minimum des boutons sombres étudiés reste à 4,81:1, et celui des boutons clairs à 5,12:1. Les 110 contextes et les limites du modèle sont documentés dans la preuve de contraste.
 
-## Mouvements et actions · version 0.8
+## Mouvements et actions · version 0.9
+
+Le mode réellement actif et la cause d’une réduction sont affichés dans les paramètres. Le bouton **Prévisualiser les effets** rejoue les animations natives sans modifier la préférence ; il est indisponible quand les mouvements sont réduits. Les entrées utilisent 18px sur 480ms, les barres 900ms et un décalage plafonné à 200ms. Les textes restent opaques et les valeurs exactes sont immédiatement présentes.
+
+Le survol relève les boutons de 2px. La pression de 3% fonctionne aussi sur les navigateurs tactiles qui n’activent pas :active, avec nettoyage des états au relâchement, à l’annulation ou lors des changements de contexte. Les ondes sont plus visibles, bornées à six et toujours retirées après 720ms. Réduction système, couleurs forcées et impression gardent leur priorité.
+
+La fenêtre de mise à jour utilise un dialogue natif nommé, un titre focalisé et le confinement du focus. Elle ne se ferme pas par Échap ou le fond. Lorsqu’une création est ouverte, **Terminer ma saisie** rend l’accès au formulaire avant de reproposer la mise à jour. Les résultats axe ciblés et les incomplets sont documentés dans le [rapport](VALIDATION_REPORT.md).
+
+## Historique des mouvements · version 0.8
 
 Le réglage **Paramètres → Animations de l’interface** propose système, complètes ou réduites. Le choix reste local au navigateur et fonctionne dans la PWA hors connexion. La réduction de l’appareil et les couleurs forcées restent prioritaires.
 

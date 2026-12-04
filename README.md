@@ -1,6 +1,6 @@
 # IMPERIUM RDC · SIGCP
 
-**Système Intégré de Gestion des Courriers Présidentiels — démonstration 0.8 publiée**
+**Système Intégré de Gestion des Courriers Présidentiels — démonstration 0.9 publiée**
 
 Une information maîtrisée. Une action mieux coordonnée.
 
@@ -10,11 +10,22 @@ Proposition technique non homologuée. Institutions, services, agents, référen
 
 ## Accéder à la démonstration
 
-[Ouvrir IMPERIUM RDC](https://propheticpowerfulman.github.io/SIGCP/). La version 0.8 est publiée et contrôlée : 62 tests Node, 42 parcours Chromium réussis sans reprise, un test de captures facultatif ignoré. [Télécharger le dossier fonctionnel illustré 0.6 de 35 pages](https://propheticpowerfulman.github.io/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf).
+[Ouvrir IMPERIUM RDC](https://propheticpowerfulman.github.io/SIGCP/). La version 0.9 est publiée et contrôlée : 62 tests Node, 46 parcours Chromium réussis sans reprise, un test de captures facultatif ignoré. [Télécharger le dossier fonctionnel illustré 0.6 de 35 pages](https://propheticpowerfulman.github.io/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf).
 
 L’entrée propose **Agent pilote**, **Responsable du courrier** et **Autorité de validation**. Choisir un profil puis « Ouvrir la démonstration ». Aucun mot de passe réel n’est demandé. Ces profils illustrent des usages et n’attribuent aucun droit de sécurité. La session de présentation résiste au rechargement et se ferme depuis le profil.
 
-## Évolution 0.8 · une interface vivante
+## Évolution 0.9 · effets visibles et mise à jour centrale
+
+La version **0.9** est publiée : [CI principale](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47321988074), 62 tests Node et 46 parcours Chromium réussis, une capture facultative ignorée. Audit npm : zéro vulnérabilité signalée. Les six parcours Motion et les deux nouveaux cycles réels de mise à jour sont inclus dans ces 46 parcours.
+
+- La fenêtre de mise à jour apparaît automatiquement au centre lorsqu’une nouvelle version complète est prête. Elle conserve l’emblème, le filigrane et le bandeau tricolore, bloque Échap et le fond, puis demande **Mettre à jour maintenant**.
+- Un formulaire de création peut être terminé et enregistré avant le rechargement. Une activation depuis un autre onglet ne force pas le rechargement de cet onglet en cours de saisie. L’activation d’une version déjà préparée fonctionne hors connexion.
+- Ondes de clic plus lisibles, survol de 2px, pression tactile et clavier liée aux événements réels, panneaux de 18px sur 480ms et graphiques de 900ms. La palette quotidienne reste inchangée.
+- **Paramètres → Animations de l’interface** affiche le mode effectif et propose **Prévisualiser les effets**. La réduction de l’appareil et les couleurs forcées restent prioritaires. La version reçue est visible dès la connexion.
+
+Si une ancienne session était déjà ouverte avant l’introduction de cette fenêtre, rouvrez ou actualisez une fois l’application en ligne pour recevoir le nouveau comportement. Les données locales enregistrées sont conservées. [Validation détaillée](docs/VALIDATION_REPORT.md).
+
+## Historique 0.8 · une interface vivante
 
 La version 0.8 est publiée et contrôlée : [CI principale](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47281443087) avec 62 tests Node et 42 parcours Chromium réussis sans reprise, une capture facultative ignorée, audit npm sans vulnérabilité signalée et build strict. Les quatre parcours axe couvrent 38 états, dont les paramètres en mode complet/réduit ; les quatre parcours Motion vérifient navigation, préférences, focus, géométrie des ondes et impression.
 

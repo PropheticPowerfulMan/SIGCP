@@ -1,5 +1,10 @@
 # Publication GitHub Pages · IMPERIUM RDC
 
+## Publication 0.9 vérifiée
+
+Source `0d307ced850876afd2a810938ca20e6b1c4b55c2`, [run 47321988074](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47321988074), build 145003515911 et deploy 145005122542 réussis. Bundles index-BptMxh3Y.js / index-C_Sk3fHw.css, cache f3a75184cfd7386da03f, 16 ressources. 19 URL publiques sont identiques au dist ; la pression, la prévisualisation et les préférences hors connexion sont contrôlées. [Preuve publique](proofs/v09-public-proof.json). Les publications suivantes sont historiques.
+
+
 ## Publication 0.8 vérifiée
 
 Source `b04a5fb91b4dc236aa2bd476fef9cd22c13451ed` publiée par le [run 47281443087](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47281443087), build 144867762783 et deploy 144868964475 réussis. Les 19 URL contrôlées correspondent au build ; bundles index-BMnf9JWa.js / index-Dj9T3pHJ.css, cache 190eccbc3410c335c09c et 16 ressources.

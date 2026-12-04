@@ -1,0 +1,196 @@
+{
+  "version": "0.9.0",
+  "sourceCommit": "0d307ced850876afd2a810938ca20e6b1c4b55c2",
+  "sourceTree": "88a1d28be7aacd3783baba385030ee06c7239f00",
+  "prHead": "c8744104d513f5883dfe9f93d2dc6b7f56d06b6f",
+  "prRunId": 47321174169,
+  "runId": 47321988074,
+  "buildJobId": 145003515911,
+  "deployJobId": 145005122542,
+  "deployedAtUtc": "2026-12-04T11:08:42.2677588Z",
+  "pagesBuildVersion": "0d307ced850876afd2a810938ca20e6b1c4b55c2",
+  "bundle": {
+    "js": "index-BptMxh3Y.js",
+    "css": "index-C_Sk3fHw.css"
+  },
+  "cache": "f3a75184cfd7386da03f",
+  "ci": {
+    "nodePassed": 62,
+    "passed": 46,
+    "failed": 0,
+    "skipped": 1,
+    "retries": 0,
+    "flaky": 0,
+    "auditVulnerabilities": 0
+  },
+  "artifacts": {
+    "pages": {
+      "id": 15834038379,
+      "bytes": 4730944,
+      "sha256": "30ded4fdf244d9570d48a8c0fd244db3d3bc0bccfd91836ace05027a11cdd29e"
+    },
+    "report": {
+      "id": 15833963580,
+      "bytes": 313077,
+      "sha256": "52f049a25de456c570027f8bb4e27dd41624a94ea8e871896aa01c6a772a1b81"
+    }
+  },
+  "visual": {
+    "states": 6,
+    "dialogViews": 4,
+    "screenshots": [
+      {
+        "name": "dashboard-1440.jpg",
+        "sourceHead": "a16882e77a26604aa60ab2255e62cc8c32b5ea36",
+        "bytes": 224994,
+        "sha256": "0186d17e7aa3a5225f075deb692a8841737e537cb04d34d938fcf9c30c9c4e3f",
+        "reviewed": true,
+        "storage": "local_only"
+      },
+      {
+        "name": "dashboard-390.jpg",
+        "sourceHead": "a16882e77a26604aa60ab2255e62cc8c32b5ea36",
+        "bytes": 154540,
+        "sha256": "0e353ac67ea90d12aadf27baf17de5e129bc0e261b5f52ece1227b9518980631",
+        "reviewed": true,
+        "storage": "local_only"
+      },
+      {
+        "name": "login-1440.jpg",
+        "sourceHead": "a16882e77a26604aa60ab2255e62cc8c32b5ea36",
+        "bytes": 135234,
+        "sha256": "b5c6ec218e8375f93cd38a299dbc1b9ba7b7a688a927e6f5f3c3f844770108d3",
+        "reviewed": true,
+        "storage": "local_only"
+      },
+      {
+        "name": "login-390.jpg",
+        "sourceHead": "a16882e77a26604aa60ab2255e62cc8c32b5ea36",
+        "bytes": 91318,
+        "sha256": "159d26fda95f9352e9bd5a7d8068a0930aaa2cb2541ce42bbf93c8e992abe22f",
+        "reviewed": true,
+        "storage": "local_only"
+      },
+      {
+        "name": "settings-1440.jpg",
+        "sourceHead": "a16882e77a26604aa60ab2255e62cc8c32b5ea36",
+        "bytes": 141400,
+        "sha256": "22cd83a62eb2ba6081b731ec34bcce150e497d15acccc6937ae8181d741bfce1",
+        "reviewed": true,
+        "storage": "local_only"
+      },
+      {
+        "name": "settings-390.jpg",
+        "sourceHead": "a16882e77a26604aa60ab2255e62cc8c32b5ea36",
+        "bytes": 89021,
+        "sha256": "90f436510adeeffa423168f60b1098ddc59cfb576f0c33f7ff9b669c213a041b",
+        "reviewed": true,
+        "storage": "local_only"
+      },
+      {
+        "name": "modal-1440-dark.png",
+        "sourceHead": "a16882e77a26604aa60ab2255e62cc8c32b5ea36",
+        "bytes": 241173,
+        "sha256": "7ab91a2cff9e28666570c01da5ef2754e767858b13bd28616bfec584d943e482",
+        "reviewed": true,
+        "storage": "local_only"
+      },
+      {
+        "name": "modal-1440-light.png",
+        "sourceHead": "a16882e77a26604aa60ab2255e62cc8c32b5ea36",
+        "bytes": 282938,
+        "sha256": "b3c005d92daf4434dbbf7d043846b47ab9783f6c7ef36da837ad8220196e0f54",
+        "reviewed": true,
+        "storage": "local_only"
+      },
+      {
+        "name": "modal-390-dark.png",
+        "sourceHead": "a16882e77a26604aa60ab2255e62cc8c32b5ea36",
+        "bytes": 81386,
+        "sha256": "5e18643bed87a92afb5abbfe7f319427e68d99c044045d67d267cc0baab42ce1",
+        "reviewed": true,
+        "storage": "local_only"
+      },
+      {
+        "name": "modal-390-light.png",
+        "sourceHead": "a16882e77a26604aa60ab2255e62cc8c32b5ea36",
+        "bytes": 90375,
+        "sha256": "89a3a531d83df9a636ebedefc0bccb679cb4b6550fc9b70b49f8f0b2476b381f",
+        "reviewed": true,
+        "storage": "local_only"
+      }
+    ],
+    "note": "Captures de la première compilation 0.9 ; la correction finale du maintien de pression est vérifiée séparément par la CI."
+  },
+  "touchDiagnostic": {
+    "initialHead": "8d120e26a7c673e06e5c566bb03cf1e7e7f80287",
+    "correctedHead": "c8744104d513f5883dfe9f93d2dc6b7f56d06b6f",
+    "browser": "Chrome headless, real CDP touchStart, viewport 390x844, hasTouch/isMobile",
+    "before": {
+      "rootMotion": "full",
+      "cssActive": false,
+      "transform": "none",
+      "events": [
+        "pointerdown",
+        "touchstart"
+      ],
+      "target": "login-enter"
+    },
+    "after": {
+      "rootMotion": "full",
+      "cssActive": false,
+      "pressedAttribute": true,
+      "transform": "matrix(0.97, 0, 0, 0.97, 0, 1)",
+      "events": [
+        "pointerdown",
+        "touchstart"
+      ],
+      "target": "login-enter"
+    },
+    "interpretation": "Le bouton recevait bien le toucher sans activer la pseudo-classe :active. L’état décoratif de pression permet la compression de 3% ; la CI vérifie également son annulation puis la navigation native."
+  },
+  "localDialogAxe": {
+    "scope": ".pwa-update-dialog",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 5
+      }
+    ],
+    "passedRules": 15,
+    "inapplicableRules": 48
+  },
+  "initialPrRuns": [
+    {
+      "runId": 47302295177,
+      "head": "a16882e77a26604aa60ab2255e62cc8c32b5ea36",
+      "passed": 44,
+      "failed": 2,
+      "skipped": 1
+    },
+    {
+      "runId": 47319569601,
+      "head": "8d120e26a7c673e06e5c566bb03cf1e7e7f80287",
+      "passed": 45,
+      "failed": 1,
+      "skipped": 1
+    }
+  ],
+  "limitations": [
+    "Le premier chargement en ligne de la version 0.9 est nécessaire pour recevoir le nouveau dispositif de mise à jour.",
+    "Les états axe incomplets sont conservés pour revue humaine ; aucune certification globale ou installation sur tous les appareils physiques n’est déduite de ces essais.",
+    "Le PDF fonctionnel conserve son édition 0.6."
+  ],
+  "localTargetedPressure": {
+    "result": "failed_before_pressure_assertions",
+    "stage": "login_locator_hover",
+    "timeoutMs": 15000,
+    "cause": "indéterminée",
+    "finalCiPressureScenario": "passed_without_retry"
+  }
+}
