@@ -20,7 +20,7 @@ function Metric({ label, value, description, icon: Icon, color, action }: {
 }) {
   const content = <>
     <div className="metric-top"><span>{label}</span><span className={`metric-icon ${color}`}><Icon size={19} aria-hidden="true" /></span></div>
-    <strong>{typeof value === 'number' ? value.toLocaleString('fr-FR') : value}</strong>
+    <strong key={String(value)}>{typeof value === 'number' ? value.toLocaleString('fr-FR') : value}</strong>
     <p>{description}</p>
   </>;
   return action
