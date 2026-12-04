@@ -18,6 +18,7 @@ import {
 import { Modal } from './ui';
 import { PresentationDownload } from './PresentationDownload';
 import './login.css';
+import {APP_VERSION} from './version';
 
 export interface LoginProps {
   onEnter: (role?: string) => void;
@@ -139,7 +140,7 @@ export function Login({ onEnter, onInstall }: LoginProps) {
         </section>
       </main>
 
-      <footer className="login-footer"><span>IMPERIUM RDC <b>·</b> L’information au service de l’État.</span><span>Initiateur et concepteur : <strong>LOKALA LOMBOTO Jonathan</strong></span></footer>
+      <footer className="login-footer"><span>IMPERIUM RDC <b>·</b> Version {APP_VERSION} <b>·</b> L’information au service de l’État.</span><span>Initiateur et concepteur : <strong>LOKALA LOMBOTO Jonathan</strong></span></footer>
 
       {identityInfo && <Modal title="Connexion institutionnelle" onClose={() => setIdentityInfo(false)}><div className="login-identity-intro"><ShieldCheck size={28} /><h3>Une identité vérifiée sur l’infrastructure cible.</h3><p>Cette démonstration n’est connectée à aucun annuaire institutionnel et ne collecte aucun mot de passe. Son entrée par profil ouvre uniquement un espace local à données fictives.</p></div><ul className="login-identity-list"><li><KeyRound size={20} /><div><strong>Identité institutionnelle</strong><p>Un fournisseur approuvé compatible OIDC assurera la connexion et la gestion des sessions.</p></div></li><li><Fingerprint size={20} /><div><strong>Authentification multifacteur</strong><p>Le MFA et les mécanismes de réauthentification devront être intégrés et vérifiés avant tout usage réel.</p></div></li><li><Building2 size={20} /><div><strong>Habilitations côté serveur</strong><p>Les rôles, services et classifications devront être contrôlés par le backend, indépendamment de l’interface.</p></div></li></ul><button type="button" className="login-info-close" onClick={() => setIdentityInfo(false)}>Revenir à l’accès au pilote</button></Modal>}
     </div>

@@ -20,6 +20,7 @@ export function ButtonEffects() {
     const active = new Map<number, ActionFeedback>();
     const timers = new Map<number, number>();
     const recentlyPressed = new WeakMap<HTMLElement, number>();
+    const presses = new Map<number | string, HTMLElement>();
     let sequence = 0;
     let mounted = true;
 
@@ -37,7 +38,19 @@ export function ButtonEffects() {
       timers.delete(id);
       if (active.delete(id)) publish();
     }
+    function endPress(key: number | string) {
+      const control = presses.get(key);
+      presses.delete(key);
+      if (control && ![...presses.values()].includes(control)) delete control.dataset.actionPressed;
+    }
+    function beginPress(control: HTMLElement, key: number | string) {
+      if (reducedMotion.matches || document.documentElement.dataset.motion === 'reduced' || blocked(control) || control.closest('[data-effects="off"]') || control.classList.contains('mobile-backdrop')) return;
+      endPress(key);
+      presses.set(key, control);
+      control.dataset.actionPressed = '';
+    }
     function clear() {
+      for (const key of presses.keys()) endPress(key);
       const hadFeedback = active.size > 0;
       for (const timer of timers.values()) window.clearTimeout(timer);
       timers.clear(); active.clear();
@@ -72,22 +85,26 @@ export function ButtonEffects() {
     function pointerDown(event: PointerEvent) {
       if (event.button !== 0 || !event.isPrimary || event.defaultPrevented) return;
       const control = controlFor(event.target);
-      if (control) show(control, event);
+      if (control) { beginPress(control, event.pointerId); show(control, event); }
     }
+    function pointerUp(event: PointerEvent) { endPress(event.pointerId); }
     function cancelPointer(event: PointerEvent) {
+      endPress(event.pointerId);
       for (const effect of active.values()) if (effect.pointerId === event.pointerId) remove(effect.id);
     }
     function pointerMove(event: PointerEvent) {
       if (event.pointerType !== 'touch') return;
       for (const effect of active.values()) {
-        if (effect.pointerId === event.pointerId && Math.hypot(event.clientX - effect.pointerX!, event.clientY - effect.pointerY!) > 12) remove(effect.id);
+        if (effect.pointerId === event.pointerId && Math.hypot(event.clientX - effect.pointerX!, event.clientY - effect.pointerY!) > 12) { endPress(event.pointerId); remove(effect.id); }
       }
     }
     function keyDown(event: KeyboardEvent) {
       if (event.repeat || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || !['Enter', ' '].includes(event.key)) return;
       const control = controlFor(event.target);
-      if (control) show(control);
+      if (control) { beginPress(control, `key:${event.key}`); show(control); }
     }
+    function keyUp(event: KeyboardEvent) { endPress(`key:${event.key}`); }
+    function visibility() { if (document.hidden) clear(); }
     function click(event: MouseEvent) {
       const control = controlFor(event.target);
       if (!control) return;
@@ -100,32 +117,42 @@ export function ButtonEffects() {
     // A portal must not outlive the control removed by navigation or a dialog close.
     const removedControls = new MutationObserver(() => {
       for (const effect of active.values()) if (!effect.control.isConnected) remove(effect.id);
+      for (const [key, control] of presses) if (!control.isConnected) endPress(key);
     });
     removedControls.observe(document.getElementById('root') ?? document.body, { childList: true, subtree: true });
     document.addEventListener('transitionrun', layoutTransition, true);
     window.addEventListener(MOTION_PREFERENCE_EVENT, clear);
     document.addEventListener('pointerdown', pointerDown, true);
+    document.addEventListener('pointerup', pointerUp, true);
     document.addEventListener('pointermove', pointerMove, { capture: true, passive: true });
     document.addEventListener('pointercancel', cancelPointer, true);
     document.addEventListener('keydown', keyDown, true);
+    document.addEventListener('keyup', keyUp, true);
     document.addEventListener('click', click, true);
     window.addEventListener('scroll', clear, { capture: true, passive: true });
     window.addEventListener('resize', clear, { passive: true });
+    window.addEventListener('blur', clear);
+    document.addEventListener('visibilitychange', visibility);
     reducedMotion.addEventListener('change', clear);
     return () => {
       mounted = false;
+      for (const key of presses.keys()) endPress(key);
       for (const timer of timers.values()) window.clearTimeout(timer);
       active.clear(); timers.clear();
       removedControls.disconnect();
       document.removeEventListener('transitionrun', layoutTransition, true);
       window.removeEventListener(MOTION_PREFERENCE_EVENT, clear);
       document.removeEventListener('pointerdown', pointerDown, true);
+      document.removeEventListener('pointerup', pointerUp, true);
       document.removeEventListener('pointermove', pointerMove, true);
       document.removeEventListener('pointercancel', cancelPointer, true);
       document.removeEventListener('keydown', keyDown, true);
+      document.removeEventListener('keyup', keyUp, true);
       document.removeEventListener('click', click, true);
       window.removeEventListener('scroll', clear, true);
       window.removeEventListener('resize', clear);
+      window.removeEventListener('blur', clear);
+      document.removeEventListener('visibilitychange', visibility);
       reducedMotion.removeEventListener('change', clear);
     };
   }, []);

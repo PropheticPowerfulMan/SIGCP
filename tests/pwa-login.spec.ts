@@ -1,8 +1,52 @@
 import { test, expect, type Page } from '@playwright/test';
-import { mkdir } from 'node:fs/promises';
+import AxeBuilder from '@axe-core/playwright';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import path from 'node:path';
 
 const OPEN_DEMO = 'Ouvrir la démonstration';
 const LOGIN_ROUTE = /#\/login$/;
+
+/** Real worker installation/activation on an isolated origin, without shipping test hooks. */
+async function updateOrigin() {
+  const root = path.resolve('dist');
+  let revision = 1;
+  const server = createServer(async (request, response) => {
+    try {
+      const url = new URL(request.url || '/', 'http://127.0.0.1');
+      if (!url.pathname.startsWith('/SIGCP/')) { response.writeHead(404); response.end(); return; }
+      const relative = decodeURIComponent(url.pathname.slice('/SIGCP/'.length)) || 'index.html';
+      const file = path.resolve(root, relative);
+      if (!file.startsWith(root + path.sep)) { response.writeHead(403); response.end(); return; }
+      let body = await readFile(file);
+      if (relative === 'sw.js') body = Buffer.from(body.toString().replace(/const CACHE_NAME = CACHE_PREFIX \+ [^;]+;/, `const CACHE_NAME = CACHE_PREFIX + "update-recipe-${revision}";`));
+      const mime: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.pdf': 'application/pdf' };
+      response.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+      response.end(body);
+    } catch { response.writeHead(404); response.end(); }
+  });
+  await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve));
+  const address = server.address();
+  if (!address || typeof address === 'string') throw new Error('Update test origin did not start');
+  return {
+    url: `http://127.0.0.1:${address.port}/SIGCP/`,
+    publishNext: () => { revision++; },
+    close: async () => { server.closeAllConnections(); await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve())); },
+  };
+}
+
+async function installFirstWorker(page: Page, url: string) {
+  await page.goto(url, { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('button', { name: OPEN_DEMO, exact: true })).toBeVisible();
+  await waitForShellWorker(page);
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+  await expect(page.getByRole('dialog', { name: 'Une nouvelle version est prête', exact: true })).toHaveCount(0);
+}
+
+async function discoverUpdate(page: Page) {
+  await page.evaluate(async () => { await (await navigator.serviceWorker.getRegistration())?.update(); });
+  await expect.poll(() => page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.waiting?.state), { timeout: 30_000 }).toBe('installed');
+}
 
 async function visitLogin(page: Page) {
   await page.goto('./', { waitUntil: 'domcontentloaded' });
@@ -233,5 +277,128 @@ test('le bouton Installer ouvre une aide accessible lorsque le navigateur ne pro
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
   await expect(install).toBeFocused();
+});
+
+test('une vraie mise à jour impose une fenêtre centrale, résiste à Escape et se relance hors connexion sans perdre les données', async ({ page, context }, testInfo) => {
+  test.setTimeout(120_000);
+  const origin = await updateOrigin();
+  try {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await installFirstWorker(page, origin.url);
+    await page.getByRole('button', { name: OPEN_DEMO, exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
+    const stored = await page.evaluate(() => {
+      localStorage.setItem('imperium-update-preservation', 'conserver');
+      return localStorage.getItem('imperium-demo-v2');
+    });
+    origin.publishNext();
+    await discoverUpdate(page);
+    const dialog = page.getByRole('dialog', { name: 'Une nouvelle version est prête', exact: true });
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('.pwa-update-dialog')).toHaveCount(1);
+    await expect(dialog).toContainText('Mise à jour requise');
+    await expect(dialog.getByRole('button', { name: /Plus tard|Fermer|Annuler/ })).toHaveCount(0);
+    const accessibility = await new AxeBuilder({ page }).include('.pwa-update-dialog').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(accessibility.violations).toEqual([]);
+    expect(accessibility.incomplete.filter(rule => rule.id !== 'color-contrast')).toEqual([]);
+    const axeProof = { scope: '.pwa-update-dialog', viewport: page.viewportSize(), violations: accessibility.violations, incomplete: accessibility.incomplete.map(rule => ({ id: rule.id, nodes: rule.nodes.length })), passedRules: accessibility.passes.length, inapplicableRules: accessibility.inapplicable.length };
+    await testInfo.attach('mandatory-update-axe.json', { body: JSON.stringify(axeProof, null, 2), contentType: 'application/json' });
+    if (process.env.SIGCP_CAPTURE_UPDATE === '1') {
+      const capturePath = '.local/v09-update-review';
+      await mkdir(capturePath, { recursive: true });
+      await writeFile(`${capturePath}/axe.json`, JSON.stringify(axeProof, null, 2));
+      for (const size of [{ width: 390, height: 844 }, { width: 1440, height: 1000 }]) {
+        await page.setViewportSize(size);
+        for (const theme of ['light', 'dark']) {
+          await page.evaluate(value => { document.documentElement.dataset.theme = value; }, theme);
+          await page.screenshot({ path: `${capturePath}/modal-${size.width}-${theme}.png`, animations: 'disabled' });
+        }
+      }
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.evaluate(() => { document.documentElement.dataset.theme = 'light'; });
+    }
+    const position = await dialog.evaluate(element => {
+      const bounds = element.getBoundingClientRect(), style = getComputedStyle(element);
+      return { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2, width: innerWidth, height: innerHeight, transform: style.transform, filter: style.filter };
+    });
+    expect(Math.abs(position.x - position.width / 2)).toBeLessThanOrEqual(2);
+    expect(Math.abs(position.y - position.height / 2)).toBeLessThanOrEqual(2);
+    expect(position.transform).toBe('none'); expect(position.filter).toBe('none');
+    await page.keyboard.press('Escape');
+    await page.mouse.click(2, 2);
+    await expect(dialog).toBeVisible();
+    await expect.poll(() => dialog.evaluate(element => element.contains(document.activeElement))).toBe(true);
+    // A waiting worker must also be noticed on a fresh page load.
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(dialog).toBeVisible();
+    await page.evaluate(() => {
+      const send = ServiceWorker.prototype.postMessage;
+      ServiceWorker.prototype.postMessage = function(message, transferOrOptions?: Transferable[] | StructuredSerializeOptions) {
+        if (message?.type === 'SKIP_WAITING') {
+          ServiceWorker.prototype.postMessage = send;
+          throw new Error('Synthetic one-time activation failure');
+        }
+        return send.call(this, message, transferOrOptions as Transferable[]);
+      };
+    });
+    await context.setOffline(true);
+    await expect(dialog).toContainText('hors connexion');
+    await dialog.getByRole('button', { name: 'Mettre à jour maintenant', exact: true }).click();
+    await expect(dialog.getByRole('alert')).toContainText('L’activation n’a pas abouti');
+    await expect(dialog.getByRole('button', { name: 'Mettre à jour maintenant', exact: true })).toBeEnabled();
+    await Promise.all([
+      page.waitForEvent('load'),
+      dialog.getByRole('button', { name: 'Mettre à jour maintenant', exact: true }).click(),
+    ]);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
+    await expect(dialog).toHaveCount(0);
+    const preserved = await page.evaluate(async () => ({ marker: localStorage.getItem('imperium-update-preservation'), records: localStorage.getItem('imperium-demo-v2'), caches: await caches.keys() }));
+    expect(preserved.marker).toBe('conserver');
+    expect(preserved.records).toBe(stored);
+    expect(preserved.caches).toEqual(['imperium-sigcp-shell-update-recipe-2']);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  } finally { await context.setOffline(false); await origin.close(); }
+});
+
+test('une activation dans un autre onglet attend la fin de la saisie et retrouve le courrier enregistré après actualisation', async ({ page, context }) => {
+  test.setTimeout(120_000);
+  const origin = await updateOrigin();
+  let other: Page | undefined;
+  try {
+    await installFirstWorker(page, origin.url);
+    await page.getByRole('button', { name: OPEN_DEMO, exact: true }).click();
+    await page.getByRole('button', { name: 'Nouveau courrier', exact: true }).click();
+    const form = page.getByRole('dialog', { name: 'Enregistrer un courrier fictif', exact: true });
+    const subject = 'Saisie fictive conservée pendant la mise à jour';
+    await form.getByLabel('Objet du courrier', { exact: false }).fill(subject);
+    await form.getByLabel('Expéditeur fictif', { exact: false }).fill('Institution de recette mise à jour');
+    other = await context.newPage();
+    await other.goto(origin.url, { waitUntil: 'domcontentloaded' });
+    await other.getByRole('button', { name: OPEN_DEMO, exact: true }).click();
+    await expect(other.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
+    origin.publishNext();
+    await discoverUpdate(other);
+    const dialog = page.getByRole('dialog', { name: 'Une nouvelle version est prête', exact: true });
+    const otherDialog = other.getByRole('dialog', { name: 'Une nouvelle version est prête', exact: true });
+    await expect(dialog).toBeVisible();
+    await expect(otherDialog).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Mettre à jour maintenant', exact: true })).toHaveCount(0);
+    await dialog.getByRole('button', { name: 'Terminer ma saisie', exact: true }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(form.getByLabel('Objet du courrier', { exact: false })).toHaveValue(subject);
+    await Promise.all([other.waitForEvent('load'), otherDialog.getByRole('button', { name: 'Mettre à jour maintenant', exact: true }).click()]);
+    await expect(other.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
+    await expect(dialog).toHaveCount(0);
+    await expect(form.getByLabel('Objet du courrier', { exact: false })).toHaveValue(subject);
+    await form.getByRole('button', { name: 'Enregistrer le courrier', exact: true }).click();
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText('activée dans un autre onglet');
+    await Promise.all([page.waitForEvent('load'), dialog.getByRole('button', { name: 'Mettre à jour maintenant', exact: true }).click()]);
+    await expect(dialog).toHaveCount(0);
+    await expect.poll(() => page.evaluate(value => {
+      const stored = JSON.parse(localStorage.getItem('imperium-demo-v2') || '[]');
+      return Array.isArray(stored) && stored.some(item => item.subject === value);
+    }, subject)).toBe(true);
+  } finally { await other?.close(); await origin.close(); }
 });
 
