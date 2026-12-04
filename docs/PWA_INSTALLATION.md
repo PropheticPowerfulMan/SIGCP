@@ -1,12 +1,17 @@
-# Installer et utiliser IMPERIUM RDC — pilote PWA v0.6.0 publiée
+# Installer et utiliser IMPERIUM RDC — pilote PWA v0.8 publiée
 
-Guide actualisé le 30 novembre 2026. Édition **0.6.0 validée et publiée**, avec version web et trois parcours navigateur publics contrôlés, dont le PDF et la coque hors connexion. Les preuves 0.5.0, 0.4.0, 0.3.1 et 0.3 conservées plus bas sont historiques.
+## Animations dans la version 0.8
+
+Dans **Paramètres → Animations de l’interface**, choisir système, complètes ou réduites. La préférence est conservée dans ce navigateur, reste disponible après rechargement hors connexion et peut être changée sans interrompre un téléchargement. Le réglage de réduction de l’appareil et les couleurs forcées restent prioritaires. La mise à jour 0.8 conserve l’identité /SIGCP/, les icônes et les données locales du pilote.
+
+
+Guide actualisé le 4 décembre 2026. Édition **0.8 publiée**, avec préférence de mouvement persistante et recette de la PWA publique. Voir le [rapport de validation et ses limites](VALIDATION_REPORT.md). Les contrôles des éditions 0.6 et antérieures conservés plus bas sont historiques.
 
 Adresse : [IMPERIUM RDC / SIGCP](https://propheticpowerfulman.github.io/SIGCP/).
 
 La PWA fournit un accès web et, lorsque le navigateur le permet, une icône et une fenêtre d’application. Le pilote ne collecte pas de mot de passe institutionnel. L’entrée par profil est une démonstration locale ; elle n’est ni une authentification OIDC/MFA, ni une habilitation serveur.
 
-## Vérification de la publication 0.6
+## Historique de vérification de la publication 0.6
 
 La [CI de la PR 6, run 46393395763](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/46393395763), tâche build `141761196216`, a réussi : **62 tests Node, 34 parcours Chromium et une capture facultative ignorée**, audit npm sans vulnérabilité signalée, typage strict et compilation de production. La PR a été fusionnée dans `main`, source `b52bcd0cc80b1179a928b0a1343aee896e33c0a6`. Sept parcours ciblés ont également réussi localement.
 

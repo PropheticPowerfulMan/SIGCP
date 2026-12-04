@@ -1,6 +1,6 @@
 # IMPERIUM RDC · SIGCP
 
-**Système Intégré de Gestion des Courriers Présidentiels — démonstration 0.7 publiée**
+**Système Intégré de Gestion des Courriers Présidentiels — démonstration 0.8 publiée**
 
 Une information maîtrisée. Une action mieux coordonnée.
 
@@ -10,11 +10,25 @@ Proposition technique non homologuée. Institutions, services, agents, référen
 
 ## Accéder à la démonstration
 
-[Ouvrir IMPERIUM RDC](https://propheticpowerfulman.github.io/SIGCP/). La version 0.7 est publiée et contrôlée : 62 tests Node, 38 parcours Chromium réussis sans reprise, un test de captures facultatif ignoré. [Télécharger le dossier fonctionnel illustré 0.6 de 35 pages](https://propheticpowerfulman.github.io/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf).
+[Ouvrir IMPERIUM RDC](https://propheticpowerfulman.github.io/SIGCP/). La version 0.8 est publiée et contrôlée : 62 tests Node, 42 parcours Chromium réussis sans reprise, un test de captures facultatif ignoré. [Télécharger le dossier fonctionnel illustré 0.6 de 35 pages](https://propheticpowerfulman.github.io/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf).
 
 L’entrée propose **Agent pilote**, **Responsable du courrier** et **Autorité de validation**. Choisir un profil puis « Ouvrir la démonstration ». Aucun mot de passe réel n’est demandé. Ces profils illustrent des usages et n’attribuent aucun droit de sécurité. La session de présentation résiste au rechargement et se ferme depuis le profil.
 
-## Évolution 0.7 · confort quotidien et accessibilité
+## Évolution 0.8 · une interface vivante
+
+La version 0.8 est publiée et contrôlée : [CI principale](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47281443087) avec 62 tests Node et 42 parcours Chromium réussis sans reprise, une capture facultative ignorée, audit npm sans vulnérabilité signalée et build strict. Les quatre parcours axe couvrent 38 états, dont les paramètres en mode complet/réduit ; les quatre parcours Motion vérifient navigation, préférences, focus, géométrie des ondes et impression.
+
+- Apparition ponctuelle et décalée des panneaux et cartes, graphiques qui se mettent en place, menu fluide et confirmations visuelles. Le rythme s’inspire des composants du projet local KCS Nexus AI ; les effets sont adaptés à une interface de travail quotidienne.
+- Retours de pression et contours de chargement liés aux opérations réelles. Les valeurs définitives sont présentes immédiatement.
+- Réglage **Paramètres → Animations de l’interface** : système, complètes ou réduites. La réduction de mouvement de l’appareil et les couleurs forcées restent prioritaires. Les graphiques retrouvent leur état final pour l’impression.
+- Nettoyage des animations et des cibles retirées, focus stable dans les fenêtres et navigation Retour/Suivant corrigée.
+- Légendes des paramètres agrandies et contrastées. La palette douce, les filigranes, IBM Plex Sans et l’identité PWA sont conservés.
+
+Recette visuelle : 32 états sur quatre configurations, onze captures relues, menu réellement mesuré pendant sa transition, filtres répétés sans cible détachée retenue. Le téléchargement du PDF continue correctement lors du passage en mode réduit. Les 19 URL publiques correspondent au build ; la préférence et les mouvements restent utilisables après rechargement hors connexion, cache HTTP désactivé.
+
+[Validation et preuves](docs/VALIDATION_REPORT.md) · [Confort et accessibilité](docs/ACCESSIBILITY.md). Les éditions suivantes sont présentées comme historique ; le PDF de 35 pages reste le dossier fonctionnel 0.6.
+
+## Historique 0.7 · confort quotidien et accessibilité
 
 Version 0.7 publiée et vérifiée : palette mate pour le travail quotidien, contrastes contrôlés, noms accessibles cohérents et navigation au clavier consolidée. Le [run principal](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47223912772) réussit 62 tests Node et 38 parcours Chromium sans reprise ; une capture facultative est ignorée. Audit npm : 0 vulnérabilité signalée. Les quatre parcours axe analysent 30 états dans les deux thèmes, à 1440/390 pixels et jusqu’à 320 pixels CSS.
 

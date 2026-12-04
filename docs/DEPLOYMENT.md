@@ -1,5 +1,14 @@
 # Publication GitHub Pages · IMPERIUM RDC
 
+## Publication 0.8 vérifiée
+
+Source `b04a5fb91b4dc236aa2bd476fef9cd22c13451ed` publiée par le [run 47281443087](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47281443087), build 144867762783 et deploy 144868964475 réussis. Les 19 URL contrôlées correspondent au build ; bundles index-BMnf9JWa.js / index-Dj9T3pHJ.css, cache 190eccbc3410c335c09c et 16 ressources.
+
+La PWA publique conserve la préférence des animations et permet de la changer hors connexion. Recherche, fiche, focus, emblème original et plage PDF 206 sont vérifiés avec cache HTTP désactivé. Les mises à jour installées gardent leur confirmation explicite et la protection des formulaires en cours.
+
+[Preuves HTTP](proofs/v08-public-assets-proof.json) · [PWA publique](proofs/v08-public-browser-proof.json) · [Validation](VALIDATION_REPORT.md). Les éditions suivantes restent historiques.
+
+
 ## Publication 0.7 vérifiée
 
 Source `e74c5c223b8e838f742571114c73967e9c3417ff` publiée par le [run 47223912772](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47223912772). Build 144673044973 et déploiement 144674141881 réussis. Les 19 URL contrôlées correspondent au dist ; cache `48a969d4c99820384c5e`, 16 ressources. Le rechargement PWA mobile hors connexion réussit après activation du service worker.

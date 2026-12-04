@@ -1,0 +1,637 @@
+{
+  "version": "0.8.0",
+  "source": "e8e0b074cdc0a54c3cb8ccefaac1edbe32ea6972",
+  "checkedAtUtc": "2026-12-04T06:25:02.971Z",
+  "states": [
+    {
+      "name": "login-light",
+      "width": 1440,
+      "height": 1000,
+      "documentWidth": 1440,
+      "theme": "light",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 2,
+      "durations": [
+        320
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "dashboard-light-1440",
+      "width": 1440,
+      "height": 1000,
+      "documentWidth": 1440,
+      "theme": "light",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 31,
+      "durations": [
+        320,
+        620
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "formulaire-light-1440",
+      "width": 1440,
+      "height": 1000,
+      "documentWidth": 1440,
+      "theme": "light",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 40,
+      "durations": [
+        320,
+        620,
+        220
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "graphiques-light-1440",
+      "width": 1440,
+      "height": 1000,
+      "documentWidth": 1440,
+      "theme": "light",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 58,
+      "durations": [
+        320,
+        620,
+        220
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "parametres-light-1440",
+      "width": 1440,
+      "height": 1000,
+      "documentWidth": 1440,
+      "theme": "light",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 60,
+      "durations": [
+        320,
+        620,
+        220
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "mouvements-reduits-light-1440",
+      "width": 1440,
+      "height": 1000,
+      "documentWidth": 1440,
+      "theme": "light",
+      "motion": "reduced",
+      "owned": 0,
+      "animationCalls": 60,
+      "durations": [
+        320,
+        620,
+        220
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "chargement-reel",
+      "width": 1440,
+      "height": 1000,
+      "documentWidth": 1440,
+      "theme": "light",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 62,
+      "durations": [
+        320,
+        620,
+        220
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "contraste-eleve-1440-light",
+      "width": 1440,
+      "height": 1000,
+      "documentWidth": 1440,
+      "theme": "light",
+      "motion": "reduced",
+      "owned": 0,
+      "animationCalls": 62,
+      "durations": [
+        320,
+        620,
+        220
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "dashboard-dark-1440",
+      "width": 1440,
+      "height": 1000,
+      "documentWidth": 1440,
+      "theme": "dark",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 31,
+      "durations": [
+        320,
+        620
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "formulaire-dark-1440",
+      "width": 1440,
+      "height": 1000,
+      "documentWidth": 1440,
+      "theme": "dark",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 40,
+      "durations": [
+        320,
+        620,
+        220
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "graphiques-dark",
+      "width": 1440,
+      "height": 1000,
+      "documentWidth": 1440,
+      "theme": "dark",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 58,
+      "durations": [
+        320,
+        620,
+        220
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "parametres-dark",
+      "width": 1440,
+      "height": 1000,
+      "documentWidth": 1440,
+      "theme": "dark",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 60,
+      "durations": [
+        320,
+        620,
+        220
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "mouvements-reduits-dark-1440",
+      "width": 1440,
+      "height": 1000,
+      "documentWidth": 1440,
+      "theme": "dark",
+      "motion": "reduced",
+      "owned": 0,
+      "animationCalls": 60,
+      "durations": [
+        320,
+        620,
+        220
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "contraste-eleve-1440-dark",
+      "width": 1440,
+      "height": 1000,
+      "documentWidth": 1440,
+      "theme": "dark",
+      "motion": "reduced",
+      "owned": 0,
+      "animationCalls": 60,
+      "durations": [
+        320,
+        620,
+        220
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "dashboard-light-390",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "theme": "light",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 10,
+      "durations": [
+        320
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "menu-mobile",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "theme": "light",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 10,
+      "durations": [
+        320
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "filtre-sans-resultat-0",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "theme": "light",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 15,
+      "durations": [
+        320
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "filtre-sans-resultat-1",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "theme": "light",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 18,
+      "durations": [
+        320
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "filtre-sans-resultat-2",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "theme": "light",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 21,
+      "durations": [
+        320
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "registre-mobile",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "theme": "light",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 24,
+      "durations": [
+        320
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "formulaire-light-390",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "theme": "light",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 26,
+      "durations": [
+        320,
+        220
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "graphiques-light-390",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "theme": "light",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 39,
+      "durations": [
+        320,
+        220
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "parametres-light-390",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "theme": "light",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 40,
+      "durations": [
+        320,
+        220
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "mouvements-reduits-light-390",
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "theme": "light",
+      "motion": "reduced",
+      "owned": 0,
+      "animationCalls": 40,
+      "durations": [
+        320,
+        220
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "parametres-espacement-320",
+      "width": 320,
+      "height": 760,
+      "documentWidth": 320,
+      "theme": "light",
+      "motion": "reduced",
+      "owned": 0,
+      "animationCalls": 40,
+      "durations": [
+        320,
+        220
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "contraste-eleve-390-light",
+      "width": 320,
+      "height": 760,
+      "documentWidth": 320,
+      "theme": "light",
+      "motion": "reduced",
+      "owned": 0,
+      "animationCalls": 40,
+      "durations": [
+        320,
+        220
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "dashboard-dark-820",
+      "width": 820,
+      "height": 1180,
+      "documentWidth": 820,
+      "theme": "dark",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 27,
+      "durations": [
+        320,
+        620
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "formulaire-tablette",
+      "width": 820,
+      "height": 1180,
+      "documentWidth": 820,
+      "theme": "dark",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 41,
+      "durations": [
+        320,
+        620,
+        220
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "graphiques-dark-820",
+      "width": 820,
+      "height": 1180,
+      "documentWidth": 820,
+      "theme": "dark",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 57,
+      "durations": [
+        320,
+        620,
+        220
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "parametres-dark-820",
+      "width": 820,
+      "height": 1180,
+      "documentWidth": 820,
+      "theme": "dark",
+      "motion": "full",
+      "owned": 0,
+      "animationCalls": 59,
+      "durations": [
+        320,
+        620,
+        220
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "mouvements-reduits-dark-820",
+      "width": 820,
+      "height": 1180,
+      "documentWidth": 820,
+      "theme": "dark",
+      "motion": "reduced",
+      "owned": 0,
+      "animationCalls": 59,
+      "durations": [
+        320,
+        620,
+        220
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    },
+    {
+      "name": "contraste-eleve-820-dark",
+      "width": 820,
+      "height": 1180,
+      "documentWidth": 820,
+      "theme": "dark",
+      "motion": "reduced",
+      "owned": 0,
+      "animationCalls": 59,
+      "durations": [
+        320,
+        620,
+        220
+      ],
+      "textOpacityFrames": 0,
+      "observerInstances": 1,
+      "detachedObserved": 0
+    }
+  ],
+  "screenshots": [
+    {
+      "path": ".local/motion-review-v08/login-light.jpg",
+      "bytes": 107390,
+      "sha256": "01cbc05095d8ce3345bbe9db04a02fa88aaed0eac0e4b094727904655d77440f"
+    },
+    {
+      "path": ".local/motion-review-v08/dashboard-light-1440.jpg",
+      "bytes": 134422,
+      "sha256": "6b6df4ce3ab4eb88af00bf7a93332534eff00befce5574038a0ae06d205f272b"
+    },
+    {
+      "path": ".local/motion-review-v08/chargement-reel.jpg",
+      "bytes": 133495,
+      "sha256": "a1307eabee7daa8f3eb95d87911bf57e2b9689d53f2edaf44e0c819bcd4c0362"
+    },
+    {
+      "path": ".local/motion-review-v08/dashboard-dark-1440.jpg",
+      "bytes": 132951,
+      "sha256": "bc756576cbe2489976ab2048f95cf16c80ea70e10481769947681e67d044735a"
+    },
+    {
+      "path": ".local/motion-review-v08/graphiques-dark.jpg",
+      "bytes": 123701,
+      "sha256": "01461db8393b5d042b31e883a14b923f86bfc685eadce530d6b9de56a618488a"
+    },
+    {
+      "path": ".local/motion-review-v08/parametres-dark.jpg",
+      "bytes": 132515,
+      "sha256": "5efb1fc82d8e9dbb3cf6b7708fdd0a7de0bfbc8890d4457a4a3fd4979543994d"
+    },
+    {
+      "path": ".local/motion-review-v08/dashboard-light-390.jpg",
+      "bytes": 41163,
+      "sha256": "bf3d4c661382d50a4677624f066de544f25ad4633c00fab234ebf063d110e096"
+    },
+    {
+      "path": ".local/motion-review-v08/menu-mobile.jpg",
+      "bytes": 31254,
+      "sha256": "3eda21706edaf228a3b481f245c32c28842c2134123dae42d5baf516e4ac6f17"
+    },
+    {
+      "path": ".local/motion-review-v08/registre-mobile.jpg",
+      "bytes": 38722,
+      "sha256": "870c1b8c170c448f6c4df8f10cd1ac1cef205f62f831153e815391aa18054fe8"
+    },
+    {
+      "path": ".local/motion-review-v08/dashboard-dark-820.jpg",
+      "bytes": 89919,
+      "sha256": "7e1db6a2026fc3825fc25f4042887f7fe4e66218f2fc2076446c4330558f33c5"
+    },
+    {
+      "path": ".local/motion-review-v08/formulaire-tablette.jpg",
+      "bytes": 92429,
+      "sha256": "f45427f10d5457fad889401f5adc8f4626159fc25e3c4cfe2deab3798c21ae8e"
+    }
+  ],
+  "errors": [],
+  "limits": "Émulation Chrome ; les captures sont des vues fixes. Les appels WAAPI et mesures de transition documentent les mouvements exécutés.",
+  "rail": [
+    268,
+    268,
+    217.96875,
+    80,
+    78,
+    78
+  ],
+  "pending": {
+    "disabled": true,
+    "busy": "true",
+    "animation": "imperium-pending-border",
+    "calls": 1,
+    "preferenceDoesNotInterruptDownload": true
+  },
+  "result": "passed",
+  "screenshotsReviewed": 11,
+  "screenshotStorage": "Captures JPEG conservées localement ; métadonnées et empreintes archivées dans le dépôt."
+}

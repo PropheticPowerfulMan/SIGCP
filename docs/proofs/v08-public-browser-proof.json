@@ -1,0 +1,53 @@
+{
+  "version": "0.8.0",
+  "sourceCommit": "b04a5fb91b4dc236aa2bd476fef9cd22c13451ed",
+  "url": "https://propheticpowerfulman.github.io/SIGCP/",
+  "checkedAtUtc": "2026-12-04T07:32:41.049Z",
+  "checks": {
+    "version08": true,
+    "realMotionOnline": true,
+    "preferencePersists": true,
+    "reducedPersistsOffline": true,
+    "preferenceSwitchWorksOffline": true,
+    "fullMotionPersistsOffline": true,
+    "httpCacheDisabled": true,
+    "offlineSearchAndDetail": true,
+    "focusRestored": true,
+    "pdfRange206Offline": true,
+    "originalEmblemOffline": true,
+    "mobileNoOverflow": true
+  },
+  "errors": [],
+  "onlineMotionCalls": 10,
+  "resources": {
+    "emblem": {
+      "status": 200,
+      "bytes": 61844,
+      "sha256": "1d40d86235ff4169450c1beb9fd47ca4fec485f3f26fb580a1b874db6aec3261"
+    },
+    "pdf": {
+      "status": 206,
+      "bytes": 1024,
+      "signature": "%PDF-"
+    },
+    "caches": [
+      "imperium-sigcp-shell-190eccbc3410c335c09c"
+    ]
+  },
+  "result": "passed",
+  "attempts": [
+    {
+      "checkedAtUtc": "2026-12-04T06:34:38.932Z",
+      "result": "failed",
+      "stage": "offline_search_result_actionability",
+      "message": "Délai de 45000ms dépassé avant le clic sur un résultat : attente de visibilité/stabilité."
+    },
+    {
+      "checkedAtUtc": "2026-12-04T07:32:41.049Z",
+      "result": "passed",
+      "productChangedBetweenAttempts": false
+    }
+  ],
+  "interpretation": "Le premier délai d’actionabilité n’a pas été reproduit au second essai complet du même produit ; cause indéterminée, conservée comme limite de recette. Les contrôles CI ne présentent pas de reprise.",
+  "deploymentRun": 47281443087
+}

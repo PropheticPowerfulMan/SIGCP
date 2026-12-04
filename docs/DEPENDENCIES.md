@@ -1,6 +1,8 @@
-# Dépendances et licences — pilote 0.7.0
+# Dépendances et licences — pilote 0.8.0
 
-Inventaire des manifests et du verrou au 3 décembre 2026. Les licences et notices distribuées avec les paquets restent applicables.
+Inventaire des manifests et du verrou au 4 décembre 2026. Les licences et notices distribuées avec les paquets restent applicables.
+
+La version 0.8 n’ajoute aucun paquet. Les mouvements utilisent les API natives Web Animations et IntersectionObserver, plus CSS. L’inspiration visuelle du projet local KCS Nexus AI ne requiert ni Framer Motion ni ses ressources. L’audit de publication est consigné dans le [rapport de validation](VALIDATION_REPORT.md).
 
 ## Dépendances directes
 

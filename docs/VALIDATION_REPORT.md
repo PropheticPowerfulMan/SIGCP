@@ -1,6 +1,33 @@
 # Rapport de validation · IMPERIUM RDC
 
-## Livraison 0.7 · confort quotidien et accessibilité
+## Livraison 0.8 · mouvements et interactions
+
+La version 0.8 est publiée et contrôlée : [CI principale](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47281443087) avec 62 tests Node et 42 parcours Chromium réussis sans reprise, une capture facultative ignorée, audit npm sans vulnérabilité signalée et build strict. Les quatre parcours axe couvrent 38 états, dont les paramètres en mode complet/réduit ; les quatre parcours Motion vérifient navigation, préférences, focus, géométrie des ondes et impression.
+
+Source publiée `b04a5fb91b4dc236aa2bd476fef9cd22c13451ed`, issue de la PR 9, tête `e8e0b074cdc0a54c3cb8ccefaac1edbe32ea6972`. Les résultats du [run PR](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47280846786) et du [run principal](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47281443087) concernent le même produit ; leurs comptes ne sont pas additionnés. Les quatre Motion et les quatre axe sont inclus dans les 42 parcours Chromium réussis.
+
+| Contrôle | Résultat confirmé |
+| --- | --- |
+| Node / audit / build | 62 réussis, audit 0, compilation et build strict réussis |
+| Chromium principal | 42 réussis, zéro échec/reprise/flaky, une capture conditionnelle ignorée |
+| Axe | 38 états : thèmes clair/sombre, ordinateur/téléphone, deux redistributions à 320px et paramètres avant/après réduction ; zéro violation et zéro incertitude structurelle |
+| Contraste incomplet | 38 occurrences de règle et 702 occurrences de nœuds, toutes color-contrast ; ces répétitions entre états ne sont pas 702 défauts distincts ni des réussites déclarées |
+| Recette visuelle instrumentée | 32 états, onze JPEG relus ; quatre configurations 1440 clair/sombre, 390 clair, 820 sombre ; un IntersectionObserver par contexte et aucune cible détachée retenue lors des vérifications |
+| Menu mesuré | Largeur réelle de 268 à 78px, valeurs intermédiaires observées ; les captures seules ne démontrent pas une animation |
+| Chargement réel | PDF maintenu occupé pendant la requête, un seul appel ; contour animé en mode complet, arrêté en mode réduit, téléchargement toujours effectué |
+| Public | 19 URL HTTP 200 avec MIME et SHA-256 identiques au dist |
+| PWA publique | Préférence réduite conservée au rechargement hors connexion, retour au mode complet hors connexion, recherche et fiche, focus restauré, emblème original et PDF partiel 206 |
+| Bundles / cache | index-BMnf9JWa.js / index-Dj9T3pHJ.css ; cache 190eccbc3410c335c09c, 16 ressources |
+
+Les essais ciblés locaux ont validé sept parcours avant l’ajustement du contrôle de défilement, puis le contrôle corrigé a réussi séparément sans reprise (19,4s de scénario). Le défaut concernait l’observation de l’onde et le choix de la zone défilante du test ; sa durée de 720ms n’a pas été allongée. La suite complète ci-dessus constitue la validation finale.
+
+La palette 0.7 et les couleurs du retour de clic sont conservées. Les nouvelles entrées n’ajoutent pas de fondu sur les textes ; les valeurs restent définitives pendant le tracé décoratif. Les petites légendes des paramètres utilisent désormais le texte secondaire contrasté à 13px. Les calculs 0.7 sont conservés comme référence attribuée à cette édition ; la recette axe et visuelle 0.8 est documentée séparément.
+
+Les dégradés, pseudo-éléments et filigranes nécessitent encore une revue humaine des contrastes ; les résultats incomplets ne sont pas assimilés à des réussites. Aucune certification WCAG complète, ISO, homologation institutionnelle ou installation sur tous les appareils physiques n’est revendiquée. Le PDF public conserve ses 35 pages fonctionnelles 0.6, à l’identique.
+
+[Recette des mouvements](proofs/v08-motion-visual-proof.json) · [Analyse axe et CI](proofs/v08-ci-accessibility-proof.json) · [Fichiers publics](proofs/v08-public-assets-proof.json) · [PWA publique](proofs/v08-public-browser-proof.json). Le premier essai public a expiré sur l’actionabilité d’un résultat de recherche hors connexion ; l’essai suivant a réussi sur le même produit. La cause reste indéterminée et cette limite est conservée dans la preuve, sans l’assimiler à une correction du produit.
+
+## Historique 0.7 · confort quotidien et accessibilité
 
 Version 0.7 publiée et vérifiée : palette mate pour le travail quotidien, contrastes contrôlés, noms accessibles cohérents et navigation au clavier consolidée. Le [run principal](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47223912772) réussit 62 tests Node et 38 parcours Chromium sans reprise ; une capture facultative est ignorée. Audit npm : 0 vulnérabilité signalée. Les quatre parcours axe analysent 30 états dans les deux thèmes, à 1440/390 pixels et jusqu’à 320 pixels CSS.
 

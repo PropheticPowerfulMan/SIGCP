@@ -1,8 +1,25 @@
-# État de livraison · IMPERIUM RDC 0.7
+# État de livraison · IMPERIUM RDC 0.8
+
+La version 0.8 est publiée et contrôlée : [CI principale](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47281443087) avec 62 tests Node et 42 parcours Chromium réussis sans reprise, une capture facultative ignorée, audit npm sans vulnérabilité signalée et build strict. Les quatre parcours axe couvrent 38 états, dont les paramètres en mode complet/réduit ; les quatre parcours Motion vérifient navigation, préférences, focus, géométrie des ondes et impression.
+
+| Contrôle actuel | Résultat |
+| --- | --- |
+| Source publiée | `b04a5fb91b4dc236aa2bd476fef9cd22c13451ed`, PR 9 |
+| CI PR / main | [PR](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47280846786) et [main](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47281443087) réussies ; build 144867762783, deploy 144868964475 |
+| Mouvements | Panneaux, cartes, graphiques, menu, confirmations et chargements réels ; préférence dans les paramètres |
+| Recette locale | 32 états / quatre configurations / onze captures relues ; mesures du menu, nettoyage des observations, mode réduit, vrai PDF et texte espacé à 320px |
+| Accessibilité | 38 états axe sans violation automatisée ; incomplets de contraste conservés pour revue humaine |
+| Public et PWA | 19 URL HTTP 200/MIME/SHA-256 conformes ; mode réduit persistant, retour au mode complet, recherche/fiche, emblème et PDF 206 hors connexion |
+| Bundles / cache | index-BMnf9JWa.js / index-Dj9T3pHJ.css ; 190eccbc3410c335c09c, 16 ressources |
+| Dépendances nouvelles | Aucune |
+
+[Validation détaillée](docs/VALIDATION_REPORT.md). Les limites de production du pilote restent applicables ; aucune certification globale ni installation physique universelle n’est déduite des essais.
+
+## Historique 0.7 et antérieur
 
 Version 0.7 publiée et vérifiée : palette mate pour le travail quotidien, contrastes contrôlés, noms accessibles cohérents et navigation au clavier consolidée. Le [run principal](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47223912772) réussit 62 tests Node et 38 parcours Chromium sans reprise ; une capture facultative est ignorée. Audit npm : 0 vulnérabilité signalée. Les quatre parcours axe analysent 30 états dans les deux thèmes, à 1440/390 pixels et jusqu’à 320 pixels CSS.
 
-## Livraison actuelle
+## Livraison historique 0.7
 
 | Contrôle | Résultat |
 | --- | --- |

@@ -1,4 +1,4 @@
-# Confort quotidien et accessibilité · pilote 0.7
+# Confort quotidien et accessibilité · pilote 0.8
 
 La version 0.7 remplace les blancs lumineux et les accents dispersés par des surfaces grises mates, un bleu ardoise et des couleurs d’état désaturées. Le choix cherche à limiter la distraction sans réduire la lisibilité. Il ne constitue pas une mesure clinique de fatigue visuelle.
 
@@ -28,6 +28,18 @@ Le JPG officiel fourni est conservé intact. Filigrane de travail/fenêtres : 3,
 
 Les boutons gardent un retour de pression discret, des ondes moins lumineuses et des déplacements limités à un pixel. Les chargements restent liés à l’opération réelle et bloquent les doubles actions. La préférence système de réduction des mouvements est respectée. Le calcul conservateur des effets superposés (reflet, onde et ombre interne) considère également leur action sur le texte : le minimum des boutons sombres étudiés reste à 4,81:1, et celui des boutons clairs à 5,12:1. Les 110 contextes et les limites du modèle sont documentés dans la preuve de contraste.
 
+## Mouvements et actions · version 0.8
+
+Le réglage **Paramètres → Animations de l’interface** propose système, complètes ou réduites. Le choix reste local au navigateur et fonctionne dans la PWA hors connexion. La réduction de l’appareil et les couleurs forcées restent prioritaires.
+
+Les panneaux se mettent en place en 320ms avec un déplacement de 4–8px ; les décalages sont plafonnés à 160ms. Les barres utilisent une transformation de 620ms et conservent leurs valeurs exactes. Le menu se rétracte en 240ms sur ordinateur et 200ms sur téléphone. Les fenêtres conservent leur hôte natif sans transformation ; leur ombre et leur voile apparaissent brièvement. Les chargements suivent les opérations réelles, sans attente artificielle.
+
+Un seul IntersectionObserver sert aux apparitions ponctuelles. Les observations et animations détachées sont libérées, les mouvements sont interrompus à la réduction, en arrière-plan et pour l’impression. Le contenu final reste visible si ces API sont indisponibles. Les ancêtres animés se stabilisent dès l’appui du pointeur ou la prise de focus de leurs contrôles ; ni le main ni les formulaires ne sont remontés pour jouer une transition. Les ondes de clic gardent une durée de 720ms et un maximum de six effets ; elles sont retirées lorsque leur contrôle disparaît ou qu’un défilement commence.
+
+La comparaison de route utilise le hash complet et vide le marqueur de navigation à chaque changement : Retour/Suivant et les liens profonds restent cohérents. Lorsqu’un indicateur de départ est démonté, le titre reçoit le focus ; une focalisation ultérieure vers une recherche ou une fenêtre reste prioritaire.
+
+La recette 0.8 couvre 38 états axe et 32 états visuels instrumentés, avec onze captures relues. Les légendes de disponibilité des paramètres ont été agrandies à 13px et utilisent le token de texte secondaire. Voir [le rapport et les limites](VALIDATION_REPORT.md).
+
 ## Recette reproductible
 
 ```sh
@@ -38,7 +50,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Le test `tests/accessibility.spec.ts` utilise `@axe-core/playwright` 4.14.1 avec les tags WCAG A/AA de 2.0, 2.1 et 2.2. Quatre parcours couvrent les thèmes clair/sombre à 1440 et 390 pixels : connexion et bouton survolé, tableau de bord, registre, formulaire avec erreurs, recherche, fiche ouverte depuis la recherche, statistiques. Les deux parcours mobiles ajoutent une largeur de 320 pixels CSS, soit 30 états analysés.
+Le test `tests/accessibility.spec.ts` utilise `@axe-core/playwright` 4.14.1 avec les tags WCAG A/AA de 2.0, 2.1 et 2.2. Quatre parcours couvrent les thèmes clair/sombre à 1440 et 390 pixels : connexion et bouton survolé, tableau de bord, registre, formulaire avec erreurs, recherche, fiche ouverte depuis la recherche, statistiques. Les deux parcours mobiles ajoutent une largeur de 320 pixels CSS. Les quatre configurations vérifient aussi les paramètres avant et après choix des animations réduites, soit 38 états analysés.
 
 Chaque état conserve les violations, les règles réussies et les résultats incomplets nécessitant une revue humaine. Les vérifications de focus et de débordement restent indépendantes de l’analyse axe. Le pipeline conserve `playwright-report` et `test-results` pendant 14 jours, même en cas de réussite ; les preuves synthétiques retenues pour la livraison sont également archivées dans `docs/proofs`.
 
