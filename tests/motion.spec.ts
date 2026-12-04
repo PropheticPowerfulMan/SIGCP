@@ -220,3 +220,126 @@ test('la réduction en direct arrête les animations, les couleurs forcées rest
   await expect(page.locator('[data-action-effect]')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test('les effets visibles se rejouent depuis les paramètres et expliquent les réductions actives', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.emulateMedia({ reducedMotion: 'no-preference', forcedColors: 'none' });
+  type MotionProbe = {
+    animations: Array<{ classes: string; duration: number; delay: number; transforms: string[] }>;
+    waves: Array<{ background: string; display: string; width: number; height: number; alpha: number }>;
+  };
+  await page.addInitScript(() => {
+    const state: MotionProbe = { animations: [], waves: [] };
+    (window as Window & { __sigcpVisibleMotion?: MotionProbe }).__sigcpVisibleMotion = state;
+    const original = Element.prototype.animate;
+    Element.prototype.animate = function (this: Element, frames: Keyframe[] | PropertyIndexedKeyframes | null, options?: number | KeyframeAnimationOptions): Animation {
+      // Observe native frames; do not slow, replace or seek the production animation.
+      const animation = original.call(this, frames, options);
+      queueMicrotask(() => {
+        if (animation.id !== 'imperium-motion' || !(animation.effect instanceof KeyframeEffect)) return;
+        const timing = animation.effect.getTiming();
+        state.animations.push({
+          classes: this.className,
+          duration: Number(timing.duration), delay: timing.delay,
+          transforms: animation.effect.getKeyframes().map(frame => String(frame.transform ?? '')),
+        });
+      });
+      return animation;
+    };
+    const seen = new WeakSet<Element>();
+    const observeWaves = () => {
+      new MutationObserver(() => {
+        for (const wave of document.querySelectorAll<HTMLElement>('.action-effect-wave')) {
+          if (seen.has(wave)) continue;
+          seen.add(wave);
+          const style = getComputedStyle(wave), bounds = wave.getBoundingClientRect();
+          const alpha = Math.max(0, ...Array.from(style.backgroundImage.matchAll(/rgba\([^)]*,\s*([\d.]+)\)/g), match => Number(match[1])));
+          state.waves.push({ background: style.backgroundImage, display: style.display, width: bounds.width, height: bounds.height, alpha });
+        }
+      }).observe(document.documentElement, { childList: true, subtree: true });
+    };
+    if (document.documentElement) observeWaves();
+    else document.addEventListener('DOMContentLoaded', observeWaves, { once: true });
+  });
+  await enterDemo(page);
+  await page.evaluate(() => { location.hash = '/settings'; });
+  await routeIs(page, 'settings', 'Paramètres du pilote');
+  const preference = page.getByRole('combobox', { name: 'Animations de l’interface', exact: true });
+  const status = page.getByTestId('motion-status');
+  const preview = page.getByRole('button', { name: 'Prévisualiser les effets', exact: true });
+  await preference.selectOption('full');
+  await expect(status).toHaveText('Animations actives');
+  await expect(preview).toBeEnabled();
+  await page.evaluate(() => {
+    const state = (window as Window & { __sigcpVisibleMotion?: MotionProbe }).__sigcpVisibleMotion!;
+    state.animations = []; state.waves = [];
+  });
+  await preview.click();
+  await expect.poll(() => page.evaluate(() => {
+    const state = (window as Window & { __sigcpVisibleMotion?: MotionProbe }).__sigcpVisibleMotion!;
+    return state.animations.some(animation => animation.classes.includes('motion-preview-visual'));
+  })).toBe(true);
+  const first = await page.evaluate(() => (window as Window & { __sigcpVisibleMotion?: MotionProbe }).__sigcpVisibleMotion!);
+  const entry = first.animations.find(animation => animation.classes.includes('motion-preview-visual'))!;
+  expect(entry.duration).toBe(480);
+  expect(entry.transforms[0]).toContain('translateY(18px)');
+  expect(first.animations.every(animation => animation.delay <= 200)).toBe(true);
+  expect(first.animations.some(animation => animation.classes.includes('motion-preview-bar') && animation.duration === 900)).toBe(true);
+  expect(first.waves.some(wave => wave.display !== 'none' && wave.width > 0 && wave.height > 0 && wave.alpha >= .19)).toBe(true);
+  const firstCount = first.animations.filter(animation => animation.classes.includes('motion-preview-visual')).length;
+  await preview.click();
+  await expect.poll(() => page.evaluate(() =>
+    (window as Window & { __sigcpVisibleMotion?: MotionProbe }).__sigcpVisibleMotion!.animations.filter(animation => animation.classes.includes('motion-preview-visual')).length,
+  )).toBeGreaterThan(firstCount);
+
+  await preference.selectOption('reduced');
+  await expect(status).toHaveText('Animations réduites');
+  await expect(preview).toBeDisabled();
+  await expect(page.locator('[data-action-effect]')).toHaveCount(0);
+  await preference.selectOption('full');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(status).toHaveText('Mouvements réduits par votre appareil');
+  await expect(preview).toBeDisabled();
+  await expect.poll(() => ownedAnimations(page)).toBe(0);
+  await page.emulateMedia({ reducedMotion: 'no-preference', forcedColors: 'active' });
+  await expect(status).toHaveText('Mouvements réduits en couleurs forcées');
+  await expect(preview).toBeDisabled();
+  await expect.poll(() => ownedAnimations(page)).toBe(0);
+});
+
+test('les boutons montrent un survol net et une vraie pression sur ordinateur et écran tactile', async ({ page, browser }) => {
+  test.setTimeout(120_000);
+  await page.emulateMedia({ reducedMotion: 'no-preference', forcedColors: 'none' });
+  await page.goto('./#/login', { waitUntil: 'domcontentloaded' });
+  const enter = page.getByRole('button', { name: 'Ouvrir la démonstration', exact: true });
+  await enter.hover();
+  await expect.poll(() => enter.evaluate(element => new DOMMatrixReadOnly(getComputedStyle(element).transform).m42)).toBeLessThanOrEqual(-1.9);
+  await page.mouse.down();
+  try {
+    await expect.poll(() => enter.evaluate(element => new DOMMatrixReadOnly(getComputedStyle(element).transform).m11)).toBeLessThanOrEqual(.975);
+  } finally { await page.mouse.up(); }
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
+
+  const touchContext = await browser.newContext({
+    baseURL: test.info().project.use.baseURL,
+    viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
+    reducedMotion: 'no-preference', forcedColors: 'none', locale: 'fr-FR',
+  });
+  try {
+    const touchPage = await touchContext.newPage();
+    await touchPage.goto('./#/login', { waitUntil: 'domcontentloaded' });
+    const touchEnter = touchPage.getByRole('button', { name: 'Ouvrir la démonstration', exact: true });
+    await touchEnter.scrollIntoViewIfNeeded();
+    await expect.poll(() => touchPage.evaluate(() => document.getAnimations().filter(animation => animation.id.startsWith('imperium-motion')).length)).toBe(0);
+    expect(await touchPage.evaluate(() => matchMedia('(hover: none)').matches)).toBe(true);
+    const bounds = (await touchEnter.boundingBox())!;
+    const input = await touchContext.newCDPSession(touchPage);
+    await input.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 }] });
+    try {
+      await expect.poll(() => touchEnter.evaluate(element => new DOMMatrixReadOnly(getComputedStyle(element).transform).m11)).toBeLessThanOrEqual(.975);
+    } finally { await input.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
+    await expect(touchPage.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
+    expect(await touchPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await input.detach();
+  } finally { await touchContext.close(); }
+});

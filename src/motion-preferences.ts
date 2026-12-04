@@ -1,6 +1,7 @@
 export type MotionPreference = 'system' | 'full' | 'reduced';
 export const MOTION_STORAGE_KEY = 'imperium-motion';
 export const MOTION_PREFERENCE_EVENT = 'imperium-motion-preference';
+export const MOTION_PREVIEW_EVENT = 'imperium-motion-preview';
 
 export function isMotionPreference(value: unknown): value is MotionPreference {
   return value === 'system' || value === 'full' || value === 'reduced';

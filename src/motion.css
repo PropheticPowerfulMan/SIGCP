@@ -4,6 +4,11 @@
 .motion-setting-row{align-items:flex-start}.motion-setting-row>div{flex:1;min-width:0}
 .motion-setting-label{display:block;font-size:14px;font-weight:600;color:var(--ink);line-height:1.6}
 .motion-setting-row select{width:230px;max-width:100%;min-height:44px;flex-shrink:0}
+.motion-setting-row .motion-status{display:flex;align-items:center;gap:7px;color:var(--ink);font-size:14px;font-weight:500;margin-top:12px}
+.motion-preview{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:16px}
+.motion-preview-visual{display:flex;align-items:center;gap:12px;width:128px;padding:12px;border:1px solid var(--control-border);border-radius:12px;background:var(--soft);color:var(--ink)}
+.motion-preview-visual>span{display:grid;gap:5px;flex:1}.motion-preview-bar{display:block;height:4px;border-radius:4px;background:var(--primary);transform-origin:0 50%}.motion-preview-bar:nth-child(2){width:75%}.motion-preview-bar:nth-child(3){width:45%}
+html[data-motion=full] .primary,html[data-motion=full] .secondary,html[data-motion=full] .login-enter{transition:background-color 180ms,border-color 180ms,color 180ms,box-shadow 240ms,transform 180ms cubic-bezier(.2,.8,.2,1)}
 html[data-motion=full] .nav-item>svg,html[data-motion=full] .icon-button>svg,html[data-motion=full] .secondary>svg{transition:transform 180ms var(--motion-ease)}
 html[data-motion=full] .nav-item.active::before{animation:imperium-navigation-mark 220ms var(--motion-ease)}
 html[data-motion=full] .mobile-workspace-nav button[aria-current=page]::before{animation:imperium-navigation-mark 220ms var(--motion-ease)}
@@ -18,11 +23,13 @@ html[data-motion=full] .register tbody tr{transition:background-color 160ms ease
  html[data-motion=full] .workspace{transition:margin-left var(--motion-layout) var(--motion-ease)}
 }
 @media(hover:hover) and (pointer:fine){
+ html[data-motion=full] .primary:enabled:not([aria-busy=true]):not([aria-disabled=true]):hover,html[data-motion=full] .login-enter:enabled:not([aria-busy=true]):not([aria-disabled=true]):hover,html[data-motion=full] .secondary:enabled:not([aria-busy=true]):not([aria-disabled=true]):hover{transform:translateY(-2px);box-shadow:var(--action-shadow)}
  html[data-motion=full] .nav-item:hover>svg,html[data-motion=full] .icon-button:enabled:hover>svg{transform:scale(1.08)}
  html[data-motion=full] .icon-button[aria-label^="Fermer"]:enabled:hover>svg{transform:rotate(90deg)}
- html[data-motion=full] .metric-action:hover,html[data-motion=full] .kanban-card:hover{box-shadow:var(--action-shadow);border-color:var(--control-border)}
+ html[data-motion=full] .metric-action:hover,html[data-motion=full] .kanban-card:hover{box-shadow:var(--action-shadow);border-color:var(--control-border);transform:translateY(-3px)}
  html[data-motion=full] .mail-title:hover>strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 }
+html[data-motion=full] button:enabled:not([aria-disabled=true]):not([aria-busy=true]):active{transform:translateY(1px) scale(.97)}
 @media(max-width:760px){
  .motion-setting-row{flex-direction:column;align-items:stretch}.motion-setting-row select{width:100%}
  html[data-motion=full] .sidebar{transition:transform 200ms var(--motion-ease),visibility 200ms}
@@ -47,6 +54,7 @@ html[data-motion=reduced] .button-spinner,html[data-motion=reduced] .presentatio
 html[data-motion=reduced] .action-effect{display:none!important}
 html[data-motion=reduced],html[data-motion=reduced] *{scroll-behavior:auto!important}
 html[data-motion=reduced] button:enabled:hover,html[data-motion=reduced] button:enabled:active,
+html[data-motion=reduced] .kanban-card:hover,
 html[data-motion=reduced] .nav-item>svg,html[data-motion=reduced] .icon-button>svg,
 html[data-motion=reduced] .secondary>svg{transform:none!important}
 @media(prefers-reduced-motion:reduce){

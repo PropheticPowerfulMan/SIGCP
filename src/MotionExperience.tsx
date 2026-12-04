@@ -1,8 +1,8 @@
 import { useLayoutEffect } from 'react';
-import { isMotionPreference, MOTION_PREFERENCE_EVENT, MOTION_STORAGE_KEY, readMotionPreference } from './motion-preferences';
+import { isMotionPreference, MOTION_PREFERENCE_EVENT, MOTION_PREVIEW_EVENT, MOTION_STORAGE_KEY, readMotionPreference } from './motion-preferences';
 
-const surfaces = '.login-access-inner,.login-vision-content,main .hero,main .panel,main .filter-panel,.mail-card,.kanban-card,.advanced-filters,.presentation-feedback:not([role=alert])';
-const graphics = '.trend-bar,.service-fill,.completion-ring,.metric>strong,.metric-icon,.badge .status-dot';
+const surfaces = '.login-access-inner,.login-vision-content,main .hero,main .panel,main .filter-panel,.mail-card,.kanban-card,.advanced-filters,.presentation-feedback:not([role=alert]),.motion-preview-visual';
+const graphics = '.trend-bar,.service-fill,.completion-ring,.metric>strong,.metric-icon,.badge .status-dot,.motion-preview-bar';
 const emphasis = '.modal[open],.notification-panel,.form-errors,.login-error,.presentation-error';
 const candidates = `${surfaces},${graphics},${emphasis}`;
 const ease = 'cubic-bezier(.2,.75,.25,1)';
@@ -30,7 +30,7 @@ export function MotionExperience() {
         if (!entry.target.isConnected || entry.isIntersecting) {
           inView?.unobserve(entry.target);
           watched.delete(entry.target);
-          if (entry.target.isConnected) reveal(entry.target as HTMLElement, Math.min(order++, 5) * 32);
+          if (entry.target.isConnected) reveal(entry.target as HTMLElement, Math.min(order++, 5) * 40);
         }
       }
     }, { threshold: .06 }) : null;
@@ -63,14 +63,14 @@ export function MotionExperience() {
       }
       if (element.contains(document.activeElement)) return;
       if (element.matches('.trend-bar')) {
-        play(element, [{ transform: 'scaleY(.04)' }, { transform: 'scaleY(1)' }], 620, delay);
-      } else if (element.matches('.service-fill')) {
-        play(element, [{ transform: 'scaleX(.04)' }, { transform: 'scaleX(1)' }], 620, delay);
+        play(element, [{ transform: 'scaleY(.04)' }, { transform: 'scaleY(1)' }], 900, delay);
+      } else if (element.matches('.service-fill,.motion-preview-bar')) {
+        play(element, [{ transform: 'scaleX(.04)' }, { transform: 'scaleX(1)' }], 900, delay);
       } else if (element.matches('.completion-ring,.metric-icon,.badge .status-dot')) {
-        play(element, [{ transform: 'scale(.92)' }, { transform: 'scale(1)' }], 320, delay);
+        play(element, [{ transform: 'scale(.82)' }, { transform: 'scale(1)' }], 480, delay);
       } else if (!element.closest('dialog')) {
-        const distance = element.matches('.metric>strong') ? 4 : 8;
-        play(element, [{ transform: `translateY(${distance}px)` }, { transform: 'translateY(0)' }], 320, delay);
+        const distance = element.matches('.metric>strong') ? 6 : 18;
+        play(element, [{ transform: `translateY(${distance}px)` }, { transform: 'translateY(0)' }], 480, delay);
       }
     }
 
@@ -93,7 +93,7 @@ export function MotionExperience() {
       for (const { element, bounds } of fresh) {
         if (!bounds.width || !bounds.height || element.closest('[inert]')) continue;
         seen.add(element);
-        if (bounds.bottom > 0 && bounds.top < innerHeight && bounds.right > 0 && bounds.left < innerWidth) reveal(element, Math.min(order++, 5) * 32);
+        if (bounds.bottom > 0 && bounds.top < innerHeight && bounds.right > 0 && bounds.left < innerWidth) reveal(element, Math.min(order++, 5) * 40);
         else if (inView) { watched.add(element); inView.observe(element); }
       }
     }
@@ -127,6 +127,7 @@ export function MotionExperience() {
       preference = isMotionPreference(value) ? value : readMotionPreference();
       mode();
     }
+    function preview() { resetScene = true; schedule(); }
     function stored(event: StorageEvent) {
       if (event.key === MOTION_STORAGE_KEY || event.key === null) { preference = readMotionPreference(); mode(); }
     }
@@ -158,6 +159,7 @@ export function MotionExperience() {
     window.addEventListener('pointerdown', steady, true);
     window.addEventListener('focusin', steady, true);
     window.addEventListener(MOTION_PREFERENCE_EVENT, chosen);
+    window.addEventListener(MOTION_PREVIEW_EVENT, preview);
     window.addEventListener('storage', stored);
     document.addEventListener('visibilitychange', visibility);
     window.addEventListener('resize', schedule, { passive: true });
@@ -174,6 +176,7 @@ export function MotionExperience() {
       window.removeEventListener('pointerdown', steady, true);
       window.removeEventListener('focusin', steady, true);
       window.removeEventListener(MOTION_PREFERENCE_EVENT, chosen);
+      window.removeEventListener(MOTION_PREVIEW_EVENT, preview);
       window.removeEventListener('storage', stored);
       document.removeEventListener('visibilitychange', visibility);
       window.removeEventListener('resize', schedule);
