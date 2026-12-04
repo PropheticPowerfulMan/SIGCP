@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { MOTION_PREFERENCE_EVENT } from './motion-preferences';
 
 type ActionFeedback = {
-  id: number; host: HTMLElement; left: number; top: number; width: number; height: number;
+  id: number; host: HTMLElement; control: HTMLElement; left: number; top: number; width: number; height: number;
   radius: string; x: number; y: number; diameter: number; bright: boolean;
   pointerId?: number; pointerX?: number; pointerY?: number;
 };
 
-const actionSelector = 'button, a.presentation-download, a.nav-item';
+const actionSelector = 'button, a.presentation-download, a.presentation-preview, a.nav-item';
 const feedbackLifetime = 720;
 
 /** Decorative feedback only: native button contents, focus and activation stay intact. */
@@ -37,12 +38,14 @@ export function ButtonEffects() {
       if (active.delete(id)) publish();
     }
     function clear() {
+      const hadFeedback = active.size > 0;
       for (const timer of timers.values()) window.clearTimeout(timer);
-      timers.clear(); active.clear(); publish();
+      timers.clear(); active.clear();
+      if (hadFeedback) publish();
     }
     function show(control: HTMLElement, pointer?: PointerEvent) {
       recentlyPressed.set(control, performance.now());
-      if (reducedMotion.matches || blocked(control) || control.closest('[data-effects="off"]') || control.classList.contains('mobile-backdrop')) return;
+      if (reducedMotion.matches || document.documentElement.dataset.motion === 'reduced' || blocked(control) || control.closest('[data-effects="off"]') || control.classList.contains('mobile-backdrop')) return;
       const bounds = control.getBoundingClientRect();
       if (bounds.width <= 0 || bounds.height <= 0) return;
       const id = ++sequence;
@@ -52,7 +55,7 @@ export function ButtonEffects() {
       const y = pointer ? point(pointer.clientY - bounds.top, bounds.height) : bounds.height / 2;
       const host = control.closest<HTMLDialogElement>('dialog[open]') ?? document.body;
       const effect: ActionFeedback = {
-        id, host, left: bounds.left, top: bounds.top, width: bounds.width, height: bounds.height,
+        id, host, control, left: bounds.left, top: bounds.top, width: bounds.width, height: bounds.height,
         radius: getComputedStyle(control).borderRadius, x, y, diameter,
         bright: Boolean(control.closest('.sidebar')) || control.matches('.primary, .login-enter, .hero-button') || document.documentElement.dataset.theme === 'dark',
         ...(pointer ? { pointerId: pointer.pointerId, pointerX: pointer.clientX, pointerY: pointer.clientY } : {}),
@@ -62,6 +65,9 @@ export function ButtonEffects() {
       active.set(id, effect);
       timers.set(id, window.setTimeout(() => remove(id), feedbackLifetime));
       publish();
+    }
+    function layoutTransition(event: TransitionEvent) {
+      if (event.target instanceof Element && event.target.matches('.sidebar,.workspace') && /^(width|margin-left|transform|padding)/.test(event.propertyName)) clear();
     }
     function pointerDown(event: PointerEvent) {
       if (event.button !== 0 || !event.isPrimary || event.defaultPrevented) return;
@@ -91,6 +97,13 @@ export function ButtonEffects() {
       if (event.detail === 0 && performance.now() - (recentlyPressed.get(control) ?? -Infinity) > 250) show(control);
     }
 
+    // A portal must not outlive the control removed by navigation or a dialog close.
+    const removedControls = new MutationObserver(() => {
+      for (const effect of active.values()) if (!effect.control.isConnected) remove(effect.id);
+    });
+    removedControls.observe(document.getElementById('root') ?? document.body, { childList: true, subtree: true });
+    document.addEventListener('transitionrun', layoutTransition, true);
+    window.addEventListener(MOTION_PREFERENCE_EVENT, clear);
     document.addEventListener('pointerdown', pointerDown, true);
     document.addEventListener('pointermove', pointerMove, { capture: true, passive: true });
     document.addEventListener('pointercancel', cancelPointer, true);
@@ -103,6 +116,9 @@ export function ButtonEffects() {
       mounted = false;
       for (const timer of timers.values()) window.clearTimeout(timer);
       active.clear(); timers.clear();
+      removedControls.disconnect();
+      document.removeEventListener('transitionrun', layoutTransition, true);
+      window.removeEventListener(MOTION_PREFERENCE_EVENT, clear);
       document.removeEventListener('pointerdown', pointerDown, true);
       document.removeEventListener('pointermove', pointerMove, true);
       document.removeEventListener('pointercancel', cancelPointer, true);

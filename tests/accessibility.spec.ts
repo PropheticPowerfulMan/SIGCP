@@ -2,6 +2,8 @@ import { test, expect, type Page, type TestInfo } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { writeFile } from 'node:fs/promises';
 
+test.use({ reducedMotion: 'no-preference', forcedColors: 'none' });
+
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 for (const theme of ['light', 'dark'] as const) {
   for (const width of [1440, 390]) {
@@ -12,8 +14,15 @@ for (const theme of ['light', 'dark'] as const) {
       const summaries: unknown[] = [];
       async function audit(name: string) {
         await page.evaluate(() => document.fonts.ready);
+        // Audit settled surfaces; dedicated motion tests exercise the transitions themselves.
+        await page.evaluate(async () => {
+          await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+          await Promise.all(document.getAnimations().filter(animation =>
+            Number.isFinite(animation.effect?.getComputedTiming().endTime ?? Infinity),
+          ).map(animation => animation.finished.catch(() => undefined)));
+        });
         const result = await new AxeBuilder({ page }).withTags(tags).analyze();
-        const summary = { name, theme, width, axeVersion: result.testEngine.version,
+        const summary = { name, theme, width, viewport: page.viewportSize(), axeVersion: result.testEngine.version,
           violations: result.violations.map(v => ({ id: v.id, impact: v.impact, help: v.help, url: v.helpUrl, nodes: v.nodes.map(n => ({ target: n.target, summary: n.failureSummary })) })),
           manualReview: result.incomplete.map(v => ({ id: v.id, nodes: v.nodes.map(n => ({ target: n.target, summary: n.failureSummary })) })),
           passedRules: result.passes.length };
@@ -63,7 +72,13 @@ for (const theme of ['light', 'dark'] as const) {
       if (width === 390) {
         await page.setViewportSize({ width: 320, height: 760 });
         await audit('redistribution à 320 pixels CSS');
+        await page.setViewportSize({ width, height: 844 });
       }
+      await page.evaluate(() => { location.hash = '/settings'; });
+      await expect(page.getByRole('heading', { level: 1 })).toContainText('Paramètres du pilote');
+      await audit('paramètres et préférence de mouvement');
+      await page.getByRole('combobox', { name: 'Animations de l’interface', exact: true }).selectOption('reduced');
+      await audit('paramètres avec animations réduites');
       await info.attach('contrôles-accessibilité', { body: JSON.stringify(summaries, null, 2), contentType: 'application/json' });
     });
   }

@@ -1,0 +1,59 @@
+/* Nexus-inspired rhythm, adapted to an everyday institutional workspace. */
+:root{--motion-layout:240ms;--motion-ease:cubic-bezier(.2,.75,.25,1)}
+.trend-bar{transform-origin:50% 100%}.service-fill{transform-origin:0 50%}
+.motion-setting-row{align-items:flex-start}.motion-setting-row>div{flex:1;min-width:0}
+.motion-setting-label{display:block;font-size:14px;font-weight:600;color:var(--ink);line-height:1.6}
+.motion-setting-row select{width:230px;max-width:100%;min-height:44px;flex-shrink:0}
+html[data-motion=full] .nav-item>svg,html[data-motion=full] .icon-button>svg,html[data-motion=full] .secondary>svg{transition:transform 180ms var(--motion-ease)}
+html[data-motion=full] .nav-item.active::before{animation:imperium-navigation-mark 220ms var(--motion-ease)}
+html[data-motion=full] .mobile-workspace-nav button[aria-current=page]::before{animation:imperium-navigation-mark 220ms var(--motion-ease)}
+html[data-motion=full] .modal[open]::backdrop{animation:imperium-backdrop 180ms ease-out}
+html[data-motion=full] .presentation-ready .presentation-download-icon>svg,
+html[data-motion=full] .presentation-download-group[data-download-state=ready] .presentation-download-icon>svg{animation:imperium-feedback-confirm 260ms var(--motion-ease)}
+html[data-motion=full] button[aria-busy=true]{animation:imperium-pending-border 1600ms ease-in-out infinite}
+html[data-motion=full] .register tbody tr{transition:background-color 160ms ease}
+.register tbody tr:focus-within{background:var(--soft)}
+@media(min-width:761px){
+ html[data-motion=full] .sidebar{transition:width var(--motion-layout) var(--motion-ease),padding var(--motion-layout) var(--motion-ease)}
+ html[data-motion=full] .workspace{transition:margin-left var(--motion-layout) var(--motion-ease)}
+}
+@media(hover:hover) and (pointer:fine){
+ html[data-motion=full] .nav-item:hover>svg,html[data-motion=full] .icon-button:enabled:hover>svg{transform:scale(1.08)}
+ html[data-motion=full] .icon-button[aria-label^="Fermer"]:enabled:hover>svg{transform:rotate(90deg)}
+ html[data-motion=full] .metric-action:hover,html[data-motion=full] .kanban-card:hover{box-shadow:var(--action-shadow);border-color:var(--control-border)}
+ html[data-motion=full] .mail-title:hover>strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+}
+@media(max-width:760px){
+ .motion-setting-row{flex-direction:column;align-items:stretch}.motion-setting-row select{width:100%}
+ html[data-motion=full] .sidebar{transition:transform 200ms var(--motion-ease),visibility 200ms}
+ html[data-motion=full] .mobile-backdrop{animation:imperium-mobile-veil 160ms ease-out}
+}
+@keyframes imperium-navigation-mark{from{transform:scale(.5)}to{transform:scale(1)}}
+@keyframes imperium-feedback-confirm{from{transform:scale(.82)}to{transform:scale(1)}}
+@keyframes imperium-pending-border{0%,100%{box-shadow:0 0 0 0 var(--action-ring)}50%{box-shadow:0 0 0 4px var(--action-ring)}}
+@keyframes imperium-backdrop{from{background-color:#081d3526}to{background-color:#081d358c}}
+@keyframes imperium-mobile-veil{from{opacity:0}to{opacity:1}}
+/* No text fades and no animation gate: final values/content always exist and stay legible. */
+html[data-motion=reduced] button,html[data-motion=reduced] button::after,
+html[data-motion=reduced] .nav-item,html[data-motion=reduced] .nav-item::before,
+html[data-motion=reduced] .nav-item>svg,html[data-motion=reduced] .icon-button>svg,
+html[data-motion=reduced] .secondary>svg,html[data-motion=reduced] .sidebar,
+html[data-motion=reduced] .workspace,html[data-motion=reduced] .modal::backdrop,
+html[data-motion=reduced] .mobile-backdrop,html[data-motion=reduced] .register tbody tr,
+html[data-motion=reduced] .toast,html[data-motion=reduced] .toast>svg,
+html[data-motion=reduced] .button-spinner,html[data-motion=reduced] .presentation-download-icon>svg{
+ animation:none!important;transition:none!important;
+}
+html[data-motion=reduced] .action-effect{display:none!important}
+html[data-motion=reduced],html[data-motion=reduced] *{scroll-behavior:auto!important}
+html[data-motion=reduced] button:enabled:hover,html[data-motion=reduced] button:enabled:active,
+html[data-motion=reduced] .nav-item>svg,html[data-motion=reduced] .icon-button>svg,
+html[data-motion=reduced] .secondary>svg{transform:none!important}
+@media(prefers-reduced-motion:reduce){
+ .sidebar,.workspace,.modal::backdrop,.mobile-backdrop,.nav-item::before,.nav-item>svg,.icon-button>svg,.secondary>svg,.presentation-download-icon>svg,button[aria-busy=true]{animation:none!important;transition:none!important}
+}
+@media print{
+ .action-effect{display:none!important}
+ [data-motion-entering]{transform:none!important}
+ .sidebar,.workspace,button,button::after,.toast,.toast>svg,.button-spinner,.presentation-download-icon>svg{animation:none!important;transition:none!important}
+}
