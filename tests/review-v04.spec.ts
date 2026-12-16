@@ -1,8 +1,10 @@
+import { fillDemoCredentials } from './demo-login';
 import { test, expect, type Locator, type Page } from '@playwright/test';
 
 async function enterProfile(page: Page, role = 'Agent pilote') {
   await page.goto('./#/login', { waitUntil: 'domcontentloaded' });
   await page.getByRole('combobox', { name: 'Profil de démonstration', exact: true }).selectOption({ label: role });
+  await fillDemoCredentials(page);
   await page.getByRole('button', { name: 'Ouvrir la démonstration', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText(role === 'Autorité de validation' ? 'Centre de validation' : 'Vue d’ensemble');
 }

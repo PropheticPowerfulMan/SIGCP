@@ -1,6 +1,6 @@
 # IMPERIUM RDC · SIGCP
 
-**Système Intégré de Gestion des Courriers Présidentiels — démonstration 0.9 publiée**
+**Système Intégré de Gestion des Courriers Présidentiels — démonstration 0.10**
 
 Une information maîtrisée. Une action mieux coordonnée.
 
@@ -10,13 +10,29 @@ Proposition technique non homologuée. Institutions, services, agents, référen
 
 ## Accéder à la démonstration
 
-[Ouvrir IMPERIUM RDC](https://propheticpowerfulman.github.io/SIGCP/). La version 0.9 est publiée et contrôlée : 62 tests Node, 46 parcours Chromium réussis sans reprise, un test de captures facultatif ignoré. [Télécharger le dossier fonctionnel illustré 0.6 de 35 pages](https://propheticpowerfulman.github.io/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf).
+[Ouvrir IMPERIUM RDC](https://propheticpowerfulman.github.io/SIGCP/) · [Lire les nouveautés de la version 0.10](docs/RELEASE_V010.md) · [Télécharger le dossier illustré 0.6 de 35 pages](https://propheticpowerfulman.github.io/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf)
 
-L’entrée propose **Agent pilote**, **Responsable du courrier** et **Autorité de validation**. Choisir un profil puis « Ouvrir la démonstration ». Aucun mot de passe réel n’est demandé. Ces profils illustrent des usages et n’attribuent aucun droit de sécurité. La session de présentation résiste au rechargement et se ferme depuis le profil.
+Choisissez un profil, cliquez sur **Utiliser les identifiants de démonstration**, puis sur **Ouvrir la démonstration**. Vous pouvez aussi remplir les deux champs manuellement avec le mot de passe public `DEMO-SIGCP-2026` et l’adresse associée au profil choisi.
 
-## Évolution 0.9 · effets visibles et mise à jour centrale
+| Profil fictif | Adresse e-mail |
+| --- | --- |
+| Agent pilote | `agent@demo.imperium.test` |
+| Responsable du courrier | `courrier@demo.imperium.test` |
+| Autorité de validation | `validation@demo.imperium.test` |
 
-La version **0.9** est publiée : [CI principale](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47321988074), 62 tests Node et 46 parcours Chromium réussis, une capture facultative ignorée. Audit npm : zéro vulnérabilité signalée. Les six parcours Motion et les deux nouveaux cycles réels de mise à jour sont inclus dans ces 46 parcours.
+La vérification se fait dans le navigateur. L’application ne transmet ni n’enregistre les identifiants saisis. Les trois profils illustrent des usages sans accorder d’habilitation institutionnelle. La session de l’onglet peut être reprise pendant huit heures, avec un contrôle à chaque chargement. Pour la fermer, ouvrez le profil puis choisissez **Fermer la session de démonstration**.
+
+## Version 0.10 · connexion et mise à jour obligatoire
+
+La première ouverture de cette version demande de choisir à nouveau un profil si vous aviez une session 0.9. Vos dossiers enregistrés et vos préférences locales sont conservés.
+
+L’application recherche les mises à jour en ligne quand elle est visible. Pour lancer une recherche, ouvrez **Paramètres → Version et mises à jour → Vérifier les mises à jour**. Une fenêtre centrale bloque la navigation dès qu’une nouvelle version est prête. Si vous créez un courrier ou saisissez un motif de correction, choisissez **Terminer ma saisie**, enregistrez votre travail, puis cliquez sur **Mettre à jour maintenant**.
+
+Les [protections et limites du pilote](docs/SECURITY_MODEL.md) détaillent le stockage local, les restrictions du navigateur et les contrôles de publication.
+
+## Historique 0.9 · effets visibles et mise à jour centrale
+
+La version **0.9** a été publiée avec la [CI principale](https://github.com/PropheticPowerfulMan/SIGCP/actions/runs/47321988074). Elle comptait 62 tests Node et 46 parcours Chromium réussis, une capture facultative ignorée. L’audit npm ne signalait aucune vulnérabilité. Les six parcours Motion et les deux cycles réels de mise à jour étaient inclus dans ces 46 parcours.
 
 - La fenêtre de mise à jour apparaît automatiquement au centre lorsqu’une nouvelle version complète est prête. Elle conserve l’emblème, le filigrane et le bandeau tricolore, bloque Échap et le fond, puis demande **Mettre à jour maintenant**.
 - Un formulaire de création peut être terminé et enregistré avant le rechargement. Une activation depuis un autre onglet ne force pas le rechargement de cet onglet en cours de saisie. L’activation d’une version déjà préparée fonctionne hors connexion.
@@ -131,7 +147,7 @@ Identifiant, point d’entrée et périmètre restent `/SIGCP/`, en mode `standa
 
 Après une première ouverture en ligne et l’activation du service worker, les ressources statiques connues et le seul PDF public de présentation sont disponibles dans le cache. Les dossiers créés restent dans `localStorage`, indépendamment du cache PWA. Les documents métier ne deviennent pas des ressources publiques ou hors connexion.
 
-La mise à jour exige une confirmation et reste bloquée pendant l’édition d’un formulaire. Le nettoyage vise uniquement les caches `imperium-sigcp-shell-`. Voir le [guide PWA](docs/PWA_INSTALLATION.md).
+La fenêtre obligatoire s’affiche lorsqu’une mise à jour complète est prête. Le rechargement attend la fin de la saisie protégée et votre confirmation. Le nettoyage vise uniquement les caches `imperium-sigcp-shell-`. Voir le [guide PWA](docs/PWA_INSTALLATION.md) et la [procédure de mise à jour 0.10](docs/RELEASE_V010.md).
 
 ## Portée et documentation
 

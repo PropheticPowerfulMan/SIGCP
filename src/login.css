@@ -197,3 +197,66 @@
   .login-capabilities>div>svg{width:16px;height:16px}
   .login-page .login-footer{padding-inline:20px}
 }
+
+/* Public demonstration access: clear account guidance and native credential fields. */
+@media(min-width:961px){.login-access-inner{max-width:480px}}
+.login-profile-description{font-size:13px;line-height:1.65;color:var(--muted);margin:9px 0 0}
+.login-page .login-access{padding-top:0;align-items:flex-start}
+.login-page .login-access-label{margin-bottom:7px}
+.login-page .login-access h1{font-size:clamp(25px,2.4vw,34px);line-height:1.24;letter-spacing:-.8px}
+.login-page .login-intro{font-size:14px;line-height:1.55;margin-top:7px}
+.login-page .login-form{margin-top:18px}
+.login-page .login-form>label{margin-bottom:6px;font-size:14px}
+.login-page .login-select-wrap select{min-height:46px}
+.login-page .login-profile-description{margin-top:5px}
+.login-demo-access{margin-top:13px}
+.login-demo-access .login-fill-demo{width:100%;gap:8px;min-height:44px;white-space:normal;justify-content:center;text-align:center;font-size:14px;line-height:1.4;padding:8px 10px;background:var(--soft)}
+.login-demo-access .login-fill-demo svg{flex-shrink:0}
+.login-demo-access .login-demo-public{display:block;margin-top:6px;color:var(--muted);text-align:center;font-size:12px;line-height:1.6}
+.login-demo-public code{font:600 13px/1.6 'IBM Plex Sans',sans-serif;color:var(--ink);white-space:nowrap;display:inline-block}
+.login-credential-field{margin-top:14px;min-width:0}
+.login-credential-field>label{display:block;margin:0 0 8px;font-size:14px;font-weight:500;line-height:1.5;color:var(--ink)}
+.login-field-wrap{display:flex;align-items:center;gap:10px;min-width:0;min-height:54px;padding:0 12px;border:1px solid var(--control-border);border-radius:8px;background:var(--input);color:var(--muted)}
+.login-field-wrap>svg{flex-shrink:0}
+.login-field-wrap>input{display:block;flex:1;min-width:0;width:100%;min-height:52px;padding:11px 0;border:0;border-radius:0;box-shadow:none;background:transparent;color:var(--ink);font-size:16px;line-height:1.5}
+.login-field-wrap>input:focus-visible{outline:none}
+.login-field-wrap:focus-within{outline:3px solid var(--action-focus);outline-offset:3px;box-shadow:0 0 0 5px var(--action-ring)}
+.login-field-wrap[data-invalid=true]{border-color:var(--danger-border)}
+.login-password-toggle{flex-shrink:0;width:44px;height:44px;margin-right:-7px;border-radius:6px;background:transparent;color:var(--muted);padding:10px}
+.login-password-toggle:hover{background:var(--soft);color:var(--ink)}
+.login-password-toggle:focus-visible{outline:3px solid var(--action-focus);outline-offset:1px}
+
+.login-page .login-field-error{font-size:13px;line-height:1.7;color:var(--danger-ink);margin-top:7px}
+.login-page .login-error-summary{padding:13px 15px;border:1px solid var(--danger-border);border-radius:8px;background:var(--danger-bg);color:var(--danger-ink);margin-top:18px;font-size:14px;line-height:1.65}
+.login-error-summary>p{font-weight:600}
+.login-error-summary ul{margin:8px 0 0;padding-left:19px}
+.login-error-summary li{padding-left:2px}
+.login-error-summary li>button{display:inline;text-align:left;white-space:normal;min-height:44px;padding:5px 0;border-radius:3px;background:transparent;color:inherit;font-size:13px;line-height:1.6;text-decoration:underline;text-underline-offset:3px}
+.login-form .login-no-credentials{font-size:12px;text-align:center;align-items:flex-start;line-height:1.7}
+.login-form .login-no-credentials>svg{flex-shrink:0;margin-top:3px}
+@media(min-width:1101px),(min-width:961px) and (orientation:landscape){
+ .login-page .login-vision{position:sticky;top:16px;align-self:start;min-height:calc(100svh - 140px)}
+}
+@media(max-width:600px){
+ .login-page .login-header{padding-block:11px;min-height:82px}
+ .login-demo-access .login-fill-demo{font-size:13px;padding-inline:6px}
+ .login-credential-field{margin-top:12px}
+ .login-field-wrap{gap:9px;padding-inline:11px}
+ .login-page .login-error-summary{padding:12px}
+ .login-page .login-credential-field>label{margin-bottom:5px}
+ .login-page .login-field-wrap{min-height:48px}
+ .login-page .login-field-wrap>input{min-height:46px;padding-block:8px}
+ .login-page .login-form .login-enter{margin-top:16px;min-height:50px}
+}
+@media(max-width:360px){
+ .login-field-wrap>svg,.login-demo-access .login-fill-demo>svg:first-child{display:none}
+ .login-page .login-field-wrap{padding-inline:7px}
+ .login-page .login-access{padding-inline:10px}
+ .login-page .login-access-inner{padding-inline:13px}
+}
+@media(forced-colors:active){
+ .login-demo-access,.login-field-wrap{background:Canvas;color:CanvasText;border-color:ButtonText}
+ .login-password-toggle{color:ButtonText}
+ .login-field-wrap:focus-within,.login-password-toggle:focus-visible{outline-color:Highlight;box-shadow:none}
+ .login-page .login-field-error,.login-page .login-error-summary{color:CanvasText;border-color:ButtonText}
+}

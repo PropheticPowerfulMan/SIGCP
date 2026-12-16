@@ -11,13 +11,15 @@ export interface PwaState {
   updateApplying: boolean;
   updateRequiresReload: boolean;
   updateError: string;
+  updateChecking: boolean;
+  updateMessage: string;
   offline: boolean;
   shellReady: boolean;
   registrationError: boolean;
 }
 
 const listeners = new Set<() => void>();
-const serverSnapshot: PwaState = { installed: false, canInstall: false, updateReady: false, updateApplying: false, updateRequiresReload: false, updateError: '', offline: false, shellReady: false, registrationError: false };
+const serverSnapshot: PwaState = { installed: false, canInstall: false, updateReady: false, updateApplying: false, updateRequiresReload: false, updateError: '', updateChecking: false, updateMessage: '', offline: false, shellReady: false, registrationError: false };
 let state: PwaState = { ...serverSnapshot };
 let initialized = false;
 let deferredPrompt: InstallPromptEvent | null = null;
@@ -25,6 +27,14 @@ let registration: ServiceWorkerRegistration | null = null;
 let registrationPromise: Promise<ServiceWorkerRegistration | null> | null = null;
 let reloadRequested = false;
 let updateTimeout: ReturnType<typeof setTimeout> | null = null;
+let checkPromise: Promise<void> | null = null;
+let nativeCheck: Promise<void> | null = null;
+let checkNeedsFeedback = false;
+let lastCheck = 0;
+let syncRegistration: (() => void) | null = null;
+let readyWorker: ServiceWorker | null = null;
+let controllerListenerInstalled = false;
+let currentController: ServiceWorker | null = null;
 
 function clearUpdateTimeout() {
   if (updateTimeout !== null) clearTimeout(updateTimeout);
@@ -59,7 +69,10 @@ export function initializePwaEvents() {
     update({ canInstall: true });
   });
   window.addEventListener('appinstalled', () => { deferredPrompt = null; update({ installed: true, canInstall: false }); });
-  window.addEventListener('online', () => update({ offline: false }));
+  window.addEventListener('online', () => {
+    update({ offline: false });
+    if (!registration) void registerPwa();
+  });
   window.addEventListener('offline', () => update({ offline: true }));
   const display = window.matchMedia('(display-mode: standalone)');
   display.addEventListener?.('change', () => update({ installed: isStandalone() }));
@@ -91,90 +104,161 @@ export function applyPwaUpdate(): boolean {
     window.location.reload();
     return true;
   }
-  const worker = registration?.waiting;
+  const worker = registration?.waiting ?? readyWorker;
+  if (worker?.state === 'activated') {
+    update({ updateApplying: true, updateRequiresReload: true, updateError: '' });
+    window.location.reload();
+    return true;
+  }
   if (!worker || worker.state === 'redundant') {
+    syncRegistration?.();
     failUpdate('La mise à jour n’est plus prête. Reconnectez-vous au réseau puis réessayez la vérification.');
     return false;
   }
   reloadRequested = true;
   update({ updateApplying: true, updateError: '' });
   updateTimeout = setTimeout(() => failUpdate('L’activation prend plus de temps que prévu. Vos données sont conservées. Réessayez la mise à jour.'), 20_000);
+  // Another tab may already be activating the complete worker. Wait for its
+  // controllerchange after this tab's explicit confirmation instead of racing it.
+  if (worker.state === 'activating') return true;
   try { worker.postMessage({ type: 'SKIP_WAITING' }); return true; }
   catch { failUpdate('L’activation n’a pas abouti. Vos données sont conservées. Réessayez la mise à jour.'); return false; }
 }
 
 /** A ready, fully cached worker can activate offline; only discovery needs the network. */
-export async function checkPwaUpdate(): Promise<void> {
-  if (!registration) return;
-  update({ updateError: '' });
-  let timeout: ReturnType<typeof setTimeout> | undefined;
-  try {
-    await Promise.race([
-      registration.update(),
-      new Promise<never>((_, reject) => { timeout = setTimeout(() => reject(new Error('Update check timeout')), 12_000); }),
-    ]);
-    if (registration.waiting) update({ updateReady: true });
-  } catch {
-    update({ updateError: navigator.onLine ? 'La vérification a échoué. Réessayez dans quelques instants.' : 'La vérification nécessite une connexion. La version déjà prête peut être installée hors connexion.' });
-  } finally { if (timeout !== undefined) clearTimeout(timeout); }
+export function checkPwaUpdate(): Promise<void> { return runUpdateCheck(true); }
+
+function runUpdateCheck(notify: boolean): Promise<void> {
+  if (notify) {
+    checkNeedsFeedback = true;
+    update({ updateChecking: true, updateError: '', updateMessage: 'Vérification de la version disponible…' });
+  }
+  if (checkPromise) return checkPromise;
+  const operation = (async () => {
+    let timeout: ReturnType<typeof setTimeout> | undefined;
+    let message = '', error = '';
+    try {
+      const observed = registration ?? await registerPwa();
+      if (!observed) {
+        message = 'La vérification des mises à jour n’est pas disponible sur ce navigateur ou cet aperçu.';
+        return;
+      }
+      syncRegistration?.();
+      if (!navigator.onLine) {
+        if (state.updateReady) message = 'La version prête peut être activée hors connexion.';
+        else error = 'Reconnectez-vous au réseau pour rechercher une nouvelle version.';
+        return;
+      }
+      lastCheck = Date.now();
+      // A UI timeout does not cancel the browser's request. Keep that same request
+      // until it really settles so a retry/focus/poll cannot launch duplicates.
+      if (!nativeCheck) {
+        const request = observed.update().then(() => {}).finally(() => { if (nativeCheck === request) nativeCheck = null; });
+        nativeCheck = request;
+      }
+      await Promise.race([
+        nativeCheck,
+        new Promise<never>((_, reject) => { timeout = setTimeout(() => reject(new Error('Update check timeout')), 12_000); }),
+      ]);
+      syncRegistration?.();
+      message = state.updateReady ? 'Une nouvelle version est prête.' : observed.installing ? 'Une version est en cours de préparation. La fenêtre de mise à jour apparaîtra dès qu’elle sera prête.' : 'Aucune nouvelle version n’est disponible.';
+    } catch {
+      error = navigator.onLine ? 'La vérification n’a pas abouti. Réessayez dans quelques instants.' : 'Reconnectez-vous au réseau pour rechercher une nouvelle version. La version déjà prête peut être activée hors connexion.';
+    } finally {
+      if (timeout !== undefined) clearTimeout(timeout);
+      if (checkNeedsFeedback) update({ updateChecking: false, updateError: error, updateMessage: message });
+      checkNeedsFeedback = false;
+    }
+  })();
+  checkPromise = operation;
+  void operation.finally(() => { if (checkPromise === operation) checkPromise = null; });
+  return operation;
 }
 
 export function registerPwa(): Promise<ServiceWorkerRegistration | null> {
   initializePwaEvents();
   if (!import.meta.env.PROD || !('serviceWorker' in navigator) || !window.isSecureContext) return Promise.resolve(null);
   if (registrationPromise) return registrationPromise;
+  if (!controllerListenerInstalled) {
+    controllerListenerInstalled = true;
+    currentController = navigator.serviceWorker.controller;
+    // Bind once, before register resolves, including registration retries.
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      const next = navigator.serviceWorker.controller;
+      const replacing = Boolean(currentController && next && currentController !== next);
+      currentController = next;
+      update({ shellReady: !!next });
+      if (reloadRequested && next) {
+        clearUpdateTimeout();
+        reloadRequested = false;
+        window.location.reload();
+      } else if (replacing) {
+        update({ updateReady: true, updateRequiresReload: true, updateApplying: false, updateError: '', updateMessage: 'La nouvelle version a été activée dans un autre onglet.' });
+      }
+    });
+  }
   registrationPromise = (async () => {
     try {
       registration = await navigator.serviceWorker.register('/SIGCP/sw.js', { scope: '/SIGCP/', updateViaCache: 'none' });
       const observed = registration;
-      let hadController = !!navigator.serviceWorker.controller;
-      const showWaiting = () => {
-        // A first installation briefly enters waiting too; it is not an update.
-        if (observed.waiting && (hadController || observed.active)) update({ updateReady: true, updateError: '' });
+      const watched = new WeakSet<ServiceWorker>();
+      const syncWaiting = () => {
+        const waiting = observed.waiting;
+        const replacing = Boolean(waiting && (currentController || (observed.active && observed.active !== waiting)));
+        if (waiting && waiting.state === 'installed' && replacing) {
+          readyWorker = waiting;
+          watchWorker(waiting);
+          update({ updateReady: true, updateError: '', updateMessage: 'Une nouvelle version est prête.' });
+        } else if (!state.updateRequiresReload && readyWorker?.state !== 'activating' && readyWorker?.state !== 'activated') {
+          if (readyWorker?.state === 'redundant') readyWorker = null;
+          update({ updateReady: false });
+        }
+        update({ shellReady: !!observed.active || !!navigator.serviceWorker.controller });
       };
-      showWaiting();
-      const observeInstalling = (worker: ServiceWorker | null) => {
-        worker?.addEventListener('statechange', () => {
+      const watchWorker = (worker: ServiceWorker | null) => {
+        if (!worker || watched.has(worker)) return;
+        watched.add(worker);
+        const replacesExisting = !!currentController || !!(observed.active && observed.active !== worker);
+        const changed = () => {
           if (worker.state === 'installed') {
-            showWaiting();
-            if (!navigator.serviceWorker.controller && observed.active) update({ shellReady: true });
+            // The registration's waiting reference can follow statechange by a task.
+            syncWaiting();
+            queueMicrotask(syncWaiting);
+            window.setTimeout(syncWaiting, 0);
+          } else if (worker.state === 'activated') {
+            if (replacesExisting && !reloadRequested) update({ updateReady: true, updateRequiresReload: true, updateApplying: false, updateError: '' });
+            syncWaiting();
+            worker.removeEventListener('statechange', changed);
           } else if (worker.state === 'redundant') {
             update({ registrationError: true, shellReady: !!observed.active });
             if (reloadRequested) failUpdate('La nouvelle version n’a pas pu être activée. La version actuelle reste disponible. Réessayez après reconnexion.');
+            syncWaiting();
+            worker.removeEventListener('statechange', changed);
           }
-        });
+        };
+        worker.addEventListener('statechange', changed);
       };
-      observeInstalling(observed.installing);
-      observed.addEventListener('updatefound', () => observeInstalling(observed.installing));
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        const controlled = !!navigator.serviceWorker.controller;
-        update({ shellReady: controlled });
-        if (reloadRequested) {
-          clearUpdateTimeout();
-          reloadRequested = false;
-          window.location.reload();
-        } else if (hadController && controlled) {
-          // Another tab can activate the worker. Keep this old page blocked until its
-          // own form is safe and the person confirms the final page reload.
-          update({ updateReady: true, updateRequiresReload: true, updateApplying: false, updateError: '' });
-        }
-        hadController = controlled;
-      });
+      syncRegistration = syncWaiting;
+      watchWorker(observed.installing);
+      watchWorker(observed.waiting);
+      syncWaiting();
+      observed.addEventListener('updatefound', () => watchWorker(observed.installing));
       void navigator.serviceWorker.ready.then(ready => { if (ready.scope.endsWith('/SIGCP/')) update({ shellReady: true }); });
-      let lastCheck = Date.now();
-      const checkWhenVisible = () => {
-        if (document.visibilityState === 'visible' && navigator.onLine && Date.now() - lastCheck > 60 * 1000) {
-          lastCheck = Date.now();
-          void observed.update().catch(() => {});
+      lastCheck = Date.now();
+      const checkWhenVisible = (force = false) => {
+        if (document.visibilityState === 'visible' && navigator.onLine && !state.updateApplying && (force || Date.now() - lastCheck >= 15_000)) {
+          void runUpdateCheck(false);
         }
       };
-      document.addEventListener('visibilitychange', checkWhenVisible);
-      window.addEventListener('focus', checkWhenVisible);
-      window.addEventListener('online', () => { lastCheck = 0; checkWhenVisible(); });
-      window.setInterval(checkWhenVisible, 5 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => checkWhenVisible());
+      window.addEventListener('focus', () => checkWhenVisible());
+      window.addEventListener('online', () => checkWhenVisible(true));
+      window.setInterval(() => checkWhenVisible(), 60_000);
       update({ shellReady: !!observed.active, registrationError: false });
       return observed;
     } catch {
+      registration = null;
+      registrationPromise = null;
       update({ registrationError: true, shellReady: false });
       return null;
     }

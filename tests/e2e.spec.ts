@@ -1,14 +1,16 @@
+import { fillDemoCredentials } from './demo-login';
 import { test, expect, type Page } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 
 async function openDemo(page: Page, hash = '') {
-  await page.addInitScript(() => {
-    sessionStorage.setItem('imperium-demo-session', JSON.stringify({version: 1, role: 'Agent pilote', startedAt: new Date().toISOString()}));
-  });
   page.on('pageerror', error => console.log('[bootstrap pageerror]', error.message));
   page.on('console', message => { if (message.type() === 'error') console.log('[browser console]', message.text()); });
   page.on('response', response => { if (response.status() >= 400) console.log('[resource]', response.status(), response.url()); });
   await page.goto(hash ? './#/' + hash : './', { waitUntil: 'domcontentloaded' });
+  await fillDemoCredentials(page);
+  await page.getByRole('button', { name: 'Ouvrir la démonstration', exact: true }).click();
+  await expect(page.locator('.app')).toBeVisible();
+  await expect(page).toHaveURL(url => url.hash === '#/' + (hash || 'dashboard'));
   try { await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 30000 }); }
   catch (error) {
     console.log('[bootstrap body]', await page.locator('body').innerText({ timeout: 3000 }).catch(() => 'body unavailable'));

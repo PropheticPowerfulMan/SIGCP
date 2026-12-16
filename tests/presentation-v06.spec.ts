@@ -1,3 +1,4 @@
+import { fillDemoCredentials } from './demo-login';
 import { test, expect, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -7,6 +8,7 @@ const filename = 'IMPERIUM_RDC_Presentation.pdf';
 const digest = (value: Buffer) => createHash('sha256').update(value).digest('hex');
 async function enter(page: Page) {
   await page.goto('./#/login');
+  await fillDemoCredentials(page);
   await page.getByRole('button', { name: 'Ouvrir la démonstration', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
 }
@@ -56,7 +58,7 @@ test('le téléchargement bloque les doubles actions et refuse une page HTML ava
   const event = page.waitForEvent('download');
   await button.click();
   expect((await event).suggestedFilename()).toBe(filename);
-  await expect(page.getByRole('status')).toContainText('PDF prêt');
+  await expect(page.locator('.presentation-card').getByRole('status')).toContainText('PDF prêt');
 });
 });
 
