@@ -1,7 +1,9 @@
+import { fillDemoCredentials } from './demo-login';
 import { test, expect, type Page } from '@playwright/test';
 
 async function enterDemo(page: Page) {
   await page.goto('./#/login', { waitUntil: 'domcontentloaded' });
+  await fillDemoCredentials(page);
   await page.getByRole('button', { name: 'Ouvrir la démonstration', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
   await expect(page.locator('[data-action-effect]')).toHaveCount(0);
@@ -311,6 +313,7 @@ test('les boutons montrent un survol net et une vraie pression sur ordinateur et
   test.setTimeout(120_000);
   await page.emulateMedia({ reducedMotion: 'no-preference', forcedColors: 'none' });
   await page.goto('./#/login', { waitUntil: 'domcontentloaded' });
+  await fillDemoCredentials(page);
   const enter = page.getByRole('button', { name: 'Ouvrir la démonstration', exact: true });
   await enter.hover();
   await expect.poll(() => enter.evaluate(element => new DOMMatrixReadOnly(getComputedStyle(element).transform).m42)).toBeLessThanOrEqual(-1.9);
@@ -328,6 +331,7 @@ test('les boutons montrent un survol net et une vraie pression sur ordinateur et
   try {
     const touchPage = await touchContext.newPage();
     await touchPage.goto('./#/login', { waitUntil: 'domcontentloaded' });
+    await fillDemoCredentials(touchPage);
     const touchEnter = touchPage.getByRole('button', { name: 'Ouvrir la démonstration', exact: true });
     await touchEnter.scrollIntoViewIfNeeded();
     await expect.poll(() => touchPage.evaluate(() => document.getAnimations().filter(animation => animation.id.startsWith('imperium-motion')).length)).toBe(0);

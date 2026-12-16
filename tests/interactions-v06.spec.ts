@@ -1,9 +1,11 @@
+import { fillDemoCredentials } from './demo-login';
 import { test, expect, type Page } from '@playwright/test';
 
 test.use({ reducedMotion: 'no-preference', forcedColors: 'none' });
 
 async function enterDemo(page: Page) {
   await page.goto('./#/login', { waitUntil: 'domcontentloaded' });
+  await fillDemoCredentials(page);
   await page.getByRole('button', { name: 'Ouvrir la démonstration', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
   await expect(page.locator('[data-action-effect]')).toHaveCount(0);

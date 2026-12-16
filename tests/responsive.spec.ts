@@ -1,9 +1,11 @@
+import { fillDemoCredentials } from './demo-login';
 import { test, expect, type Locator, type Page } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 test.use({ hasTouch: true });
 
 async function enterDemo(page: Page) {
   await page.goto('./', { waitUntil: 'domcontentloaded' });
+  await fillDemoCredentials(page);
   await page.getByRole('button', { name: 'Ouvrir la démonstration', exact: true }).tap();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
 }
@@ -102,6 +104,7 @@ test('tablette 820 : rail par défaut, cartes, formulaire confortable, préfére
   expect(await page.evaluate(() => localStorage.getItem('imperium-sidebar-collapsed'))).toBeNull();
   await page.getByRole('button', { name: 'Ouvrir la démonstration', exact: true }).waitFor();
   await viewportCapture(page, 'login-tablet');
+  await fillDemoCredentials(page);
   await page.getByRole('button', { name: 'Ouvrir la démonstration', exact: true }).tap();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
   const sidebar = page.getByRole('complementary', { name: 'Navigation principale', exact: true });

@@ -4,14 +4,27 @@ import { CheckCircle2, Download, LoaderCircle, MonitorSmartphone, RefreshCw, Sha
 import { Modal, Notice } from './ui';
 import { applyPwaUpdate, checkPwaUpdate, getPwaServerState, getPwaState, initializePwaEvents, installationGuide, promptNativeInstall, subscribePwa, type PwaState } from './pwa';
 import './pwa.css';
+import { APP_VERSION } from './version';
 
 export interface InstallPromptProps { compact?: boolean; className?: string; updateBlocked?: boolean; }
+
+/** Shared real update check, also suitable for the Settings page. */
+export function PwaUpdateCheck() {
+  const pwa = useSyncExternalStore(subscribePwa, getPwaState, getPwaServerState);
+  const messageId = useId();
+  return <div className="pwa-update-check">
+    <button className="secondary" type="button" disabled={pwa.updateChecking || pwa.updateApplying} aria-busy={pwa.updateChecking} aria-describedby={messageId} onClick={() => { void checkPwaUpdate(); }}>
+      {pwa.updateChecking ? <LoaderCircle size={17} className="button-spinner" aria-hidden="true" /> : <RefreshCw size={17} aria-hidden="true" />}
+      {pwa.updateChecking ? 'Vérification…' : 'Vérifier les mises à jour'}
+    </button>
+    <p id={messageId} className={pwa.updateError ? 'pwa-check-status pwa-check-error' : 'pwa-check-status'} role="status" aria-atomic="true">{pwa.updateError || pwa.updateMessage || `Version actuelle ${APP_VERSION}. Vous pouvez rechercher une mise à jour sans effacer vos dossiers.`}</p>
+  </div>;
+}
 
 function UpdateDialog({ pwa, blocked, onReturnToForm }: { pwa: PwaState; blocked: boolean; onReturnToForm: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const titleId = useId(), descriptionId = useId();
-  const [checking, setChecking] = useState(false);
   useEffect(() => {
     const element = dialog.current;
     if (!element) return;
@@ -23,23 +36,23 @@ function UpdateDialog({ pwa, blocked, onReturnToForm }: { pwa: PwaState; blocked
       queueMicrotask(() => { if (previous?.isConnected && !previous.closest('[inert]')) previous.focus({ preventScroll: true }); });
     };
   }, []);
-  const busy = pwa.updateApplying || checking;
+  const busy = pwa.updateApplying || pwa.updateChecking;
   return createPortal(<dialog ref={dialog} className="modal pwa-update-dialog" aria-labelledby={titleId} aria-describedby={descriptionId} onCancel={event => event.preventDefault()}>
     <span className="pwa-update-national-strip" aria-hidden="true" />
     <span className="rdc-watermark rdc-window-watermark" aria-hidden="true" />
     <div className="pwa-update-content">
-      <div className="pwa-update-identity"><img src="/SIGCP/brand/emblem-presidence.jpg" alt="" width="72" height="72" /><span>IMPERIUM RDC<small>Votre espace de travail évolue</small></span></div>
+      <div className="pwa-update-identity"><img src="/SIGCP/brand/emblem-presidence.jpg" alt="" width="72" height="72" /><span>IMPERIUM RDC<small>Version actuelle {APP_VERSION}</small></span></div>
       <span className="pwa-update-label"><RefreshCw size={15} aria-hidden="true" />Mise à jour requise</span>
       <h2 id={titleId} ref={heading} tabIndex={-1}>Une nouvelle version est prête</h2>
       <p id={descriptionId}>{pwa.updateRequiresReload ? 'La nouvelle version a été activée dans un autre onglet. Rechargez cet espace pour continuer avec la même version.' : 'La nouvelle version est téléchargée et prête. Mettez à jour cet espace pour profiter des dernières améliorations et continuer.'}</p>
       <div className="pwa-update-preserved"><ShieldCheck size={21} aria-hidden="true" /><p>Vos dossiers enregistrés et vos préférences locales sont conservés. L’application sera rechargée.</p></div>
-      {blocked && <Notice>Un formulaire est ouvert. Terminez et enregistrez votre saisie avant la mise à jour. Cette fenêtre reviendra automatiquement dès que le formulaire sera fermé.</Notice>}
+      {blocked && <Notice>Un formulaire est ouvert. Terminez et enregistrez votre saisie avant la mise à jour. Cette fenêtre reviendra automatiquement dès que la saisie sera enregistrée ou fermée.</Notice>}
       {pwa.offline && <p className="pwa-update-offline"><WifiOff size={17} aria-hidden="true" />La version déjà prête peut être activée hors connexion.</p>}
       {pwa.updateError && <p className="pwa-update-error" role="alert">{pwa.updateError}</p>}
       <div className="pwa-update-actions">
         {blocked && <button className="primary" type="button" onClick={onReturnToForm}>Terminer ma saisie</button>}
         {!blocked && <button className="primary pwa-apply-update" type="button" disabled={busy} aria-busy={pwa.updateApplying} onClick={() => applyPwaUpdate()}>{pwa.updateApplying ? <LoaderCircle size={20} className="button-spinner" aria-hidden="true" /> : <RefreshCw size={20} aria-hidden="true" />}{pwa.updateApplying ? 'Mise à jour en cours…' : 'Mettre à jour maintenant'}</button>}
-        {pwa.updateError && <button className="secondary" type="button" disabled={busy} aria-busy={checking} onClick={() => { setChecking(true); void checkPwaUpdate().finally(() => setChecking(false)); }}>{checking ? <LoaderCircle size={17} className="button-spinner" aria-hidden="true" /> : <RefreshCw size={17} aria-hidden="true" />}{checking ? 'Vérification…' : 'Vérifier à nouveau'}</button>}
+        {pwa.updateError && <button className="secondary" type="button" disabled={busy} aria-busy={pwa.updateChecking} onClick={() => { void checkPwaUpdate(); }}>{pwa.updateChecking ? <LoaderCircle size={17} className="button-spinner" aria-hidden="true" /> : <RefreshCw size={17} aria-hidden="true" />}{pwa.updateChecking ? 'Vérification…' : 'Vérifier à nouveau'}</button>}
       </div>
       <p className="pwa-update-footnote" role="status">{pwa.updateApplying ? 'Activation de la version prête. Ne fermez pas cette fenêtre.' : 'Une fois la mise à jour appliquée, vous retrouverez votre espace de travail.'}</p>
     </div>
@@ -100,6 +113,7 @@ export function InstallPrompt({ compact = false, className = '', updateBlocked =
       <ol className="pwa-guide-steps">{guide.steps.map((step, index) => <li key={step}><span>{index + 1}</span><p>{step}</p></li>)}</ol>
       <Notice>La possibilité d’installer dépend de votre navigateur et de votre système. Après une première ouverture en ligne, la coque du pilote peut fonctionner hors connexion. Les courriers et les journaux restent locaux ; aucune donnée réelle ne doit être saisie.</Notice>
       {pwa.registrationError && <Notice danger>La préparation hors connexion n’a pas abouti sur ce navigateur. Vérifiez la connexion puis rouvrez la version publiée avant de l’utiliser hors ligne.</Notice>}
+      <div className="pwa-guide-update"><h3>Version et mises à jour</h3><PwaUpdateCheck /></div>
       <div className="form-actions"><button className="primary" type="button" onClick={() => setGuideOpen(false)}>J’ai compris</button></div>
     </Modal>}
     {pwa.updateReady && (!updateBlocked || !updateDeferredForForm) && <UpdateDialog pwa={pwa} blocked={updateBlocked} onReturnToForm={() => setUpdateDeferredForForm(true)} />}

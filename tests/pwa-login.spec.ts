@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { fillDemoCredentials } from './demo-login';
 import AxeBuilder from '@axe-core/playwright';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
@@ -54,6 +55,7 @@ async function visitLogin(page: Page) {
 }
 async function enterDemo(page: Page) {
   await visitLogin(page);
+  await fillDemoCredentials(page);
   await page.getByRole('button', { name: OPEN_DEMO, exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble', { timeout: 30_000 });
 }
@@ -85,7 +87,8 @@ test('un nouveau visiteur arrive sur la connexion de démonstration sans mot de 
   await expect(page).toHaveURL(LOGIN_ROUTE);
   await expect(page.getByRole('main')).toContainText(/démonstration|fictif/i);
   await expect(page.getByRole('combobox', { name: /Profil de démonstration/ })).toHaveValue('Agent pilote');
-  await expect(page.locator('input[type="password"]')).toHaveCount(0);
+  await expect(page.locator('input[type="email"]')).toHaveValue('');
+  await expect(page.locator('input[type="password"]')).toHaveValue('');
   const emblem = page.getByRole('img', { name: 'Emblème fourni de la Présidence de la République démocratique du Congo', exact: true });
   await expect(emblem).toBeVisible();
   await expect(emblem).toHaveAttribute('src', /\/SIGCP\/brand\/emblem-presidence\.jpg$/);
@@ -95,6 +98,7 @@ test('un nouveau visiteur arrive sur la connexion de démonstration sans mot de 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
   if (capture) await capturePresentation(page, 'login-mobile');
   await expect(page.getByRole('button', { name: OPEN_DEMO, exact: true })).toBeEnabled();
+  await fillDemoCredentials(page);
   await page.getByRole('button', { name: OPEN_DEMO, exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
   await expect(page.getByRole('button', { name: /Courriers enregistrés/ })).toContainText('42');
@@ -268,6 +272,7 @@ test('le bouton Installer ouvre une aide accessible lorsque le navigateur ne pro
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
   await expect(loginInstall).toBeFocused();
+  await fillDemoCredentials(page);
   await page.getByRole('button', { name: OPEN_DEMO, exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
   const install = page.getByRole('button', { name: 'Installer IMPERIUM RDC sur cet appareil', exact: true });
@@ -285,6 +290,7 @@ test('une vraie mise à jour impose une fenêtre centrale, résiste à Escape et
   try {
     await page.setViewportSize({ width: 390, height: 844 });
     await installFirstWorker(page, origin.url);
+    await fillDemoCredentials(page);
     await page.getByRole('button', { name: OPEN_DEMO, exact: true }).click();
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
     const stored = await page.evaluate(() => {
@@ -366,6 +372,7 @@ test('une activation dans un autre onglet attend la fin de la saisie et retrouve
   let other: Page | undefined;
   try {
     await installFirstWorker(page, origin.url);
+    await fillDemoCredentials(page);
     await page.getByRole('button', { name: OPEN_DEMO, exact: true }).click();
     await page.getByRole('button', { name: 'Nouveau courrier', exact: true }).click();
     const form = page.getByRole('dialog', { name: 'Enregistrer un courrier fictif', exact: true });
@@ -374,6 +381,7 @@ test('une activation dans un autre onglet attend la fin de la saisie et retrouve
     await form.getByLabel('Expéditeur fictif', { exact: false }).fill('Institution de recette mise à jour');
     other = await context.newPage();
     await other.goto(origin.url, { waitUntil: 'domcontentloaded' });
+    await fillDemoCredentials(other);
     await other.getByRole('button', { name: OPEN_DEMO, exact: true }).click();
     await expect(other.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
     origin.publishNext();
@@ -400,5 +408,54 @@ test('une activation dans un autre onglet attend la fin de la saisie et retrouve
       return Array.isArray(stored) && stored.some(item => item.subject === value);
     }, subject)).toBe(true);
   } finally { await other?.close(); await origin.close(); }
+});
+
+
+test('les paramètres vérifient la version et la veille détecte une publication sans rechargement manuel', async ({ page }) => {
+  test.setTimeout(120_000);
+  const origin = await updateOrigin();
+  try {
+    await page.clock.install();
+    await installFirstWorker(page, origin.url);
+    await fillDemoCredentials(page);
+    await page.getByRole('button', { name: OPEN_DEMO, exact: true }).click();
+    await page.getByRole('link', { name: 'Paramètres du pilote' }).click();
+    const check = page.getByRole('button', { name: 'Vérifier les mises à jour', exact: true });
+    await check.click();
+    await expect(page.getByText('Aucune nouvelle version n’est disponible.', { exact: true })).toBeVisible();
+    const dialog = page.getByRole('dialog', { name: 'Une nouvelle version est prête' });
+    await expect(dialog).toHaveCount(0);
+    origin.publishNext();
+    await page.clock.fastForward(61_000);
+    await expect(dialog).toBeVisible({ timeout: 30_000 });
+    await expect(dialog.getByRole('button', { name: 'Mettre à jour maintenant' })).toBeEnabled();
+    await expect.poll(() => page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.waiting?.state)).toBe('installed');
+  } finally { await origin.close(); }
+});
+
+test('la mise à jour laisse terminer un motif de correction puis revient dès son enregistrement', async ({ page }) => {
+  test.setTimeout(120_000);
+  const origin = await updateOrigin();
+  try {
+    await installFirstWorker(page, origin.url);
+    await page.getByRole('combobox', { name: 'Profil de démonstration' }).selectOption('Autorité de validation');
+    await fillDemoCredentials(page);
+    await page.getByRole('button', { name: OPEN_DEMO, exact: true }).click();
+    await page.getByRole('button', { name: 'Examiner le dossier' }).first().click();
+    const reason = page.getByLabel('Demander une correction', { exact: true });
+    await reason.fill('À compléter avant validation');
+    origin.publishNext();
+    await discoverUpdate(page);
+    const dialog = page.getByRole('dialog', { name: 'Une nouvelle version est prête' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Mettre à jour maintenant' })).toHaveCount(0);
+    await dialog.getByRole('button', { name: 'Terminer ma saisie' }).click();
+    await expect(reason).toHaveValue('À compléter avant validation');
+    await page.getByRole('button', { name: 'Retourner pour correction' }).click();
+    await expect(dialog.getByRole('button', { name: 'Mettre à jour maintenant' })).toBeEnabled();
+    await Promise.all([page.waitForEvent('load'), dialog.getByRole('button', { name: 'Mettre à jour maintenant' }).click()]);
+    await expect(dialog).toHaveCount(0);
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('imperium-demo-v2'))).toContain('À compléter avant validation');
+  } finally { await origin.close(); }
 });
 

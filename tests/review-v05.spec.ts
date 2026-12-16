@@ -1,9 +1,11 @@
+import { fillDemoCredentials } from './demo-login';
 import { test, expect, type Locator, type Page } from '@playwright/test';
 
 type StoredMail = { id: string; ref: string; subject: string; kind: string; status: string; institutionId: string; replyToId?: string; history: unknown[] };
 
 async function enterDemo(page: Page) {
   await page.goto('./#/login', { waitUntil: 'domcontentloaded' });
+  await fillDemoCredentials(page);
   await page.getByRole('button', { name: 'Ouvrir la démonstration', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
 }

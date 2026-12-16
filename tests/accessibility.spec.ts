@@ -1,3 +1,4 @@
+import { fillDemoCredentials } from './demo-login';
 import { test, expect, type Page, type TestInfo } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { writeFile } from 'node:fs/promises';
@@ -37,6 +38,7 @@ for (const theme of ['light', 'dark'] as const) {
       const enter = page.getByRole('button', { name: 'Ouvrir la démonstration', exact: true });
       await enter.hover();
       await audit('connexion et action survolée');
+      await fillDemoCredentials(page);
       await enter.click();
       await expect(page.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
       await page.mouse.move(0, 0);
