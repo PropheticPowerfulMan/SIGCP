@@ -1,20 +1,20 @@
 import { useEffect, useState } from 'react';
 import { Building2, CheckCheck, CircleCheck, Clock3, Download, FileText, History, Network as NetworkIcon, Plus, Radio, RotateCcw, Send, ShieldCheck, Unplug } from 'lucide-react';
-import { institutions } from './domain.ts';
-import type { Mail } from './domain.ts';
-import { advanceExchange, exchangeStatuses, isExchangeEligible, parseExchanges, prepareExchange, seedExchanges } from './exchange.ts';
+import { institutionFor, institutions } from './domain.ts';
+import type { InstitutionId, Mail } from './domain.ts';
+import { advanceExchange, exchangeStatuses, isExchangeEligible, prepareExchange, seedExchanges } from './exchange.ts';
+import { exchangeKey, readJournal, saveJournal } from './registry.ts';
 import type { DemoExchange, ExchangeStatus } from './exchange.ts';
 import { Notice, Modal, Empty, Status, download, formatTime } from './ui';
 
-const storageKey = 'imperium-exchanges-v2';
 type Institution = typeof institutions[number];
-export interface NetworkProps { items: Mail[]; onCreate: (institution: Institution) => void; onOpen: (mail: Mail) => void; notify: (message: string) => void; readOnly?: boolean; }
+export interface NetworkProps { institutionId: InstitutionId; items: Mail[]; onCreate: (institution: Institution) => void; onOpen: (mail: Mail) => void; notify: (message: string) => void; readOnly?: boolean; }
 interface InitialState { exchanges: DemoExchange[]; error: string | null; missing: boolean; corrupt: boolean; }
-function loadExchanges(items: Mail[]): InitialState {
+function loadExchanges(institutionId: InstitutionId, items: Mail[]): InitialState {
   try {
-    const raw = localStorage.getItem(storageKey), parsed = parseExchanges(raw);
+    const parsed = readJournal(institutionId, items);
     if (parsed.error) return { exchanges: [], error: parsed.error, missing: false, corrupt: true };
-    return { exchanges: parsed.items ?? seedExchanges(items), error: null, missing: raw === null, corrupt: false };
+    return { exchanges: parsed.items ?? seedExchanges(items), error: null, missing: parsed.items === null, corrupt: false };
   } catch { return { exchanges: seedExchanges(items), error: 'Le stockage local est indisponible. Les scénarios affichés ne sont pas encore enregistrés.', missing: true, corrupt: false }; }
 }
 const actionLabels: Record<ExchangeStatus, string> = {
@@ -23,14 +23,16 @@ const actionLabels: Record<ExchangeStatus, string> = {
 };
 const institutionName = (id: string) => institutions.find(institution => institution.id === id)?.name ?? 'Institution fictive inconnue';
 
-export function Network({ items, onCreate, onOpen, notify, readOnly = false }: NetworkProps) {
-  const [initial] = useState(() => loadExchanges(items));
+export function Network({ institutionId, items, onCreate, onOpen, notify, readOnly = false }: NetworkProps) {
+  const owner = institutionFor(institutionId);
+  const storageKey = exchangeKey(institutionId);
+  const [initial] = useState(() => loadExchanges(institutionId, items));
   const [exchanges, setExchanges] = useState(initial.exchanges);
   const [storageError, setStorageError] = useState<string | null>(initial.error);
   const [corrupt, setCorrupt] = useState(initial.corrupt);
-  const eligible = items.filter(isExchangeEligible);
+  const eligible = items.filter(mail => mail.institutionId === institutionId && isExchangeEligible(mail));
   const [mailId, setMailId] = useState(eligible[0]?.id ?? '');
-  const [destinationId, setDestinationId] = useState<string>('partenaire-b');
+  const [destinationId, setDestinationId] = useState<string>(() => owner.connected ? institutions.find(item => item.connected && item.id !== owner.id)?.id ?? '' : '');
   const [formError, setFormError] = useState('');
   const [statusFilter, setStatusFilter] = useState<ExchangeStatus | ''>('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -44,9 +46,9 @@ export function Network({ items, onCreate, onOpen, notify, readOnly = false }: N
 
   useEffect(() => {
     if (!initial.missing || initial.corrupt || readOnly) return;
-    try { localStorage.setItem(storageKey, JSON.stringify(initial.exchanges)); setStorageError(null); }
+    try { saveJournal(institutionId, items, initial.exchanges); setStorageError(null); }
     catch { setStorageError('Le navigateur refuse l’enregistrement local des échanges. Réessayez après avoir autorisé le stockage du site.'); }
-  }, [initial, readOnly]);
+  }, [initial, readOnly, institutionId]);
   useEffect(() => {
     const mail = eligible.find(item => item.id === mailId);
     if (!mail) {
@@ -60,19 +62,18 @@ export function Network({ items, onCreate, onOpen, notify, readOnly = false }: N
   useEffect(() => {
     function sync(event: StorageEvent) {
       if (event.key !== storageKey && event.key !== null) return;
-      const parsed = parseExchanges(event.key === null ? null : event.newValue);
-      if (parsed.error) { setStorageError(parsed.error); setCorrupt(true); setExchanges([]); setSelectedId(null); return; }
-      setExchanges(parsed.items ?? seedExchanges(items)); setStorageError(null); setCorrupt(false); setSelectedId(null);
+      const updated = loadExchanges(institutionId, items);
+      setExchanges(updated.exchanges); setStorageError(updated.error); setCorrupt(updated.corrupt); setSelectedId(null);
     }
     window.addEventListener('storage', sync);
     return () => window.removeEventListener('storage', sync);
-  }, [items]);
+  }, [items, institutionId, storageKey]);
 
   function persist(next: DemoExchange[], recovery = false): boolean {
     if (readOnly) { setFormError('Consultation seule : réparez le registre local avant de préparer ou modifier un échange.'); return false; }
     if (corrupt && !recovery) { setFormError('Réinitialisez d’abord les scénarios locaux endommagés pour préparer ou faire évoluer un échange.'); return false; }
     try {
-      localStorage.setItem(storageKey, JSON.stringify(next));
+      saveJournal(institutionId, items, next);
       setExchanges(next); setStorageError(null); setCorrupt(false); return true;
     } catch { setStorageError('L’enregistrement local a échoué. La modification n’a pas été appliquée ; vérifiez la disponibilité du stockage.'); return false; }
   }
@@ -85,13 +86,14 @@ export function Network({ items, onCreate, onOpen, notify, readOnly = false }: N
     if (persist(exchanges.map(item => item.id === current.id ? result.value : item))) notify(`${result.value.status} — simulation locale enregistrée, aucun envoi réel.`);
   }
   function exportJournal() {
-    download(JSON.stringify({ product: 'IMPERIUM RDC', environment: 'Démonstration locale', simulation: true, exportedAt: new Date().toISOString(), disclaimer: 'Journal local modifiable. Aucune preuve de transmission, de signature ou de réception officielle.', exchanges }, null, 2), 'IMPERIUM-journal-echanges-fictifs.json', 'application/json;charset=utf-8');
+    download(JSON.stringify({ product: 'SIGCP', institutionId, environment: 'Démonstration locale', simulation: true, exportedAt: new Date().toISOString(), disclaimer: 'Journal local modifiable. Aucune preuve de transmission, de signature ou de réception officielle.', exchanges }, null, 2), 'SIGCP-journal-echanges-fictifs.json', 'application/json;charset=utf-8');
   }
   return <div className="network-module">
     <section className="network-banner" aria-labelledby="network-vision-title">
-      <div><div className="section-overline">IMPERIUM SECURE EXCHANGE · VISION NATIONALE</div><h2 id="network-vision-title">Relier les institutions.<br />Préserver la confiance.</h2><p>Explorez le parcours d’une correspondance entre espaces fictifs, de sa préparation à l’accusé de réception.</p><div className="network-caption"><span><Radio size={15} aria-hidden="true" /> {connected} espaces fictifs connectés</span><span><CheckCheck size={15} aria-hidden="true" /> {confirmed} accusés simulés</span></div></div><div className="network-symbol" aria-hidden="true"><NetworkIcon size={76} strokeWidth={1.1} /><span>NSEN / PILOTE</span></div>
+      <div><div className="section-overline">SIGCP · ÉCHANGES · VISION NATIONALE</div><h2 id="network-vision-title">Relier les institutions.<br />Préserver la confiance.</h2><p>Explorez le parcours d’une correspondance entre espaces fictifs, de sa préparation à l’accusé de réception.</p><div className="network-caption"><span><Radio size={15} aria-hidden="true" /> {connected} espaces fictifs connectés</span><span><CheckCheck size={15} aria-hidden="true" /> {confirmed} accusés simulés</span></div></div><div className="network-symbol" aria-hidden="true"><NetworkIcon size={76} strokeWidth={1.1} /><span>NSEN / PILOTE</span></div>
     </section>
     <Notice><strong>Simulation dans ce navigateur uniquement.</strong> Aucun courrier n’est envoyé, aucun service distant n’est contacté et aucune signature officielle n’est produite. Les statuts servent à distinguer transmission technique et réception administrative.</Notice>
+    {!owner.connected && <Notice><strong>{owner.name} est déconnectée du réseau d’échange.</strong> Son registre reste disponible. Les simulations de transmission ne sont pas proposées à cette administration.</Notice>}
     {readOnly && <Notice danger><span role="status">Consultation seule : réparez le registre local avant de préparer ou modifier un échange.</span></Notice>}
     {storageError && <Notice danger><div role="alert">{storageError}</div><button type="button" className="secondary" disabled={readOnly} onClick={() => setResetOpen(true)}><RotateCcw size={16} /> Réinitialiser les scénarios fictifs</button></Notice>}
 
@@ -101,16 +103,16 @@ export function Network({ items, onCreate, onOpen, notify, readOnly = false }: N
         <div className="institution-card-top"><div className="institution-monogram" aria-hidden="true">{institution.code}</div><span className={`badge ${institution.connected ? 'green' : 'amber'}`}>{institution.connected ? 'Pilote connecté' : 'Non connecté'}</span></div>
         <span className="section-overline">{institution.type}</span><h3>{institution.name}</h3><p>{institution.description}.</p>
         <div className="network-caption"><Building2 size={16} aria-hidden="true" /><span>Identifiant fictif · {institution.code}</span></div>
-        {institution.id === 'pilote-a' ? <div className="network-caption"><ShieldCheck size={16} aria-hidden="true" /><span>Espace émetteur du pilote</span></div> : institution.connected ? <button type="button" className="secondary" disabled={readOnly} onClick={() => { if (!readOnly) onCreate(institution); }}><Plus size={16} /> Rédiger pour ce partenaire</button> : <div className="network-caption"><Unplug size={16} aria-hidden="true" /><span>Préparation d’échange bloquée tant que cet espace reste déconnecté.</span></div>}
+        {institution.id === institutionId ? <div className="network-caption"><ShieldCheck size={16} aria-hidden="true" /><span>Votre administration</span></div> : owner.connected && institution.connected ? <button type="button" className="secondary" disabled={readOnly} onClick={() => { if (!readOnly) onCreate(institution); }}><Plus size={16} /> Rédiger pour ce partenaire</button> : <div className="network-caption"><Unplug size={16} aria-hidden="true" /><span>Les deux administrations doivent être connectées pour simuler un échange.</span></div>}
       </article>)}</div>
     </section>
 
-    <section className="panel" aria-labelledby="exchange-prepare-title">
+    {owner.connected && <section className="panel" aria-labelledby="exchange-prepare-title">
       <div className="panel-heading"><div><div className="section-overline">PRÉPARATION LOCALE</div><h2 id="exchange-prepare-title">Préparer un échange fictif</h2><p>Choisissez un courrier sortant déjà validé, puis un partenaire connecté.</p></div><Send size={23} aria-hidden="true" /></div>
       <form className="exchange-form" onSubmit={event => {
         event.preventDefault(); setFormError('');
         if (readOnly) { setFormError('Consultation seule : réparez le registre local avant de préparer ou modifier un échange.'); return; }
-        const mail = items.find(item => item.id === mailId);
+        const mail = eligible.find(item => item.id === mailId);
         if (!mail) { setFormError('Sélectionnez un courrier sortant validé ou expédié avant de préparer le scénario.'); return; }
         const result = prepareExchange(mail, destinationId, exchanges);
         if (!result.ok) { setFormError(result.error); return; }
@@ -124,7 +126,7 @@ export function Network({ items, onCreate, onOpen, notify, readOnly = false }: N
         {formError && <Notice danger><span role="alert">{formError}</span></Notice>}
         <div className="form-actions">{selectedMail && <button type="button" className="secondary" onClick={() => onOpen(selectedMail)}><FileText size={16} /> Consulter le courrier</button>}<button type="submit" className="primary" disabled={!validDestination || corrupt || readOnly}><Plus size={17} /> Préparer le scénario</button></div>
       </form>
-    </section>
+    </section>}
 
     <section className="panel" aria-labelledby="exchange-list-title">
       <div className="panel-heading"><div><div className="section-overline">SUIVI DES SCÉNARIOS</div><h2 id="exchange-list-title">Journal des échanges fictifs</h2><p>Historique conservé localement, modifiable et sans valeur de preuve.</p></div><button type="button" className="secondary" onClick={exportJournal} disabled={corrupt}><Download size={16} /> Exporter le journal</button></div>
@@ -140,7 +142,7 @@ export function Network({ items, onCreate, onOpen, notify, readOnly = false }: N
       <ol className="timeline">{selected.history.map((entry, index) => <li key={`${entry.date}-${index}`}><span className="badge slate">Étape {index + 1} · {entry.status}</span><strong>{entry.label}</strong><small>{formatTime(entry.date)}</small></li>)}</ol>
       <div className="form-actions">{items.some(mail => mail.id === selected.mailId) && <button type="button" className="secondary" onClick={() => { const mail = items.find(item => item.id === selected.mailId); if (mail) { setSelectedId(null); onOpen(mail); } }}><FileText size={16} /> Voir le courrier</button>}{selected.status === 'Accusé confirmé' ? <span className="badge green"><CircleCheck size={16} /> Scénario local terminé</span> : <button type="button" className="primary" onClick={() => advance(selected)} disabled={corrupt || readOnly}>{selected.status === 'Échec' ? <RotateCcw size={17} /> : <CheckCheck size={17} />}{actionLabels[selected.status]}</button>}</div>
     </Modal>}
-    {resetOpen && <Modal title="Réinitialiser les échanges fictifs ?" onClose={() => setResetOpen(false)}><p>Les scénarios d’échange de ce navigateur seront remplacés par les exemples initiaux. Les courriers du registre ne seront pas modifiés.</p><div className="form-actions"><button type="button" className="secondary" onClick={() => setResetOpen(false)}>Annuler</button><button type="button" className="primary" disabled={readOnly} onClick={() => { if (persist(seedExchanges(items), true)) { setResetOpen(false); setSelectedId(null); setFormError(''); notify('Scénarios d’échange fictifs réinitialisés et enregistrés localement.'); } }}><RotateCcw size={17} /> Réinitialiser les scénarios</button></div></Modal>}
+    {resetOpen && <Modal title="Réinitialiser les échanges fictifs ?" onClose={() => setResetOpen(false)}><p>Les scénarios d’échange de {owner.name} seront remplacés par les exemples initiaux. Les courriers du registre ne seront pas modifiés.</p><div className="form-actions"><button type="button" className="secondary" onClick={() => setResetOpen(false)}>Annuler</button><button type="button" className="primary" disabled={readOnly} onClick={() => { if (persist(seedExchanges(items), true)) { setResetOpen(false); setSelectedId(null); setFormError(''); notify('Scénarios d’échange fictifs réinitialisés et enregistrés localement.'); } }}><RotateCcw size={17} /> Réinitialiser les scénarios</button></div></Modal>}
   </div>;
 }
 export default Network;

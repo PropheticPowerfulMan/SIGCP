@@ -152,7 +152,10 @@ test('le manifeste installe le pilote au bon périmètre avec une vraie icône P
   expect(response.status()).toBe(200);
   expect(response.headers()['content-type']).toMatch(/json|manifest/i);
   const manifest = await response.json();
-  expect(manifest.name).toContain('IMPERIUM');
+  expect(manifest.name).toBe('SIGCP');
+  expect(manifest.short_name).toBe('SIGCP');
+  await expect(page.locator('meta[name="apple-mobile-web-app-title"]')).toHaveAttribute('content', 'SIGCP');
+  await expect(page).toHaveTitle(/\bSIGCP\b/);
   expect(manifest.id).toBe('/SIGCP/');
   expect(manifest.display).toBe('standalone');
   expect(new URL(manifest.scope, manifestUrl).pathname).toBe('/SIGCP/');
@@ -267,7 +270,7 @@ test('le bouton Installer ouvre une aide accessible lorsque le navigateur ne pro
   await visitLogin(page);
   const loginInstall = page.getByRole('button', { name: /^Installer l’application/ });
   await loginInstall.click();
-  const dialog = page.getByRole('dialog', { name: 'Installer IMPERIUM RDC', exact: true });
+  const dialog = page.getByRole('dialog', { name: 'Installer SIGCP', exact: true });
   await expect(dialog).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
@@ -275,7 +278,7 @@ test('le bouton Installer ouvre une aide accessible lorsque le navigateur ne pro
   await fillDemoCredentials(page);
   await page.getByRole('button', { name: OPEN_DEMO, exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Vue d’ensemble');
-  const install = page.getByRole('button', { name: 'Installer IMPERIUM RDC sur cet appareil', exact: true });
+  const install = page.getByRole('button', { name: 'Installer SIGCP sur cet appareil', exact: true });
   await install.click();
   await expect(dialog).toBeVisible();
   await expect(dialog).toContainText(/navigateur|Chrome|Edge|Safari/i);

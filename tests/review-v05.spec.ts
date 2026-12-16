@@ -145,17 +145,21 @@ test('un registre corrompu laisse le réseau en consultation seule sans écrire 
   expect(await page.evaluate(() => localStorage.getItem('imperium-demo-v2'))).toBe(damagedRegister);
 });
 
-test('changer vers un courrier source B vide le destinataire B sans choisir un autre partenaire à sa place', async ({ page }) => {
+test('le compte B reste propriétaire et doit choisir un destinataire distinct', async ({ page }) => {
   test.setTimeout(120_000);
-  await enterDemo(page);
+  await page.goto('./#/login');
+  await page.getByRole('combobox', {name: 'Administration de démonstration',exact:true}).selectOption('partenaire-b');
+  await fillDemoCredentials(page);
+  await page.getByRole('button',{name:'Ouvrir la démonstration',exact:true}).click();
   await page.getByRole('link', { name: 'Réseau institutionnel', exact: true }).click();
   const destination = page.getByRole('combobox', { name: 'Institution destinataire', exact: true });
-  await destination.selectOption({ value: 'partenaire-b' });
-  await expect(destination).toHaveValue('partenaire-b');
+  await destination.selectOption({ value: '' });
   await page.getByRole('button', { name: 'Nouveau courrier', exact: true }).click();
   const form = page.getByRole('dialog', { name: 'Enregistrer un courrier fictif', exact: true });
   await form.getByRole('button', { name: 'Courrier sortant', exact: true }).click();
-  await form.getByRole('combobox', { name: /Institution propriétaire du dossier/ }).selectOption({ value: 'partenaire-b' });
+  const owner = form.getByRole('combobox', { name: /Institution propriétaire du dossier/ });
+  await expect(owner).toBeDisabled();
+  await expect(owner).toHaveValue('partenaire-b');
   const subject = 'Courrier fictif depuis B pour éprouver le changement de destinataire';
   await form.getByRole('textbox', { name: /Objet du courrier/ }).fill(subject);
   await form.getByRole('textbox', { name: /Destinataire fictif/ }).fill('Institution pilote A');

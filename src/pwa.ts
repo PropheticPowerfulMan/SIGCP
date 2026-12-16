@@ -268,11 +268,11 @@ export function registerPwa(): Promise<ServiceWorkerRegistration | null> {
 
 export function installationGuide(userAgent = navigator.userAgent) {
   if (/iPhone|iPad|iPod/i.test(userAgent) || (/Macintosh/i.test(userAgent) && navigator.maxTouchPoints > 1)) {
-    return { platform: 'iPhone et iPad', steps: ['Ouvrez la démonstration dans Safari.', 'Touchez Partager, puis « Sur l’écran d’accueil » ou « Ajouter à l’écran d’accueil ».', 'Conservez le nom IMPERIUM RDC, activez « Ouvrir comme app » si proposé, puis touchez Ajouter.'] };
+    return { platform: 'iPhone et iPad', steps: ['Ouvrez la démonstration dans Safari.', 'Touchez Partager, puis « Sur l’écran d’accueil » ou « Ajouter à l’écran d’accueil ».', 'Conservez le nom SIGCP, activez « Ouvrir comme app » si proposé, puis touchez Ajouter.'] };
   }
   if (/Android/i.test(userAgent)) return { platform: 'Téléphone et tablette Android', steps: ['Ouvrez la démonstration dans Chrome ou Samsung Internet.', 'Ouvrez le menu du navigateur, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».', 'Confirmez l’installation proposée. Le libellé et le type d’installation dépendent du navigateur et de l’appareil.'] };
   if (/Macintosh/i.test(userAgent) && /Safari/i.test(userAgent) && !/Chrome|Chromium|Edg/i.test(userAgent)) {
-    return { platform: 'Mac avec Safari', steps: ['Sur macOS Sonoma ou une version ultérieure, ouvrez le menu Fichier de Safari.', 'Choisissez « Ajouter au Dock », puis confirmez le nom IMPERIUM RDC.', 'Sur une version plus ancienne, utilisez Chrome ou Edge pour installer la PWA.'] };
+    return { platform: 'Mac avec Safari', steps: ['Sur macOS Sonoma ou une version ultérieure, ouvrez le menu Fichier de Safari.', 'Choisissez « Ajouter au Dock », puis confirmez le nom SIGCP.', 'Sur une version plus ancienne, utilisez Chrome ou Edge pour installer la PWA.'] };
   }
   return { platform: 'Ordinateur Windows, macOS ou Linux', steps: ['Ouvrez la démonstration dans Chrome ou Edge.', 'Utilisez l’icône d’installation de la barre d’adresse ou l’option Installer dans le menu du navigateur.', 'Si aucune installation n’est proposée, gardez le site ouvert en ligne ou utilisez un navigateur compatible. Firefox desktop ne propose pas l’installation par manifeste.'] };
 }

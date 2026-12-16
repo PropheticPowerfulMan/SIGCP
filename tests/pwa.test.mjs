@@ -34,7 +34,8 @@ test('manifest defines a unique project identity and complete launcher icons', a
   assert.equal(manifest.scope, '/SIGCP/');
   assert.equal(manifest.start_url, '/SIGCP/');
   assert.equal(manifest.display, 'standalone');
-  assert.ok(manifest.name.includes('IMPERIUM RDC'));
+  assert.equal(manifest.name, 'SIGCP');
+  assert.equal(manifest.short_name, 'SIGCP');
   assert.ok(manifest.icons.some(icon => icon.sizes === '192x192' && icon.purpose === 'any'));
   assert.ok(manifest.icons.some(icon => icon.sizes === '512x512' && icon.purpose === 'maskable'));
   assert.ok(manifest.icons.every(icon => icon.src.startsWith('/SIGCP/brand/')));

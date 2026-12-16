@@ -25,7 +25,7 @@ test('la connexion annonce les champs vides et les mauvais identifiants avec un 
   await expect(email).toHaveAccessibleDescription(/Saisissez l’adresse e-mail de démonstration/);
   await expect(password).toHaveAccessibleDescription(/Saisissez le mot de passe de démonstration/);
 
-  await email.fill('agent@demo.imperium.test');
+  await email.fill('agent@ipa.sigcp.test');
   await submit.click();
   await expect(password).toBeFocused();
   await expect(password).toHaveAttribute('aria-invalid', 'true');
@@ -34,7 +34,7 @@ test('la connexion annonce les champs vides et les mauvais identifiants avec un 
   await submit.click();
   await expect(alert).toContainText('La connexion de démonstration n’a pas abouti.');
   await expect(password).toBeFocused();
-  await expect(password).toHaveAccessibleDescription(/ne correspondent pas au profil sélectionné/);
+  await expect(password).toHaveAccessibleDescription(/ne correspondent pas à un compte de démonstration/);
   await expect(page.locator('.app')).toHaveCount(0);
   expect(await page.evaluate(key => sessionStorage.getItem(key), SESSION_KEY)).toBeNull();
 });
@@ -44,8 +44,8 @@ test('les comptes publics suivent le profil, le mot de passe se masque et la fer
   const email = page.getByLabel(EMAIL_LABEL, { exact: true });
   const password = page.getByLabel(PASSWORD_LABEL, { exact: true });
   await fillDemoCredentials(page);
-  await expect(email).toHaveValue('agent@demo.imperium.test');
-  await expect(password).toHaveValue('DEMO-SIGCP-2026');
+  await expect(email).toHaveValue('agent@ipa.sigcp.test');
+  await expect(password).toHaveValue('SIGCP-IPA-01');
   await expect(password).toHaveAttribute('type', 'password');
   await expect(email).toBeFocused();
 
@@ -57,7 +57,7 @@ test('les comptes publics suivent le profil, le mot de passe se masque et la fer
   await expect(password).toHaveAttribute('type', 'password');
 
   await page.getByRole('combobox', { name: 'Profil de démonstration', exact: true }).selectOption('Autorité de validation');
-  await expect(email).toHaveValue('validation@demo.imperium.test');
+  await expect(email).toHaveValue('validation@ipa.sigcp.test');
   await expect(password).toHaveValue('');
   await fillDemoCredentials(page);
   await page.getByRole('button', { name: OPEN_DEMO, exact: true }).click();
@@ -96,7 +96,7 @@ test('les saisies de connexion ne quittent pas l’écran par stockage, URL ou r
     };
   });
   await openLogin(page);
-  const privateEmail = 'saisie-non-envoyee@demo.imperium.test';
+  const privateEmail = 'saisie-non-envoyee@ipa.sigcp.test';
   const privatePassword = 'FAUX-SECRET-LOCAL-RECETTE-9042';
   await page.getByLabel(EMAIL_LABEL, { exact: true }).fill(privateEmail);
   await page.getByLabel(PASSWORD_LABEL, { exact: true }).fill(privatePassword);
@@ -113,7 +113,7 @@ test('les saisies de connexion ne quittent pas l’écran par stockage, URL ou r
       writes: (window as typeof window & { __sigcpStorageWrites: string[] }).__sigcpStorageWrites,
     });
   });
-  for (const credential of [privateEmail, privatePassword, 'agent@demo.imperium.test', 'DEMO-SIGCP-2026']) {
+  for (const credential of [privateEmail, privatePassword, 'agent@ipa.sigcp.test', 'SIGCP-IPA-01']) {
     expect(persisted).not.toContain(credential);
     expect(JSON.stringify(requests)).not.toContain(credential);
     expect(JSON.stringify(requests)).not.toContain(encodeURIComponent(credential));
@@ -128,7 +128,7 @@ for (const scenario of ['ancienne version', 'session expirée'] as const) {
     const startedAt = new Date(Date.now() - 9 * 60 * 60 * 1000).toISOString();
     const raw = scenario === 'ancienne version'
       ? { version: 1, role: 'Agent pilote', startedAt: new Date().toISOString() }
-      : { version: 2, role: 'Agent pilote', startedAt, expiresAt: new Date(Date.parse(startedAt) + 8 * 60 * 60 * 1000).toISOString() };
+      : { version: 3, institutionId: 'pilote-a', role: 'Agent pilote', startedAt, expiresAt: new Date(Date.parse(startedAt) + 8 * 60 * 60 * 1000).toISOString() };
     await page.addInitScript(({ key, value }) => sessionStorage.setItem(key, value), { key: SESSION_KEY, value: JSON.stringify(raw) });
     await page.goto('./#/dashboard', { waitUntil: 'domcontentloaded' });
     await expect(page.getByLabel(EMAIL_LABEL, { exact: true })).toBeVisible();

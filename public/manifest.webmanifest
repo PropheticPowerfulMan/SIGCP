@@ -1,8 +1,8 @@
 {
   "id": "/SIGCP/",
-  "name": "IMPERIUM RDC — SIGCP",
-  "short_name": "IMPERIUM RDC",
-  "description": "Pilote de gestion et de suivi des correspondances présidentielles. Démonstration à données exclusivement fictives.",
+  "name": "SIGCP",
+  "short_name": "SIGCP",
+  "description": "Système intégré de gestion des courriers présidentiels. Chaque administration dispose de son registre de démonstration à données fictives.",
   "lang": "fr-CD",
   "dir": "ltr",
   "start_url": "/SIGCP/",

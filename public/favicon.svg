@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#081d35"/><path d="M24 14h16v3h-4v30h4v3H24v-3h4V17h-4z" fill="#d7bd78"/><path d="M18 55h28" stroke="#d7bd78" stroke-width="1"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>SIGCP</title>
+  <circle cx="32" cy="32" r="32" fill="#233442"/>
+  <circle cx="32" cy="32" r="28" fill="none" stroke="#dfc99c" stroke-width="1.5"/>
+  <path d="M43 21c-2-4-7-6-12-6-6 0-11 3-11 8 0 12 24 5 24 17 0 5-5 9-12 9-6 0-11-3-13-7" fill="none" stroke="#f0dcaf" stroke-width="6" stroke-linecap="round"/>
+</svg>
