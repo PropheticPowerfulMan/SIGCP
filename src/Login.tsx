@@ -13,6 +13,7 @@ import './login.css';
 
 export interface LoginProps {
   onEnter: (role: string, institutionId: InstitutionId) => void;
+  initialInstitution?: InstitutionId;
   onInstall?: () => void;
 }
 
@@ -32,12 +33,12 @@ const engraving = (
   </svg>
 );
 
-export function Login({ onEnter, onInstall }: LoginProps) {
+export function Login({ onEnter, onInstall, initialInstitution }: LoginProps) {
   const id = useId();
   const submit = useRef<HTMLButtonElement>(null);
   const emailInput = useRef<HTMLInputElement>(null);
   const passwordInput = useRef<HTMLInputElement>(null);
-  const [institutionId, setInstitutionId] = useState<InstitutionId>(institutions[0].id);
+  const [institutionId, setInstitutionId] = useState<InstitutionId>(initialInstitution ?? institutions[0].id);
   const [profileName, setProfileName] = useState<string>(DEMO_ROLES[0]);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -113,6 +114,7 @@ export function Login({ onEnter, onInstall }: LoginProps) {
             </div>
           </header>
 
+          {initialInstitution && <p className="switch-context" role="status">Sélection pour la démonstration · <strong>{institutions.find(item => item.id === institutionId)?.name}</strong></p>}
           <form className="login-form" onSubmit={enter} noValidate autoComplete="off">
             <div className="sigcp-field">
               <label htmlFor={id + '-email'}>Adresse e-mail<span className="sr-only"> de démonstration</span></label>

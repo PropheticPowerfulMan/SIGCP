@@ -2,7 +2,7 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
-  testMatch: ['administrations.spec.ts', 'security-v010.spec.ts', 'e2e.spec.ts', 'pwa-login.spec.ts', 'responsive.spec.ts', 'review-v04.spec.ts', 'review-v05.spec.ts', 'presentation-v06.spec.ts', 'interactions-v06.spec.ts', 'accessibility.spec.ts', 'motion.spec.ts'],
+  testMatch: ['workspaces.spec.ts', 'draft-sync.spec.ts', 'administrations.spec.ts', 'security-v010.spec.ts', 'e2e.spec.ts', 'pwa-login.spec.ts', 'responsive.spec.ts', 'review-v04.spec.ts', 'review-v05.spec.ts', 'presentation-v06.spec.ts', 'interactions-v06.spec.ts', 'accessibility.spec.ts', 'motion.spec.ts'],
   fullyParallel: false,
   workers: 1,
   timeout: 90_000,

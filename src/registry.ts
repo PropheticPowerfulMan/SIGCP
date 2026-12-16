@@ -17,9 +17,8 @@ export const exchangeKey = (id: InstitutionId) => id === primary ? 'imperium-exc
 const mail: Register<Mail> = { key: mailKey, parse: parseStoredMail, owner: row => row.institutionId };
 const journal: Register<DemoExchange> = { key: exchangeKey, parse: parseExchanges, owner: row => row.sourceId };
 
-function read<T>(store: BrowserStore, id: InstitutionId, register: Register<T>): Snapshot<T> {
+function read<T>(store: BrowserStore, id: InstitutionId, register: Register<T>, own = store.getItem(register.key(id))): Snapshot<T> {
   institutionFor(id);
-  const own = store.getItem(register.key(id));
   if (id !== primary && own !== null) {
     const scoped = register.parse(own);
     if (scoped.items?.some(row => register.owner(row) !== id)) {
@@ -35,7 +34,7 @@ function read<T>(store: BrowserStore, id: InstitutionId, register: Register<T>):
   return { items: rows?.length || id === primary ? rows : null, error: null };
 }
 
-function write<T>(store: BrowserStore, id: InstitutionId, register: Register<T>, rows: readonly T[]) {
+function write<T>(store: BrowserStore, id: InstitutionId, register: Register<T>, rows: readonly T[], verify?: () => void) {
   institutionFor(id);
   const raw = JSON.stringify(rows);
   if (rows.some(row => register.owner(row) !== id) || register.parse(raw).error) {
@@ -51,12 +50,26 @@ function write<T>(store: BrowserStore, id: InstitutionId, register: Register<T>,
       if (previous.length) store.setItem(register.key(partner.id), JSON.stringify(previous));
     }
   }
+  verify?.();
   store.setItem(register.key(id), raw);
 }
 
+// A revision represents the actual stored contents, not the rendered examples.
+// Legacy fallback rows are scoped so changes to A alone never invalidate B or C.
+function inspect<T>(store: BrowserStore, id: InstitutionId, register: Register<T>) {
+  const raw = store.getItem(register.key(id));
+  const { items, error } = read(store, id, register, raw);
+  const revision = error ? 'invalid:' + raw : items === null ? null : JSON.stringify(items);
+  return { items, error, revision };
+}
+export type RegistryView = { id: InstitutionId; items: Mail[]; error: string | null; revision: string | null };
+export function readRegistryView(id: InstitutionId, store: BrowserStore = localStorage): RegistryView {
+  const { items, error, revision } = inspect(store, id, mail);
+  return { id, items: items ?? makeSeed(new Date(), id), error, revision };
+}
 export function readRegistry(id: InstitutionId, store: BrowserStore = localStorage) {
-  const { items, error } = read(store, id, mail);
-  return { items: items ?? makeSeed(new Date(), id), error };
+  const { items, error } = readRegistryView(id, store);
+  return { items, error };
 }
 export function saveRegistry(id: InstitutionId, items: readonly Mail[], store: BrowserStore = localStorage) {
   write(store, id, mail, items);
@@ -80,16 +93,51 @@ export function saveJournal(id: InstitutionId, items: readonly Mail[], entries: 
   if (!belongsToRegistry(id, items, entries)) throw new Error('Le journal ne correspond pas aux dossiers de cette administration.');
   write(store, id, journal, entries);
 }
-export function resetRegistry(id: InstitutionId, store: BrowserStore = localStorage) {
+export function resetRegistry(id: InstitutionId, store: BrowserStore = localStorage, verify?: () => void) {
   const fresh = makeSeed(new Date(), id);
   const previous = store.getItem(mailKey(id));
-  saveRegistry(id, fresh, store);
+  write(store, id, mail, fresh, verify);
   try {
     saveJournal(id, fresh, seedExchanges(fresh), store);
   } catch (error) {
-    if (previous === null) store.removeItem(mailKey(id));
-    else store.setItem(mailKey(id), previous);
+    // A rollback must not replace an intervening change from a different tab.
+    if (store.getItem(mailKey(id)) === JSON.stringify(fresh)) {
+      if (previous === null) store.removeItem(mailKey(id));
+      else store.setItem(mailKey(id), previous);
+    }
     throw error;
   }
   return fresh;
+}
+
+type Change = { kind: 'save'; items: Mail[] } | { kind: 'reset'; journalRevision: string | null };
+export function prepareRegistryReset(view: RegistryView, store: BrowserStore = localStorage) {
+  return { view, change: { kind: 'reset' as const, journalRevision: inspect(store, view.id, journal).revision } };
+}
+class RegistryConflict extends Error {}
+
+/** Optimistic browser check. Local storage has no cross-process transactions. */
+export function changeRegistry(view: RegistryView, change: Change, store: BrowserStore = localStorage) {
+  const id = view.id;
+  function verify() {
+    if (inspect(store, id, mail).revision !== view.revision ||
+      (change.kind === 'reset' && inspect(store, id, journal).revision !== change.journalRevision)) {
+      throw new RegistryConflict();
+    }
+  }
+  try {
+    // Reject stale requests before migration as well as immediately before writing.
+    verify();
+    let items: Mail[];
+    if (change.kind === 'reset') items = resetRegistry(id, store, verify);
+    else {
+      if (view.error) throw new Error('Le registre local est en lecture seule.');
+      items = change.items;
+      write(store, id, mail, items, verify);
+    }
+    return { ok: true as const, view: { id, items, error: null, revision: JSON.stringify(items) } };
+  } catch (error) {
+    if (!(error instanceof RegistryConflict)) throw error;
+    return { ok: false as const, view: readRegistryView(id, store) };
+  }
 }

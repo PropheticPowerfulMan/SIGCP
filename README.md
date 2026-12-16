@@ -1,6 +1,6 @@
 # SIGCP
 
-**Système intégré de gestion des courriers présidentiels · Démonstration 0.11**
+**Système intégré de gestion des courriers présidentiels · Démonstration 0.12**
 
 Une information maîtrisée. Une action mieux coordonnée.
 
@@ -10,7 +10,7 @@ Proposition technique non homologuée. Institutions, services, agents, référen
 
 ## Accéder à la démonstration
 
-[Ouvrir SIGCP](https://propheticpowerfulman.github.io/SIGCP/) · [Guide de la version 0.11](docs/RELEASE_V011.md) · [Dossier illustré 0.6 de 35 pages](https://propheticpowerfulman.github.io/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf)
+[Ouvrir SIGCP](https://propheticpowerfulman.github.io/SIGCP/) · [Guide de la version 0.12](docs/RELEASE_V012.md) · [Dossier illustré 0.6 de 35 pages](https://propheticpowerfulman.github.io/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf)
 
 Saisissez directement une adresse e-mail et le mot de passe de la même ligne, puis cliquez sur **Ouvrir la démonstration**. Le compte saisi détermine l’administration et le profil.
 
@@ -28,15 +28,26 @@ Pour remplir les deux champs automatiquement, utilisez **Compte de démonstratio
 | Institution partenaire C | Responsable du courrier | `courrier@ipc.sigcp.test` | `SIGCP-IPC-02` |
 | Institution partenaire C | Autorité de validation | `validation@ipc.sigcp.test` | `SIGCP-IPC-03` |
 
-Ces neuf comptes sont publics et fictifs. La vérification s’effectue dans le navigateur. L’application ne transmet ni n’enregistre les valeurs saisies. Pour changer d’administration, ouvrez votre profil, choisissez **Fermer la session de démonstration** puis connectez-vous avec un autre compte.
+Ces neuf comptes sont publics et fictifs. Le navigateur vérifie les identifiants. SIGCP ne les envoie pas à un serveur et ne les enregistre pas. Pour changer de compte, ouvrez votre profil ou cliquez sur le nom de l’administration dans le menu. **Changer d’administration** permet de sélectionner un autre espace puis de se reconnecter.
 
-## Version 0.11 · Un registre par administration
+## Version 0.12 · Suivre un courrier de A à B
+
+Essayez ce parcours dans un même profil de navigateur. Vous pouvez passer d’un compte à l’autre dans un seul onglet ou ouvrir deux onglets sur [SIGCP](https://propheticpowerfulman.github.io/SIGCP/).
+
+1. Dans A, ouvrez **Réseau institutionnel**, puis **Rédiger pour ce partenaire** sur la carte de B. Créez un courrier avec un objet facile à retrouver et faites évoluer sa fiche jusqu’à **Validé**.
+2. Dans le réseau, sélectionnez ce nouveau courrier et B, puis **Préparer le scénario** et **Transmettre au partenaire**. Les scénarios fournis en exemple restent des exercices indépendants.
+3. Dans B, ouvrez **Courriers à réceptionner** depuis le réseau, puis **Enregistrer la réception**. B obtient sa propre référence dans les courriers entrants.
+4. Revenez dans A pour **Constater la réception**, puis **Confirmer l’accusé fictif**. Les deux administrations conservent des dossiers distincts.
+
+Les registres se mettent à jour entre les onglets du même navigateur. Les brouillons de création et de réponse restent dans l’onglet de saisie, par administration et par profil. Le [guide 0.12](docs/RELEASE_V012.md) explique comment les reprendre, gérer une modification concurrente et vérifier les informations partagées.
+
+## Historique 0.11 · Un registre par administration
 
 Les trois profils d’une même administration travaillent sur son registre. Les indicateurs, la recherche, les courriers, les réponses liées, les exports et le journal des échanges suivent l’administration du compte. Sur un navigateur sans données antérieures, A démarre avec 42 dossiers, B avec 24 et C avec 12. Les trois administrations peuvent se connecter. Seules A et B participent à la simulation des échanges.
 
-Après la mise à jour, ouvrez une nouvelle session. Les dossiers valides de l’ancien registre sont repris selon leur administration d’origine. Réinitialiser le pilote ne remplace que les dossiers et les échanges de l’administration affichée. Les préférences d’interface restent communes au navigateur.
+Le pilote reprend les dossiers valides de l’ancien registre selon leur administration d’origine. Les préférences d’interface restent communes au navigateur. Le [guide 0.11](docs/RELEASE_V011.md#comparer-deux-registres) présente les étapes de comparaison des registres avant l’introduction des remises locales.
 
-Ce cloisonnement local sert à la démonstration. Une infrastructure avec authentification et contrôle des droits côté serveur reste nécessaire pour des données réelles. Consultez le [modèle de sécurité](docs/SECURITY_MODEL.md) et le [parcours de vérification entre administrations](docs/RELEASE_V011.md#comparer-deux-registres).
+Le cloisonnement des comptes sert à la démonstration. GitHub Pages héberge l’application statique. Le pilote ne transmet aucun dossier à une administration réelle ou à un autre appareil. Une mise en service avec des données institutionnelles exige une authentification et un contrôle des droits côté serveur. Voir le [modèle de sécurité](docs/SECURITY_MODEL.md).
 
 ## Historique 0.10 · [Connexion et mise à jour obligatoire](docs/RELEASE_V010.md)
 
@@ -147,13 +158,13 @@ En local Windows, la configuration utilise Chrome installé ; en CI, Chromium Pl
 
 - Tableau de bord : flux sur sept jours, priorités, échéances, indicateurs et accès aux dossiers.
 - Registres : recherche sans accents, filtres combinés, tri, pagination et CSV neutralisant les formules.
-- Saisie : expéditeur, destinataire, service, agent, canal, priorité, dates, erreurs accessibles et confirmation de doublons potentiels.
+- Les formulaires vérifient les champs et les doublons potentiels. Un brouillon de création ou de réponse peut être repris dans le même onglet.
 - Circuits : affectation, instruction, validation, retour motivé pour correction et archivage. Les réponses sortantes liées aux entrants suivent leur propre circuit.
 - Fiche : informations, chronologie, origine/réponses et fiches documentaires synthétiques téléchargeables en texte.
-- Réseau : annuaire fictif, échanges idempotents simulés, réception/accusé, reprise et consultation seule si le registre est invalide. Source et destination doivent être activées et distinctes.
+- Le réseau relie les registres locaux de A et B pour exercer la transmission, la réception et l’accusé. C conserve un registre autonome.
 - Présentation : dossier public illustré, avec préparation, confirmation et reprise de téléchargement.
 
-Les registres de chaque administration sont conservés dans ce navigateur. Avant de restaurer les exemples, exportez les dossiers à garder. La [procédure de reprise et de réinitialisation](docs/RELEASE_V011.md#reprendre-les-dossiers-et-restaurer-les-exemples) décrit la portée de cette opération.
+Avant de restaurer les exemples, exportez les dossiers à garder. La [procédure de réinitialisation](docs/RELEASE_V012.md#restaurer-les-exemples) précise les effets sur les dossiers, les échanges et les brouillons.
 
 ## Installer l’application
 
@@ -163,7 +174,7 @@ Identifiant, point d’entrée et périmètre restent `/SIGCP/`, en mode `standa
 
 Après une première ouverture en ligne et l’activation du service worker, les ressources statiques connues et le seul PDF public de présentation sont disponibles dans le cache. Les dossiers créés restent dans `localStorage`, indépendamment du cache PWA. Les documents métier ne deviennent pas des ressources publiques ou hors connexion.
 
-La fenêtre obligatoire s’affiche lorsqu’une mise à jour complète est prête. Le rechargement attend la fin de la saisie protégée et votre confirmation. Le nettoyage vise uniquement les caches de l’application. Voir le [guide PWA](docs/PWA_INSTALLATION.md) et la [procédure de mise à jour 0.11](docs/RELEASE_V011.md#mettre-à-jour-sigcp).
+La fenêtre obligatoire s’affiche lorsqu’une mise à jour complète est prête. Le rechargement attend la fin de la saisie protégée et votre confirmation. Le nettoyage vise uniquement les caches de l’application. Voir le [guide PWA](docs/PWA_INSTALLATION.md) et la [procédure de mise à jour 0.12](docs/RELEASE_V012.md#mettre-à-jour-sigcp).
 
 ## Portée et documentation
 
