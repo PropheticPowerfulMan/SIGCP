@@ -1,0 +1,58 @@
+.app .institution-switch.switch-launch {
+  text-align:left; color:inherit; justify-content:flex-start; position:relative;
+  padding-right:33px; white-space:normal; max-width:calc(100% - 24px);
+}
+.switch-launch .switch-symbol {position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--gold,#d4b87a)}
+.app .switch-launch:hover{border-color:#ccad6b;background:#ffffff12}
+.switch-intro,.switch-assurance,.delivery-title p,.delivery-info p,.delivery-alert small,.switch-choice small {
+  color:var(--muted); line-height:1.55;
+}
+.switch-intro{font-size:1rem}
+.switch-choices{display:grid;gap:10px;margin:22px 0}
+.switch-choice,.delivery-alert{
+  display:flex;align-items:center;justify-content:flex-start;gap:15px;width:100%;text-align:left;
+  background:var(--panel);border:1px solid var(--line);border-radius:13px;color:var(--ink);
+  padding:16px;white-space:normal;line-height:1.4;
+}
+.switch-choice:not(:disabled):hover,.delivery-alert:hover{border-color:var(--control-border);background:var(--soft)}
+.switch-choice:disabled{opacity:1;cursor:default;background:var(--soft)}
+.switch-choice>span:nth-child(2),.delivery-alert>span:nth-child(2){flex:1;min-width:0}
+.switch-choice strong,.delivery-alert strong{display:block;font-size:1rem}
+.switch-choice small,.delivery-alert small{display:block;font-size:.875rem;font-weight:400;margin-top:4px}
+.switch-monogram,.delivery-stamp{background:var(--soft);border:1px solid var(--line);border-radius:11px;display:grid;place-items:center;color:var(--ink);width:46px;height:46px;flex-shrink:0;font-size:.875rem;font-weight:650}
+.switch-assurance,.delivery-info>span{display:flex;align-items:center;gap:8px;font-size:.875rem}
+.switch-assurance svg,.switch-choice svg,.delivery-info svg,.delivery-alert svg{flex-shrink:0}
+.delivery-alert{margin-bottom:20px;border-inline-start:4px solid #b29454}
+.delivery-open{font-size:.9375rem;font-weight:600}
+.delivery-inbox{padding:22px;min-width:0;border-inline-start:4px solid #b29454}
+.delivery-title,.delivery-inbox li{display:flex;align-items:center;gap:16px}
+.delivery-title h2{font-size:1.18rem;line-height:1.35;color:var(--ink)}
+.delivery-title h2 span{font-variant-numeric:tabular-nums;margin-inline-start:6px}
+.delivery-title p,.delivery-info p{font-size:.9rem;margin:5px 0 0}
+.delivery-inbox ul{list-style:none;padding:0;margin:18px 0 0}
+.delivery-inbox li{border-top:1px solid var(--line);padding:18px 0;justify-content:space-between}
+.delivery-inbox li:last-child{padding-bottom:0}
+.delivery-info{min-width:0;overflow-wrap:anywhere}
+.delivery-info>span{color:var(--muted);font-weight:500}
+.delivery-info h3{font-size:1rem;line-height:1.5;margin:6px 0;color:var(--ink)}
+.delivery-inbox button{min-height:46px;white-space:normal;flex-shrink:0}
+.delivery-error{color:var(--danger-text,#8f302f);font-size:.92rem;margin-top:12px}
+.delivery-awaiting,.delivery-receipt,.delivery-scope{font-size:.9rem;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
+.delivery-receipt{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.delivery-scope{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.registry-update{padding:12px 16px;margin-bottom:15px;background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:10px;font-size:.94rem;line-height:1.5}
+@media(max-width:730px){
+  .delivery-inbox{padding:16px}
+  .delivery-inbox li{align-items:stretch;flex-direction:column;gap:13px}
+  .delivery-title{align-items:flex-start;gap:12px}
+  .delivery-title .delivery-stamp,.delivery-open{display:none}
+  .delivery-alert,.switch-choice{padding:13px;gap:11px}
+  .switch-choice strong{font-size:.94rem}
+  .switch-monogram{width:38px;height:38px}
+}
+.app .switch-launch .institution-mini{display:grid;place-items:center;flex-shrink:0}
+.app .switch-launch .switch-text{letter-spacing:normal;min-width:0;line-height:1.35}
+.app .switch-launch .switch-text strong{overflow-wrap:anywhere}
+.switch-context{font-size:.9rem;line-height:1.5;padding:10px 14px;color:var(--login-brand);background:var(--login-field);border-inline-start:3px solid var(--login-edge);border-radius:6px}
+.delivery-receipt strong{color:var(--ink)}
+.exchange-status .delivery-awaiting{display:block;max-width:19ch;text-align:center}

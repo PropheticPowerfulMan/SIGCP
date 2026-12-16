@@ -1,4 +1,4 @@
-# SIGCP · Sécurité de la démonstration 0.11
+# SIGCP · Sécurité de la démonstration 0.12
 
 SIGCP est une démonstration publique sur GitHub Pages. L’interface sépare les registres de trois administrations fictives sur un même navigateur. Chaque administration possède trois comptes de démonstration qui partagent ses dossiers. Les profils illustrent des tâches et ne confèrent aucun droit institutionnel. Une personne ayant accès au navigateur peut consulter ou modifier son stockage local.
 
@@ -14,7 +14,11 @@ La session peut être reprise pendant **huit heures à partir de l’ouverture**
 
 ## Séparation des administrations et reprise des données
 
-Le [module de stockage](../src/registry.ts) sélectionne le registre et le journal des échanges de l’administration active. Il vérifie l’appartenance des dossiers avant écriture. Chaque échange doit renvoyer à un courrier sortant de cette administration, avec la même référence et le même objet. La simulation n’ajoute pas de courrier dans le registre du destinataire.
+Le [module de stockage](../src/registry.ts) sélectionne le registre et le journal des échanges de l’administration active. Il vérifie l’appartenance des dossiers avant écriture. Chaque échange doit renvoyer à un courrier sortant de cette administration, avec la même référence et le même objet. Les exemples fournis et une simple préparation restent dans le journal de départ.
+
+**Remise locale.** Pour un nouvel échange, le bouton « Transmettre au partenaire » rend visibles l’objet, la référence, l’administration d’origine et la date de transmission. La [passerelle de démonstration](../src/inbox.ts) utilise un identifiant technique pour éviter les doubles réceptions. L’agent destinataire doit accepter la remise pour créer un entrant dans son registre. L’expéditeur peut alors voir la référence de réception et la date d’enregistrement. Les observations, les agents et les pièces de chaque dossier restent dans leur espace à l’écran. Cette séparation d’affichage ne protège pas les données contre une personne qui accède au stockage du navigateur.
+
+**Modifications simultanées.** Les onglets actualisent le registre à la réception des événements de stockage. Une écriture ou une réinitialisation est refusée si la version relue diffère de celle de départ. Ces contrôles locaux laissent subsister un intervalle entre la vérification et l’écriture. Une infrastructure de production devra garantir l’atomicité des opérations sur le serveur.
 
 Pour reprendre les données d’une version antérieure, A conserve ses clés locales historiques. B et C utilisent des emplacements dédiés. Si un emplacement dédié manque, la lecture recherche les éléments valides du registre antérieur correspondant au propriétaire du courrier ou à la source de l’échange. Avant de réécrire une ancienne liste commune, A copie les éléments des partenaires qui n’ont pas encore de liste dédiée. Un registre déjà créé ou réinitialisé pour B ou C reste prioritaire.
 
@@ -23,11 +27,11 @@ La réinitialisation remplace les courriers et les échanges de l’administrati
 | Emplacement | Contenu et portée |
 | --- | --- |
 | Mémoire de la page | Formulaire de connexion, saisies non enregistrées et journal d’activité de la session. |
-| Stockage de session de l’onglet | Administration, rôle, version et dates de la session v3. |
+| Stockage de session de l’onglet | Administration, rôle, version et dates de la session v3. Les [brouillons de courrier](../src/draft.ts) ont des clés distinctes par administration, profil et courrier d’origine. Ils restent disponibles dans le même onglet après déconnexion. La réinitialisation efface ceux de l’administration active dans cet onglet. |
 | Stockage local du navigateur | Dossiers et journaux d’échanges par administration, préférences d’affichage communes. Aucune synchronisation entre appareils. |
 | Cache de l’application | Ressources statiques publiques prévues par le [générateur du service worker](../scripts/build-pwa.mjs), dont le PDF de présentation. Les requêtes avec paramètres ou en-tête d’autorisation et les données métier en sont exclues. |
 
-La [mise à jour obligatoire](RELEASE_V011.md#mettre-à-jour-sigcp) intervient après la préparation d’une nouvelle version ou son activation dans un autre onglet. Une création de courrier ou un motif de correction en cours suspend le rechargement. Cette protection ne sauvegarde pas le brouillon. L’utilisateur doit terminer ou abandonner sa saisie, puis confirmer l’activation.
+La [mise à jour obligatoire](RELEASE_V011.md#mettre-à-jour-sigcp) intervient après la préparation d’une nouvelle version ou son activation dans un autre onglet. Une création de courrier ou un motif de correction en cours suspend le rechargement. Avant de confirmer l’activation, terminez ou fermez la saisie. Seuls les brouillons indiqués comme enregistrés dans cet onglet peuvent être repris après rechargement. Un brouillon conservé en mémoire et un motif de correction en cours sont perdus au rechargement.
 
 ## Protections du navigateur
 

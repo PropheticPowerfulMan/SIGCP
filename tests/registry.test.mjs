@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createMail, exportCsv, institutions, makeSeed, parseStoredMail } from '../src/domain.ts';
 import { seedExchanges } from '../src/exchange.ts';
-import { exchangeKey, mailKey, readJournal, readRegistry, resetRegistry, saveJournal, saveRegistry } from '../src/registry.ts';
+import { changeRegistry, exchangeKey, mailKey, prepareRegistryReset, readJournal, readRegistry, readRegistryView, resetRegistry, saveJournal, saveRegistry } from '../src/registry.ts';
 
 const [a, b, c] = institutions.map(institution => institution.id);
 function memory() {
@@ -14,6 +14,72 @@ function memory() {
   };
 }
 const date = new Date('2026-12-16T12:00:00Z');
+
+test('a stale tab cannot replace another tab’s first save and can retry from refreshed rows', () => {
+  const store = memory();
+  const first = readRegistryView(a, store), stale = readRegistryView(a, store);
+  const incoming = makeSeed(date, a).slice(0, 2);
+  assert.equal(changeRegistry(first, { kind: 'save', items: incoming }, store).ok, true);
+  const refused = changeRegistry(stale, { kind: 'save', items: [] }, store);
+  assert.equal(refused.ok, false);
+  assert.deepEqual(refused.view.items, incoming);
+  assert.deepEqual(readRegistry(a, store).items, incoming);
+  const retry = [...refused.view.items, makeSeed(date, a)[2]];
+  assert.equal(changeRegistry(refused.view, { kind: 'save', items: retry }, store).ok, true);
+  assert.deepEqual(readRegistry(a, store).items, retry);
+});
+
+test('a confirmed reset is bound to the original mail and exchange snapshots', () => {
+  const store = memory();
+  const left = makeSeed(date, a);
+  saveRegistry(a, left, store);
+  const first = prepareRegistryReset(readRegistryView(a, store), store);
+  const edited = left.map((row, i) => i ? row : { ...row, subject: 'Même nombre de lignes mais nouvel objet' });
+  saveRegistry(a, edited, store);
+  assert.equal(changeRegistry(first.view, first.change, store).ok, false);
+  assert.deepEqual(readRegistry(a, store).items, edited);
+  const second = prepareRegistryReset(readRegistryView(a, store), store);
+  const events = seedExchanges(edited);
+  saveJournal(a, edited, events, store);
+  assert.equal(changeRegistry(second.view, second.change, store).ok, false);
+  assert.deepEqual(readJournal(a, edited, store).items, events);
+  const third = prepareRegistryReset(readRegistryView(a, store), store);
+  assert.equal(changeRegistry(third.view, third.change, store).ok, true);
+  assert.notEqual(readRegistry(a, store).items[0].subject, edited[0].subject);
+});
+
+test('edits or legacy migration for another administration do not cause spurious conflicts', () => {
+  const store = memory();
+  const left = makeSeed(date, a), right = makeSeed(date, b);
+  store.setItem(mailKey(a), JSON.stringify([...left, ...right]));
+  const partner = readRegistryView(b, store);
+  const third = readRegistryView(c, store);
+  saveRegistry(a, left.slice(1), store);
+  const changed = changeRegistry(partner, { kind: 'save', items: right.slice(1) }, store);
+  assert.equal(changed.ok, true);
+  assert.equal(changeRegistry(third, { kind: 'save', items: [] }, store).ok, true);
+  assert.deepEqual(readRegistry(a, store).items, left.slice(1));
+  assert.deepEqual(readRegistry(b, store).items, right.slice(1));
+});
+
+test('removal, malformed writes and repairs invalidate earlier snapshots', () => {
+  const store = memory();
+  const left = makeSeed(date, a);
+  saveRegistry(a, left, store);
+  const original = readRegistryView(a, store);
+  store.removeItem(mailKey(a));
+  assert.equal(changeRegistry(original, { kind: 'save', items: [] }, store).ok, false);
+  assert.equal(store.getItem(mailKey(a)), null);
+  const empty = readRegistryView(a, store);
+  store.setItem(mailKey(a), '{unreadable');
+  const refused = changeRegistry(empty, { kind: 'save', items: [] }, store);
+  assert.equal(refused.ok, false);
+  assert.ok(refused.view.error);
+  const pending = prepareRegistryReset(refused.view, store);
+  saveRegistry(a, left.slice(0, 4), store);
+  assert.equal(changeRegistry(pending.view, pending.change, store).ok, false);
+  assert.deepEqual(readRegistry(a, store).items, left.slice(0, 4));
+});
 
 test('each administration has its own realistic mail, local numbering and independent exchanges', () => {
   const ids = new Set(), references = new Set(), subjects = new Set();

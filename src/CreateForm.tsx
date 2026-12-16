@@ -1,21 +1,37 @@
-import React, { useId, useRef, useState } from 'react';
-import { Inbox, Send, Check, LoaderCircle } from 'lucide-react';
+import React, { useId, useLayoutEffect, useRef, useState } from 'react';
+import { Inbox, Send, Check, LoaderCircle, FilePenLine, Trash2 } from 'lucide-react';
 import { assignees, channels, createMail, findMailDuplicates, institutions, institutionFor, isValidDate, priorities, services, shiftDate, today, validateInput } from './domain.ts';
 import type { InstitutionId, Mail, MailInput, MailKind } from './domain.ts';
 import { Modal, Notice } from './ui';
+import { deleteDraft, readDraft, saveDraft } from './draft.ts';
+import './draft.css';
 
 type CreateFormProps = {
   institutionId: InstitutionId;
   defaults: Partial<MailInput>;
   existing: Mail[];
   onClose: () => void;
-  onSave: (mail: Mail) => void;
+  onSave: (mail: Mail) => boolean;
   actor?: string;
 };
 type FieldName = keyof MailInput;
 type DuplicateWarning = { fingerprint: string; matches: Mail[]; confirmed: boolean };
 
-export function CreateForm({ institutionId, defaults, existing, onClose, onSave, actor }: CreateFormProps) {
+export function CreateForm(props: CreateFormProps) {
+  // Never reuse a previous form's in-memory fields for a different workspace or reply.
+  const key = JSON.stringify([props.institutionId, props.actor, props.defaults.replyToId]);
+  return <DraftEditor key={key} {...props} />;
+}
+
+const draftDate = new Intl.DateTimeFormat('fr-FR', {
+  day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Kinshasa',
+});
+
+function DraftEditor({ institutionId, defaults, existing, onClose, onSave, actor }: CreateFormProps) {
+  const [scope] = useState(() => ({ institutionId, actor, replyToId: defaults.replyToId }));
+  const [draft, setDraft] = useState(() => readDraft(scope));
+  const [pending, setPending] = useState(() => 'draft' in draft || draft.status === 'invalid');
+  const edited = useRef(false);
   const owner = institutionFor(institutionId);
   const prefix = useId();
   const formRef = useRef<HTMLFormElement>(null);
@@ -48,6 +64,34 @@ export function CreateForm({ institutionId, defaults, existing, onClose, onSave,
   const [isSaving, setIsSaving] = useState(false);
   const [destinationChoice, setDestinationChoice] = useState<string>(() => institutions.find(item => item.name === defaults.recipient)?.id || '');
   const [duplicateWarning, setDuplicateWarning] = useState<DuplicateWarning | null>(null);
+  // Storage is synchronous and bounded. Flush every committed edit before the
+  // next user action, including Escape, reload, logout and an offline update.
+  useLayoutEffect(() => {
+    if (!edited.current || pending) return;
+    edited.current = false;
+    setDraft(saveDraft(scope, {
+      values, destinationChoice,
+      deadlineEdited: deadlineEdited.current,
+      senderEdited: senderEdited.current,
+      recipientEdited: recipientEdited.current,
+    }));
+  }, [scope, values, destinationChoice, pending]);
+
+  function resolveDraft(resume: boolean) {
+    if (resume && 'draft' in draft) {
+      const saved = draft.draft;
+      deadlineEdited.current = saved.deadlineEdited;
+      senderEdited.current = saved.senderEdited;
+      recipientEdited.current = saved.recipientEdited;
+      setDestinationChoice(saved.destinationChoice);
+      setValues(saved.values);
+    } else {
+      setDraft({ status: deleteDraft(scope) ? 'empty' : 'unavailable' });
+    }
+    setPending(false);
+    requestAnimationFrame(() => focusField('subject'));
+  }
+
   const replyOriginal = values.replyToId ? existing.find(mail => mail.id === values.replyToId) : undefined;
   const fieldId = (name: FieldName) => `${prefix}-${name}`;
   const errorId = (name: FieldName) => `${fieldId(name)}-error`;
@@ -59,6 +103,7 @@ export function CreateForm({ institutionId, defaults, existing, onClose, onSave,
     ? <span className="field-error" id={errorId(name)}>{errors[name]}</span>
     : null;
   const update = <K extends FieldName>(name: K, value: MailInput[K]) => {
+    edited.current = true;
     setValues(current => ({ ...current, [name]: value }));
     setErrors(current => {
       const next = { ...current };
@@ -78,6 +123,7 @@ export function CreateForm({ institutionId, defaults, existing, onClose, onSave,
   function changeKind(kind: MailKind) {
     if (values.replyToId) return;
     if (values.kind === kind) return;
+    edited.current = true;
     const destination = institutions.find(item => item.id === destinationChoice);
     setValues(current => ({
       ...current,
@@ -94,6 +140,7 @@ export function CreateForm({ institutionId, defaults, existing, onClose, onSave,
     if (!deadlineEdited.current && isValidDate(value)) update('dueDate', shiftDate(value, 7));
   }
   function changeDestination(value: string) {
+    edited.current = true;
     setDestinationChoice(value);
     const institution = institutions.find(item => item.id === value);
     if (!recipientEdited.current || !values.recipient?.trim()) {
@@ -133,7 +180,11 @@ export function CreateForm({ institutionId, defaults, existing, onClose, onSave,
     saving.current = true;
     setIsSaving(true);
     try {
-      onSave(result.value);
+      if (onSave(result.value)) {
+        deleteDraft(scope);
+      } else {
+        setFormError('Le registre n’a pas pu enregistrer ce courrier. Votre saisie reste affichée.');
+      }
     } catch {
       setFormError('Le courrier n’a pas pu être enregistré. Vérifiez le stockage du navigateur et réessayez.');
     } finally {
@@ -143,8 +194,41 @@ export function CreateForm({ institutionId, defaults, existing, onClose, onSave,
   }
   const hasErrors = Boolean(formError || Object.keys(errors).length);
 
+  const stamp = 'draft' in draft
+    ? <time dateTime={draft.draft.savedAt}>{draftDate.format(new Date(draft.draft.savedAt))} · Kinshasa</time>
+    : null;
+  if (pending) return <Modal title="Enregistrer un courrier fictif" onClose={onClose} wide>
+    <section className="draft-prompt" aria-labelledby={prefix + '-draft-title'}>
+      <FilePenLine size={24} aria-hidden="true" />
+      <div>
+        <h3 id={prefix + '-draft-title'}>{'draft' in draft ? 'Brouillon disponible' : 'Brouillon illisible'}</h3>
+        <p>{owner.name} · {actor}</p>
+        {'draft' in draft ? <>
+          <p className="draft-subject">{draft.draft.values.subject.trim() || 'Sans objet'}</p>
+          <p>{stamp}</p>
+          {replyOriginal && <p>Réponse liée à {replyOriginal.ref}</p>}
+          <p>Reprenez cette saisie ou supprimez-la pour ouvrir un formulaire vierge. Fermer cette fenêtre conserve le brouillon.</p>
+        </> : <p>Le contenu enregistré ne correspond pas à ce formulaire. Supprimez ce brouillon pour recommencer.</p>}
+      </div>
+      <div className="draft-actions">
+        {'draft' in draft && <button type="button" className="primary" onClick={() => resolveDraft(true)}><FilePenLine size={17} aria-hidden="true" />Reprendre</button>}
+        <button type="button" className="secondary" onClick={() => resolveDraft(false)}><Trash2 size={17} aria-hidden="true" />Supprimer</button>
+      </div>
+    </section>
+  </Modal>;
+
   return <Modal title="Enregistrer un courrier fictif" onClose={onClose} wide>
-    <Notice>Utilisez exclusivement des informations fictives. Ce courrier est conservé dans le navigateur ; aucun message ni document réel n’est transmis.</Notice>
+    <Notice>Utilisez uniquement des données fictives. Aucun courrier réel n’est transmis.</Notice>
+    <div className="draft-state" role="status" aria-atomic="true" data-state={draft.status}>
+      <FilePenLine size={16} aria-hidden="true" />
+      <span>
+        {draft.status === 'saved' && <>Brouillon enregistré dans cet onglet · {stamp}</>}
+        {draft.status === 'empty' && 'Le brouillon sera conservé dans cet onglet dès la première modification.'}
+        {draft.status === 'memory' && <>Brouillon en mémoire · {stamp}. Un rechargement effacera les dernières modifications.</>}
+        {draft.status === 'unavailable' && 'Stockage indisponible. Enregistrez le courrier avant de recharger la page.'}
+        {draft.status === 'invalid' && 'Dernière saisie non sauvegardée. Vérifiez les champs avant de fermer la fenêtre.'}
+      </span>
+    </div>
     {values.replyToId && <section id={fieldId('replyToId')} className="reply-origin" aria-label="Courrier d’origine de la réponse" tabIndex={-1}><Notice>{replyOriginal ? <div><strong>Réponse liée à {replyOriginal.ref}</strong><p>{replyOriginal.subject}</p><p>Le courrier entrant et son état restent conservés. Cette préparation locale ne constitue ni un envoi ni une signature.</p></div> : <span>Le courrier d’origine n’est plus disponible. Fermez ce formulaire et vérifiez le registre avant de poursuivre.</span>}</Notice></section>}
     <form className="mail-form" ref={formRef} onSubmit={submit} noValidate aria-label="Nouveau courrier fictif" aria-busy={isSaving}>
       {hasErrors && <div className="form-errors" role="alert">
@@ -225,8 +309,8 @@ export function CreateForm({ institutionId, defaults, existing, onClose, onSave,
           <input value="Démonstration" readOnly aria-label="Classification : Démonstration" />
         </label>
       </div>
-      <label htmlFor={fieldId('notes')}>Observations
-        <textarea id={fieldId('notes')} name="notes" value={values.notes} onChange={event => update('notes', event.target.value)} maxLength={1500} rows={3} placeholder="Contexte et instructions de démonstration…" {...errorProps('notes')} />
+      <label htmlFor={fieldId('notes')}><span id={fieldId('notes') + '-label'}>Observations</span>
+        <textarea id={fieldId('notes')} aria-labelledby={fieldId('notes') + '-label'} name="notes" value={values.notes} onChange={event => update('notes', event.target.value)} maxLength={1500} rows={3} placeholder="Contexte et instructions de démonstration…" {...errorProps('notes')} />
         {fieldError('notes')}
       </label>
       {duplicateWarning && <div ref={duplicateWarningRef} className="duplicate-warning" role="alert" tabIndex={-1} aria-labelledby={`${prefix}-duplicate-title`}>
