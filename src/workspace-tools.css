@@ -56,3 +56,10 @@
 .switch-context{font-size:.9rem;line-height:1.5;padding:10px 14px;color:var(--login-brand);background:var(--login-field);border-inline-start:3px solid var(--login-edge);border-radius:6px}
 .delivery-receipt strong{color:var(--ink)}
 .exchange-status .delivery-awaiting{display:block;max-width:19ch;text-align:center}
+
+/* The network banner and sidebar use a dark background in both themes. */
+.network-module .network-banner .section-overline,
+.app .switch-launch .switch-symbol{color:#efd594}
+.network-module .network-banner .network-caption{color:#d4e1eb;font-size:13px;font-weight:500}
+.network-module .network-banner .network-symbol{color:#bbd1e3}
+.network-module .network-banner .network-symbol span{font-size:10px;line-height:1.5;letter-spacing:1.5px}
