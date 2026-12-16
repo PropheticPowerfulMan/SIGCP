@@ -58,7 +58,7 @@ test('le téléchargement bloque les doubles actions et refuse une page HTML ava
   const event = page.waitForEvent('download');
   await button.click();
   expect((await event).suggestedFilename()).toBe(filename);
-  await expect(page.getByRole('status')).toContainText('PDF prêt');
+  await expect(page.locator('.presentation-card').getByRole('status')).toContainText('PDF prêt');
 });
 });
 

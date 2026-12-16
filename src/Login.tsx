@@ -135,7 +135,10 @@ export function Login({ onEnter, onInstall }: LoginProps) {
               {fieldErrors.profile && <p className="login-field-error" id={`${selectId}-error`}>{fieldErrors.profile}</p>}
 
               <div className="login-demo-access">
-                <button type="button" className="secondary login-fill-demo" onClick={loadDemoCredentials}><KeyRound size={16} aria-hidden="true"/>{credentialsLoaded ? <><span className="sr-only">Utiliser les identifiants de démonstration</span><span aria-hidden="true">Identifiants renseignés</span><Check size={16} aria-hidden="true"/></> : "Utiliser les identifiants de démonstration"}</button>
+                <button type="button" className="secondary login-fill-demo" onClick={loadDemoCredentials}>
+                  {credentialsLoaded ? <Check size={16} aria-hidden="true"/> : <KeyRound size={16} aria-hidden="true"/>}
+                  Utiliser les identifiants de démonstration
+                </button>
                 <p className="login-demo-public">Mot de passe public : <code>{DEMO_PASSWORD}</code></p>
                 <p className="sr-only" role="status">{credentialsLoaded ? 'Les identifiants fictifs du profil sélectionné sont chargés.' : ''}</p>
               </div>
