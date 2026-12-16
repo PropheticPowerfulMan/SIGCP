@@ -309,8 +309,8 @@ function DraftEditor({ institutionId, defaults, existing, onClose, onSave, actor
           <input value="Démonstration" readOnly aria-label="Classification : Démonstration" />
         </label>
       </div>
-      <label htmlFor={fieldId('notes')}>Observations
-        <textarea id={fieldId('notes')} name="notes" value={values.notes} onChange={event => update('notes', event.target.value)} maxLength={1500} rows={3} placeholder="Contexte et instructions de démonstration…" {...errorProps('notes')} />
+      <label htmlFor={fieldId('notes')}><span id={fieldId('notes') + '-label'}>Observations</span>
+        <textarea id={fieldId('notes')} aria-labelledby={fieldId('notes') + '-label'} name="notes" value={values.notes} onChange={event => update('notes', event.target.value)} maxLength={1500} rows={3} placeholder="Contexte et instructions de démonstration…" {...errorProps('notes')} />
         {fieldError('notes')}
       </label>
       {duplicateWarning && <div ref={duplicateWarningRef} className="duplicate-warning" role="alert" tabIndex={-1} aria-labelledby={`${prefix}-duplicate-title`}>
