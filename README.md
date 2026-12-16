@@ -1,6 +1,6 @@
-# IMPERIUM RDC · SIGCP
+# SIGCP
 
-**Système Intégré de Gestion des Courriers Présidentiels — démonstration 0.10**
+**Système intégré de gestion des courriers présidentiels · Démonstration 0.11**
 
 Une information maîtrisée. Une action mieux coordonnée.
 
@@ -10,19 +10,35 @@ Proposition technique non homologuée. Institutions, services, agents, référen
 
 ## Accéder à la démonstration
 
-[Ouvrir IMPERIUM RDC](https://propheticpowerfulman.github.io/SIGCP/) · [Lire les nouveautés de la version 0.10](docs/RELEASE_V010.md) · [Télécharger le dossier illustré 0.6 de 35 pages](https://propheticpowerfulman.github.io/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf)
+[Ouvrir SIGCP](https://propheticpowerfulman.github.io/SIGCP/) · [Guide de la version 0.11](docs/RELEASE_V011.md) · [Dossier illustré 0.6 de 35 pages](https://propheticpowerfulman.github.io/SIGCP/documents/IMPERIUM_RDC_Presentation.pdf)
 
-Choisissez un profil, cliquez sur **Utiliser les identifiants de démonstration**, puis sur **Ouvrir la démonstration**. Vous pouvez aussi remplir les deux champs manuellement avec le mot de passe public `DEMO-SIGCP-2026` et l’adresse associée au profil choisi.
+Saisissez directement une adresse e-mail et le mot de passe de la même ligne, puis cliquez sur **Ouvrir la démonstration**. Le compte saisi détermine l’administration et le profil.
 
-| Profil fictif | Adresse e-mail |
-| --- | --- |
-| Agent pilote | `agent@demo.imperium.test` |
-| Responsable du courrier | `courrier@demo.imperium.test` |
-| Autorité de validation | `validation@demo.imperium.test` |
+Pour remplir les deux champs automatiquement, utilisez **Compte de démonstration** sous le formulaire. Choisissez **Administration** et **Profil**, puis **Utiliser les identifiants de démonstration**. Le bouton **Aide** affiche les deux valeurs de votre sélection.
 
-La vérification se fait dans le navigateur. L’application ne transmet ni n’enregistre les identifiants saisis. Les trois profils illustrent des usages sans accorder d’habilitation institutionnelle. La session de l’onglet peut être reprise pendant huit heures, avec un contrôle à chaque chargement. Pour la fermer, ouvrez le profil puis choisissez **Fermer la session de démonstration**.
+| Administration | Profil | Adresse e-mail | Mot de passe public |
+| --- | --- | --- | --- |
+| Institution pilote A | Agent pilote | `agent@ipa.sigcp.test` | `SIGCP-IPA-01` |
+| Institution pilote A | Responsable du courrier | `courrier@ipa.sigcp.test` | `SIGCP-IPA-02` |
+| Institution pilote A | Autorité de validation | `validation@ipa.sigcp.test` | `SIGCP-IPA-03` |
+| Institution partenaire B | Agent pilote | `agent@ipb.sigcp.test` | `SIGCP-IPB-01` |
+| Institution partenaire B | Responsable du courrier | `courrier@ipb.sigcp.test` | `SIGCP-IPB-02` |
+| Institution partenaire B | Autorité de validation | `validation@ipb.sigcp.test` | `SIGCP-IPB-03` |
+| Institution partenaire C | Agent pilote | `agent@ipc.sigcp.test` | `SIGCP-IPC-01` |
+| Institution partenaire C | Responsable du courrier | `courrier@ipc.sigcp.test` | `SIGCP-IPC-02` |
+| Institution partenaire C | Autorité de validation | `validation@ipc.sigcp.test` | `SIGCP-IPC-03` |
 
-## Version 0.10 · connexion et mise à jour obligatoire
+Ces neuf comptes sont publics et fictifs. La vérification s’effectue dans le navigateur. L’application ne transmet ni n’enregistre les valeurs saisies. Pour changer d’administration, ouvrez votre profil, choisissez **Fermer la session de démonstration** puis connectez-vous avec un autre compte.
+
+## Version 0.11 · Un registre par administration
+
+Les trois profils d’une même administration travaillent sur son registre. Les indicateurs, la recherche, les courriers, les réponses liées, les exports et le journal des échanges suivent l’administration du compte. Sur un navigateur sans données antérieures, A démarre avec 42 dossiers, B avec 24 et C avec 12. Les trois administrations peuvent se connecter. Seules A et B participent à la simulation des échanges.
+
+Après la mise à jour, ouvrez une nouvelle session. Les dossiers valides de l’ancien registre sont repris selon leur administration d’origine. Réinitialiser le pilote ne remplace que les dossiers et les échanges de l’administration affichée. Les préférences d’interface restent communes au navigateur.
+
+Ce cloisonnement local sert à la démonstration. Une infrastructure avec authentification et contrôle des droits côté serveur reste nécessaire pour des données réelles. Consultez le [modèle de sécurité](docs/SECURITY_MODEL.md) et le [parcours de vérification entre administrations](docs/RELEASE_V011.md#comparer-deux-registres).
+
+## Historique 0.10 · [Connexion et mise à jour obligatoire](docs/RELEASE_V010.md)
 
 La première ouverture de cette version demande de choisir à nouveau un profil si vous aviez une session 0.9. Vos dossiers enregistrés et vos préférences locales sont conservés.
 
@@ -137,7 +153,7 @@ En local Windows, la configuration utilise Chrome installé ; en CI, Chromium Pl
 - Réseau : annuaire fictif, échanges idempotents simulés, réception/accusé, reprise et consultation seule si le registre est invalide. Source et destination doivent être activées et distinctes.
 - Présentation : dossier public illustré, avec préparation, confirmation et reprise de téléchargement.
 
-Les nouveaux jeux initiaux contiennent 42 dossiers du Pilote A. Les anciens dossiers restent lisibles sans réaffectation. Une réinitialisation explicite permet d’utiliser les nouveaux exemples, après vérification que seules des données fictives peuvent être effacées.
+Les registres de chaque administration sont conservés dans ce navigateur. Avant de restaurer les exemples, exportez les dossiers à garder. La [procédure de reprise et de réinitialisation](docs/RELEASE_V011.md#reprendre-les-dossiers-et-restaurer-les-exemples) décrit la portée de cette opération.
 
 ## Installer l’application
 
@@ -147,7 +163,7 @@ Identifiant, point d’entrée et périmètre restent `/SIGCP/`, en mode `standa
 
 Après une première ouverture en ligne et l’activation du service worker, les ressources statiques connues et le seul PDF public de présentation sont disponibles dans le cache. Les dossiers créés restent dans `localStorage`, indépendamment du cache PWA. Les documents métier ne deviennent pas des ressources publiques ou hors connexion.
 
-La fenêtre obligatoire s’affiche lorsqu’une mise à jour complète est prête. Le rechargement attend la fin de la saisie protégée et votre confirmation. Le nettoyage vise uniquement les caches `imperium-sigcp-shell-`. Voir le [guide PWA](docs/PWA_INSTALLATION.md) et la [procédure de mise à jour 0.10](docs/RELEASE_V010.md).
+La fenêtre obligatoire s’affiche lorsqu’une mise à jour complète est prête. Le rechargement attend la fin de la saisie protégée et votre confirmation. Le nettoyage vise uniquement les caches de l’application. Voir le [guide PWA](docs/PWA_INSTALLATION.md) et la [procédure de mise à jour 0.11](docs/RELEASE_V011.md#mettre-à-jour-sigcp).
 
 ## Portée et documentation
 

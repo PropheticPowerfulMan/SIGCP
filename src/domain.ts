@@ -12,6 +12,13 @@ export const institutions = [
   { id: 'partenaire-b', name: 'Institution partenaire B', code: 'IPB', description: 'Partenaire fictif pour les parcours de correspondance', type: 'Partenaire de test', connected: true },
   { id: 'partenaire-c', name: 'Institution partenaire C', code: 'IPC', description: 'Espace fictif de réception et de réponse', type: 'Partenaire de test', connected: false },
 ] as const;
+export type InstitutionId = typeof institutions[number]['id'];
+export function institutionFor(id: InstitutionId) {
+  const owner = institutions.find(institution => institution.id === id);
+  if (!owner) throw new Error('Administration inconnue.');
+  return owner;
+}
+const referenceOffset: Record<InstitutionId, number> = { 'pilote-a': 0, 'partenaire-b': 10000, 'partenaire-c': 20000 };
 export const assignees = ['Agent pilote A', 'Agent pilote B', 'Agent pilote C', 'Agent pilote D'] as const;
 export interface HistoryEntry { date: string; label: string; actor: string; status: MailStatus; }
 export interface DemoDocument { id: string; name: string; type: 'Note' | 'Rapport' | 'Lettre'; pages: number; description: string; }
@@ -72,7 +79,7 @@ export function validateInput(input: Partial<MailInput>, anchor: Date | string =
   if (input.replyToId !== undefined && (typeof input.replyToId !== 'string' || !replyToId || replyToId.length > 120)) errors.replyToId = 'La référence du courrier d’origine est invalide.';
   if (replyToId && input.kind !== 'sortant') errors.replyToId = 'Une réponse liée doit être un courrier sortant.';
   if (Object.keys(errors).length) return { ok: false, error: 'Vérifiez les champs du formulaire.', errors };
-  return { ok: true, value: { subject, sender, recipient: recipient || 'Espace pilote IMPERIUM RDC', notes, service: input.service!, kind: input.kind!, priority: input.priority!, date: input.date!, dueDate: input.dueDate!, channel: input.channel || channels[0], assignee: input.assignee || assignees[0], institutionId: input.institutionId || institutions[0].id, ...(replyToId ? { replyToId } : {}) } };
+  return { ok: true, value: { subject, sender, recipient: recipient || institutions.find(item => item.id === input.institutionId)?.name || institutions[0].name, notes, service: input.service!, kind: input.kind!, priority: input.priority!, date: input.date!, dueDate: input.dueDate!, channel: input.channel || channels[0], assignee: input.assignee || assignees[0], institutionId: input.institutionId || institutions[0].id, ...(replyToId ? { replyToId } : {}) } };
 }
 /** Prepares a local response without changing the original or creating a record. */
 export function prepareReplyInput(sourceId: string, existing: readonly Mail[], anchor: Date | string = new Date()): Result<MailInput> {
@@ -104,11 +111,12 @@ export function createMail(input: Partial<MailInput>, existing: readonly Mail[],
   }
   const now = anchor instanceof Date ? anchor : new Date(anchor);
   const year = today(now).slice(0, 4);
-  // This counter is local to one browser, deliberately not an official administrative reference.
+  // Each demonstration registry starts in a distinct reference range.
+  const owner = institutions.find(item => item.id === validated.value.institutionId)!;
   let sequence = existing.reduce((max, mail) => {
     const match = mail.ref.match(new RegExp('^DEMO/' + year + '/(\\d+)$'));
     return match && Number.isSafeInteger(Number(match[1])) ? Math.max(max, Number(match[1])) : max;
-  }, 0) + 1;
+  }, referenceOffset[owner.id]) + 1;
   let ref = `DEMO/${year}/${String(sequence).padStart(5, '0')}`;
   while (existing.some(mail => mail.ref === ref)) ref = `DEMO/${year}/${String(++sequence).padStart(5, '0')}`;
   return { ok: true, value: { ...validated.value, recipient: validated.value.recipient!, notes: validated.value.notes!, channel: validated.value.channel!, assignee: validated.value.assignee!, institutionId: validated.value.institutionId!, id: crypto.randomUUID(), ref, status: 'Enregistré', classification: 'Démonstration', documents: [], history: [{ date: now.toISOString(), label: 'Enregistrement du courrier fictif', actor: clean(actor).slice(0, 120) || validated.value.assignee!, status: 'Enregistré' }] } };
@@ -194,26 +202,45 @@ export function exportCsv(items: readonly Mail[]): string {
   return '\uFEFF' + rows.map(row => row.map(csvCell).join(';')).join('\r\n');
 }
 const subjects = ['Programme de modernisation des archives', 'Invitation à la commission numérique pilote', 'Note de cadrage du pilote documentaire', 'Rapport mensuel des activités fictives', 'Demande de matériel de numérisation', 'Transmission du calendrier de formation', 'Projet de convention de coopération fictive', 'Compte rendu de la réunion technique', 'Plan de continuité du service pilote', 'Validation du référentiel documentaire', 'Accusé de réception du dossier pilote', 'Synthèse des besoins des services', 'Atelier de cartographie des processus', 'Préparation de la campagne de numérisation', 'Avis technique sur le classement pilote', 'Inventaire de la bibliothèque documentaire', 'Proposition de circuit de validation', 'Organisation du séminaire des agents pilotes', 'Évaluation du parcours de réception', 'Planning des échanges entre espaces fictifs', 'Mise à jour du guide des utilisateurs'];
-export function makeSeed(anchor: Date | string = new Date()): Mail[] {
+const examples: Record<InstitutionId, { size: number; subjects: readonly string[] }> = {
+  'pilote-a': { size: 42, subjects },
+  'partenaire-b': { size: 24, subjects: [
+    'Calendrier des permanences régionales', 'État des antennes administratives', 'Réception des registres de proximité',
+    'Bilan des guichets mobiles', 'Demande de fournitures de classement', 'Plan de formation des agents d’accueil',
+    'Inventaire des locaux à équiper', 'Coordination des tournées régionales', 'Synthèse des requêtes du public',
+    'Préparation de la journée des services', 'Changement des horaires d’accueil', 'Rapport des bureaux de liaison',
+  ] },
+  'partenaire-c': { size: 12, subjects: [
+    'Réouverture du centre de documentation', 'Calendrier des consultations sur place', 'Relevé des fonds documentaires',
+    'Bordereau des nouvelles acquisitions', 'Restauration des pièces de collection', 'Organisation des salles de lecture',
+    'Catalogage du fonds historique', 'Mise en consultation des index', 'Planning des visites guidées',
+    'Équipement de la médiathèque', 'Accès au catalogue numérique', 'Révision du classement thématique',
+  ] },
+};
+export function makeSeed(anchor: Date | string = new Date(), institutionId: InstitutionId = 'pilote-a'): Mail[] {
+  const owner = institutionFor(institutionId);
+  const contacts = institutions.filter(item => item.id !== owner.id);
+  const { size, subjects: topics } = examples[owner.id];
   const date = today(anchor);
-  return Array.from({ length: 42 }, (_, index) => {
+  const prefix = institutionId === 'pilote-a' ? '' : owner.code + '-';
+  return Array.from({ length: size }, (_, index) => {
     const kind: MailKind = index % 3 === 0 ? 'sortant' : 'entrant';
     const path: MailStatus[] = kind === 'sortant' ? [...stages] : stages.filter(s => s !== 'Expédié');
     const step = index % path.length;
     const received = shiftDate(date, -Math.floor(index / 2));
     const completedSteps = path.slice(0, step + 1);
-    const institution = institutions[index % institutions.length];
-    const ref = `DEMO/${date.slice(0, 4)}/${String(index + 1).padStart(5, '0')}`;
+    const contact = contacts[kind === 'sortant' ? 0 : (index - 1) % contacts.length];
+    const ref = `DEMO/${date.slice(0, 4)}/${String(referenceOffset[owner.id] + index + 1).padStart(5, '0')}`;
     return {
-      id: `demo-${index + 1}`, ref, subject: subjects[index % subjects.length] + (index >= subjects.length ? ' — phase 2' : ''),
-      sender: kind === 'sortant' ? 'Institution pilote A' : institution.name,
-      recipient: kind === 'sortant' ? institutions[(index + 1) % institutions.length].name : 'Espace pilote IMPERIUM RDC',
+      id: `demo-${prefix}${index + 1}`, ref, subject: topics[index % topics.length] + (index >= topics.length ? ' — phase 2' : ''),
+      sender: kind === 'sortant' ? owner.name : contact.name,
+      recipient: kind === 'sortant' ? contact.name : owner.name,
       service: services[index % services.length], kind, priority: index % 7 === 0 ? 'Urgente' : index % 4 === 0 ? 'Haute' : 'Normale',
       status: path[step], date: received, dueDate: shiftDate(received, index % 7 === 0 ? 2 : index % 4 === 0 ? 5 : 10),
       classification: 'Démonstration', notes: 'Dossier entièrement fictif. Les institutions, agents, références et documents de cet exemple servent uniquement à tester le parcours utilisateur.',
       // All fixtures belong to the current pilot workspace; correspondents remain varied.
-      channel: channels[index % channels.length], assignee: assignees[index % assignees.length], institutionId: institutions[0].id,
-      documents: index % 3 !== 1 ? [{ id: `doc-${index + 1}`, name: `${index % 2 === 0 ? 'Note' : 'Rapport'} de démonstration ${String(index + 1).padStart(2, '0')}`, type: index % 2 === 0 ? 'Note' : 'Rapport', pages: index % 5 + 1, description: 'Fiche descriptive fictive, aucun fichier institutionnel joint.' }] : [],
+      channel: channels[index % channels.length], assignee: assignees[index % assignees.length], institutionId: owner.id,
+      documents: index % 3 !== 1 ? [{ id: `doc-${prefix}${index + 1}`, name: `${index % 2 === 0 ? 'Note' : 'Rapport'} de démonstration ${String(index + 1).padStart(2, '0')}`, type: index % 2 === 0 ? 'Note' : 'Rapport', pages: index % 5 + 1, description: 'Fiche descriptive fictive, aucun fichier institutionnel joint.' }] : [],
       history: completedSteps.map((status, i) => ({ date: shiftDate(received, Math.min(i, Math.max(0, Math.floor(index / 2) - 1))) + `T${String(8 + i).padStart(2, '0')}:00:00.000Z`, status, label: i === 0 ? 'Enregistrement du courrier fictif' : `Passage au statut « ${status} » — simulation`, actor: assignees[i % assignees.length] })),
     };
   });

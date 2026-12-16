@@ -13,7 +13,7 @@ test('42 deterministic synthetic records, unique references and valid dates',()=
   assert.ok(services.every(s=>items.some(m=>m.service===s)));assert.ok(priorities.every(p=>items.some(m=>m.priority===p)));
   assert.ok(items.every(m=>m.kind!=='entrant'||m.status!=='Expédié'));
   assert.ok(items.every(m=>m.institutionId==='pilote-a'),'The synthetic register belongs to the current pilot institution.');
-  assert.ok(items.filter(m=>m.kind==='entrant').every(m=>m.recipient==='Espace pilote IMPERIUM RDC'));
+  assert.ok(items.filter(m=>m.kind==='entrant').every(m=>m.recipient===institutions[0].name));
   assert.ok(items.some(m=>m.kind==='entrant'&&m.sender==='Institution partenaire B'));
   assert.ok(items.some(m=>m.kind==='entrant'&&m.sender==='Institution partenaire C'));
 });

@@ -41,7 +41,7 @@ function UpdateDialog({ pwa, blocked, onReturnToForm }: { pwa: PwaState; blocked
     <span className="pwa-update-national-strip" aria-hidden="true" />
     <span className="rdc-watermark rdc-window-watermark" aria-hidden="true" />
     <div className="pwa-update-content">
-      <div className="pwa-update-identity"><img src="/SIGCP/brand/emblem-presidence.jpg" alt="" width="72" height="72" /><span>IMPERIUM RDC<small>Version actuelle {APP_VERSION}</small></span></div>
+      <div className="pwa-update-identity"><img src="/SIGCP/brand/emblem-presidence.jpg" alt="" width="72" height="72" /><span>SIGCP<small>Version actuelle {APP_VERSION}</small></span></div>
       <span className="pwa-update-label"><RefreshCw size={15} aria-hidden="true" />Mise à jour requise</span>
       <h2 id={titleId} ref={heading} tabIndex={-1}>Une nouvelle version est prête</h2>
       <p id={descriptionId}>{pwa.updateRequiresReload ? 'La nouvelle version a été activée dans un autre onglet. Rechargez cet espace pour continuer avec la même version.' : 'La nouvelle version est téléchargée et prête. Mettez à jour cet espace pour profiter des dernières améliorations et continuer.'}</p>
@@ -104,10 +104,10 @@ export function InstallPrompt({ compact = false, className = '', updateBlocked =
 
   return <div className={'pwa-control ' + className}>
     {pwa.offline && <span className="pwa-offline" role="status"><WifiOff size={15} /><span>{pwa.shellReady ? 'Hors connexion · pilote local' : 'Connexion indisponible'}</span></span>}
-    {pwa.installed ? <span className="pwa-installed" role="status" aria-label="Application installée sur cet appareil" title="Cette application est installée sur cet appareil"><CheckCircle2 size={16} />{!compact && 'Application installée'}</span> : <button className="pwa-install-button" type="button" data-testid="pwa-install" onClick={() => { void install(); }} disabled={busy} aria-busy={nativeInstalling} aria-label={nativeInstalling ? 'Installation d’IMPERIUM RDC en cours' : 'Installer IMPERIUM RDC sur cet appareil'}>{nativeInstalling ? <LoaderCircle size={16} className="button-spinner" aria-hidden="true" /> : <Download size={16} aria-hidden="true" />}<span>{nativeInstalling ? 'Installation…' : compact ? 'Installer' : 'Installer l’application'}</span></button>}
+    {pwa.installed ? <span className="pwa-installed" role="status" aria-label="Application installée sur cet appareil" title="Cette application est installée sur cet appareil"><CheckCircle2 size={16} />{!compact && 'Application installée'}</span> : <button className="pwa-install-button" type="button" data-testid="pwa-install" onClick={() => { void install(); }} disabled={busy} aria-busy={nativeInstalling} aria-label={nativeInstalling ? 'Installation de SIGCP en cours' : 'Installer SIGCP sur cet appareil'}>{nativeInstalling ? <LoaderCircle size={16} className="button-spinner" aria-hidden="true" /> : <Download size={16} aria-hidden="true" />}<span>{nativeInstalling ? 'Installation…' : compact ? 'Installer' : 'Installer l’application'}</span></button>}
     {pwa.updateReady && <button className="pwa-update-button" type="button" onClick={() => setUpdateDeferredForForm(false)} disabled={busy || updating} aria-busy={updating} aria-label={updating ? 'Mise à jour en cours' : 'Une nouvelle version est disponible'}>{updating ? <LoaderCircle size={15} className="button-spinner" aria-hidden="true" /> : <RefreshCw size={15} aria-hidden="true" />}<span>{updating ? 'Mise à jour…' : 'Mise à jour requise'}</span></button>}
     {message && <span className="pwa-feedback" role="status">{message}</span>}
-    {guideOpen && <Modal title="Installer IMPERIUM RDC" onClose={() => setGuideOpen(false)}>
+    {guideOpen && <Modal title="Installer SIGCP" onClose={() => setGuideOpen(false)}>
       <div className="pwa-guide-heading"><span><MonitorSmartphone size={28} /></span><div><h3>Votre espace, à portée de main.</h3><p>Une icône dédiée et une fenêtre adaptée à votre appareil.</p></div></div>
       <div className="pwa-platform"><Share2 size={17} /><strong>{guide.platform}</strong></div>
       <ol className="pwa-guide-steps">{guide.steps.map((step, index) => <li key={step}><span>{index + 1}</span><p>{step}</p></li>)}</ol>

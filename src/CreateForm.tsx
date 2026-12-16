@@ -1,10 +1,11 @@
 import React, { useId, useRef, useState } from 'react';
 import { Inbox, Send, Check, LoaderCircle } from 'lucide-react';
-import { assignees, channels, createMail, findMailDuplicates, institutions, isValidDate, priorities, services, shiftDate, today, validateInput } from './domain.ts';
-import type { Mail, MailInput, MailKind } from './domain.ts';
+import { assignees, channels, createMail, findMailDuplicates, institutions, institutionFor, isValidDate, priorities, services, shiftDate, today, validateInput } from './domain.ts';
+import type { InstitutionId, Mail, MailInput, MailKind } from './domain.ts';
 import { Modal, Notice } from './ui';
 
 type CreateFormProps = {
+  institutionId: InstitutionId;
   defaults: Partial<MailInput>;
   existing: Mail[];
   onClose: () => void;
@@ -14,7 +15,8 @@ type CreateFormProps = {
 type FieldName = keyof MailInput;
 type DuplicateWarning = { fingerprint: string; matches: Mail[]; confirmed: boolean };
 
-export function CreateForm({ defaults, existing, onClose, onSave, actor }: CreateFormProps) {
+export function CreateForm({ institutionId, defaults, existing, onClose, onSave, actor }: CreateFormProps) {
+  const owner = institutionFor(institutionId);
   const prefix = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const deadlineEdited = useRef(Boolean(defaults.dueDate));
@@ -25,11 +27,10 @@ export function CreateForm({ defaults, existing, onClose, onSave, actor }: Creat
   const [values, setValues] = useState<MailInput>(() => {
     const kind = defaults.kind || 'entrant';
     const date = defaults.date || today();
-    const institution = institutions.find(item => item.id === defaults.institutionId) || institutions[0];
     return {
       subject: defaults.subject || '',
-      sender: defaults.sender ?? (kind === 'sortant' ? institution.name : ''),
-      recipient: defaults.recipient ?? (kind === 'sortant' ? '' : 'Espace pilote IMPERIUM RDC'),
+      sender: defaults.sender ?? (kind === 'sortant' ? owner.name : ''),
+      recipient: defaults.recipient ?? (kind === 'sortant' ? '' : owner.name),
       service: defaults.service || services[0],
       kind,
       priority: defaults.priority || 'Normale',
@@ -37,7 +38,7 @@ export function CreateForm({ defaults, existing, onClose, onSave, actor }: Creat
       date,
       dueDate: defaults.dueDate || shiftDate(date, 7),
       assignee: defaults.assignee || assignees[0],
-      institutionId: institution.id,
+      institutionId,
       notes: defaults.notes || '',
       ...(defaults.replyToId !== undefined ? { replyToId: defaults.replyToId } : {}),
     };
@@ -77,13 +78,12 @@ export function CreateForm({ defaults, existing, onClose, onSave, actor }: Creat
   function changeKind(kind: MailKind) {
     if (values.replyToId) return;
     if (values.kind === kind) return;
-    const owner = institutions.find(item => item.id === values.institutionId) || institutions[0];
     const destination = institutions.find(item => item.id === destinationChoice);
     setValues(current => ({
       ...current,
       kind,
       sender: senderEdited.current ? current.sender : kind === 'sortant' ? owner.name : '',
-      recipient: recipientEdited.current ? current.recipient : kind === 'sortant' ? destination?.name || '' : 'Espace pilote IMPERIUM RDC',
+      recipient: recipientEdited.current ? current.recipient : kind === 'sortant' ? destination?.name || '' : owner.name,
     }));
     setErrors({});
     setFormError('');
@@ -92,13 +92,6 @@ export function CreateForm({ defaults, existing, onClose, onSave, actor }: Creat
   function changeDate(value: string) {
     update('date', value);
     if (!deadlineEdited.current && isValidDate(value)) update('dueDate', shiftDate(value, 7));
-  }
-  function changeInstitution(value: string) {
-    if (values.replyToId) return;
-    update('institutionId', value);
-    const institution = institutions.find(item => item.id === value);
-    // Changing the institutional owner never changes the addressee.
-    if (institution && values.kind === 'sortant' && !senderEdited.current) update('sender', institution.name);
   }
   function changeDestination(value: string) {
     setDestinationChoice(value);
@@ -114,7 +107,7 @@ export function CreateForm({ defaults, existing, onClose, onSave, actor }: Creat
     event.preventDefault();
     if (saving.current) return;
     const anchor = new Date();
-    const validated = validateInput(values, anchor);
+    const validated = validateInput({ ...values, institutionId }, anchor);
     if (!validated.ok) {
       setErrors(validated.errors || {});
       setFormError(validated.error);
@@ -181,8 +174,10 @@ export function CreateForm({ defaults, existing, onClose, onSave, actor }: Creat
       </div>
       <div className="form-grid">
         <label htmlFor={fieldId('institutionId')}>Institution propriétaire du dossier *
-          <select id={fieldId('institutionId')} name="institutionId" value={values.institutionId} onChange={event => changeInstitution(event.target.value)} disabled={Boolean(values.replyToId)} required {...errorProps('institutionId')} aria-describedby={[errors.institutionId ? errorId('institutionId') : '', `${prefix}-owner-help`].filter(Boolean).join(' ')}>{institutions.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select>
-          <small id={`${prefix}-owner-help`}>{values.kind === 'sortant' ? 'Cette institution est l’émettrice de l’échange simulé ; elle est distincte du destinataire.' : 'Institution à laquelle appartient ce dossier de démonstration.'}</small>
+          <select id={fieldId('institutionId')} name="institutionId" value={institutionId} disabled aria-describedby={`${prefix}-owner-help`}>
+            <option value={institutionId}>{owner.name}</option>
+          </select>
+          <small id={`${prefix}-owner-help`}>Le dossier appartient à l’administration connectée. Choisir un destinataire ne change pas son propriétaire.</small>
           {fieldError('institutionId')}
         </label>
         <label htmlFor={fieldId('channel')}>Canal de réception *
@@ -194,7 +189,7 @@ export function CreateForm({ defaults, existing, onClose, onSave, actor }: Creat
         <label htmlFor={`${prefix}-destination`}>Choisir une institution destinataire
           <select id={`${prefix}-destination`} value={destinationChoice} onChange={event => changeDestination(event.target.value)} aria-describedby={`${prefix}-destination-help`}>
             <option value="">Conserver le destinataire libre</option>
-            {institutions.map(item => <option key={item.id} value={item.id}>{item.name}{!item.connected ? ' · échange indisponible' : ''}</option>)}
+            {institutions.filter(item => item.id !== institutionId).map(item => <option key={item.id} value={item.id}>{item.name}{!item.connected ? ' · échange indisponible' : ''}</option>)}
           </select>
           <small id={`${prefix}-destination-help`}>Cette aide ne change jamais l’institution propriétaire. Le destinataire reste libre ; la disponibilité du partenaire sera vérifiée lors de la préparation d’un échange.</small>
         </label>
