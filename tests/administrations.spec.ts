@@ -19,7 +19,7 @@ async function exportCurrentRegister(page: Page) {
   await page.getByRole('link', {name:'Paramètres du pilote'}).click();
   const [file] = await Promise.all([
     page.waitForEvent('download'),
-    page.getByRole('button', {name:'Exporter', exact:true}).click(),
+    page.locator('.settings-panel').getByRole('button', {name:'Exporter', exact:true}).click(),
   ]);
   return readFile((await file.path())!, 'utf8');
 }
